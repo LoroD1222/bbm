@@ -84,7 +84,6 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
   const tripDuration = duration(trip.days, trip.nights)
   const includedItems = [...trip.included.map((item) => labelFor(serviceLabel, item)), ...trip.extraIncluded]
   const excludedItems = [...trip.excluded.map((item) => labelFor(serviceLabel, item)), ...trip.extraExcluded]
-  const media = [trip.coverImage, ...trip.gallery]
   const galleryItems = trip.gallery.slice(0, 3).map((image) => ({
     src: tripImageUrl(image, 1600, 1200),
     alt: image.alt,
@@ -151,12 +150,8 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
                 </aside>
               </div>
             </div>
-            <div className="detail-hero__collage" data-reveal aria-label={trip.coverImage ? trip.coverImage.alt : undefined}>
-              <div className="detail-media-slot"><TripImageSlot image={media[0]} alt={media[0]?.alt ?? ''} width={720} height={820} sizes="19.375rem" priority /></div>
-              <div>
-                <span className="detail-media-slot"><TripImageSlot image={media[1]} alt={media[1]?.alt ?? ''} width={520} height={420} sizes="16.25rem" /></span>
-                <span className="detail-media-slot"><TripImageSlot image={media[2]} alt={media[2]?.alt ?? ''} width={520} height={420} sizes="16.25rem" /></span>
-              </div>
+            <div className="detail-hero__image detail-media-slot" data-reveal>
+              <TripImageSlot image={trip.coverImage} alt={trip.coverImage?.alt ?? ''} width={900} height={700} sizes="(max-width: 42.5rem) calc(100vw - 2rem), 35.625rem" priority />
             </div>
           </div>
         </section>
