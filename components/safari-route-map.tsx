@@ -66,7 +66,7 @@ export function SafariRouteMap({
           opacity: 0.96,
           weight: 4,
         }).addTo(instance)
-        instance.fitBounds(leaflet.latLngBounds(coordinates).pad(0.22), {maxZoom: 7})
+        instance.fitBounds(leaflet.latLngBounds(coordinates).pad(expanded ? 0.16 : 0.22), {maxZoom: expanded ? 13 : 10})
       } else {
         instance.setView(coordinates[0], 7)
       }

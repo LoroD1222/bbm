@@ -22,6 +22,70 @@ const routeLocations: Record<string, {coordinates: {lat: number; lng: number}; d
   mkomazi: {coordinates: {lat: -4.25, lng: 38.1}, description: 'A quiet northern park known for dramatic scenery and conservation work.'},
 }
 
+type MountainRouteStage = {
+  name: string
+  description: string
+  coordinates: {lat: number; lng: number}
+  stageLabel: string
+}
+
+const kilimanjaroStages: Record<string, MountainRouteStage> = {
+  'mti mkubwa camp': {
+    name: 'Mti Mkubwa Camp',
+    description: 'Rainforest camp at 2,891 m on the western Lemosho approach.',
+    coordinates: {lat: -2.99674, lng: 37.1752},
+    stageLabel: 'Camp',
+  },
+  'shira 1 camp': {
+    name: 'Shira 1 Camp',
+    description: 'Moorland camp on the Shira Plateau at 3,500 m.',
+    coordinates: {lat: -3.01283, lng: 37.22938},
+    stageLabel: 'Camp',
+  },
+  'lava tower': {
+    name: 'Lava Tower',
+    description: 'High acclimatisation point reached at about 4,600 m before descending to camp.',
+    coordinates: {lat: -3.06798, lng: 37.32712},
+    stageLabel: 'Acclimatisation',
+  },
+  'barranco camp': {
+    name: 'Barranco Camp',
+    description: 'Camp beneath the Barranco Wall at 3,970 m.',
+    coordinates: {lat: -3.09515, lng: 37.32964},
+    stageLabel: 'Camp',
+  },
+  'karanga camp': {
+    name: 'Karanga Camp',
+    description: 'Southern circuit camp and acclimatisation stop at 3,995 m.',
+    coordinates: {lat: -3.11218, lng: 37.35448},
+    stageLabel: 'Camp',
+  },
+  'barafu camp': {
+    name: 'Barafu Camp',
+    description: 'Final summit base camp at 4,673 m.',
+    coordinates: {lat: -3.09947, lng: 37.378},
+    stageLabel: 'Summit base',
+  },
+  'uhuru peak': {
+    name: 'Uhuru Peak',
+    description: 'Africa’s highest point and the goal of the summit climb at 5,895 m.',
+    coordinates: {lat: -3.07641, lng: 37.354},
+    stageLabel: 'Summit',
+  },
+  'mweka camp': {
+    name: 'Mweka Camp',
+    description: 'Descent camp on the southern trail at 3,063 m.',
+    coordinates: {lat: -3.15695, lng: 37.36709},
+    stageLabel: 'Descent camp',
+  },
+  'mweka gate': {
+    name: 'Mweka Gate',
+    description: 'The trek finish and summit-certificate point at 1,640 m.',
+    coordinates: {lat: -3.21954, lng: 37.34156},
+    stageLabel: 'Finish',
+  },
+}
+
 const mealLabel: Record<string, string> = {
   breakfast: 'Breakfast',
   lunch: 'Lunch',
@@ -36,7 +100,38 @@ function hasImage(image: TripImage | null | undefined): image is TripImage {
   return Boolean(image?.src || image?.asset?.url)
 }
 
+function buildKilimanjaroRouteStops(trip: TripPageData): ItineraryRouteStop[] {
+  if (trip.tripType !== 'mountain-trekking') return []
+
+  const stops = trip.itinerary.flatMap((day, dayIndex) => {
+    if (!day.locations.includes('kilimanjaro')) return []
+
+    const stages: MountainRouteStage[] = []
+    if (/lava tower/i.test(day.description)) stages.push(kilimanjaroStages['lava tower'])
+    if (day.activities.includes('summit-attempt')) stages.push(kilimanjaroStages['uhuru peak'])
+
+    const camp = day.accommodationName ? kilimanjaroStages[day.accommodationName.toLowerCase()] : undefined
+    if (camp) stages.push(camp)
+    else if (day.activities.includes('departure-transfer')) stages.push(kilimanjaroStages['mweka gate'])
+
+    return stages.map((stage) => ({
+      name: stage.name,
+      label: `Day ${dayIndex + 1} · ${stage.stageLabel}`,
+      description: stage.description,
+      detail: day.description,
+      dayNumber: dayIndex + 1,
+      coordinates: stage.coordinates,
+    }))
+  })
+
+  const mappedDays = new Set(stops.map((stop) => stop.dayNumber))
+  return mappedDays.size === trip.itinerary.length ? stops : []
+}
+
 function buildRouteStops(trip: TripPageData): ItineraryRouteStop[] {
+  const mountainStops = buildKilimanjaroRouteStops(trip)
+  if (mountainStops.length) return mountainStops
+
   return trip.itinerary.flatMap((day, dayIndex) => day.locations.flatMap((location) => {
     const details = routeLocations[location]
     if (!details) return []
@@ -166,7 +261,8 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
         </div>
 
         {trip.itinerary.map((day, index) => {
-          const route = day.locations.map((location) => labelFor(atAGlanceLabel, location)).join(' → ') || `Day ${index + 1}`
+          const mappedRoute = routeStops.filter((stop) => stop.dayNumber === index + 1).map((stop) => stop.name).join(' → ')
+          const route = mappedRoute || day.locations.map((location) => labelFor(atAGlanceLabel, location)).join(' → ') || `Day ${index + 1}`
           const image = hasImage(trip.gallery[index]) ? trip.gallery[index] : hasImage(trip.coverImage) ? trip.coverImage : null
           const imageSrc = image ? tripImageUrl(image, 1000, 720) : null
           const meals = day.meals.length ? day.meals.map((meal) => labelFor(mealLabel, meal)).join(' · ') : 'Not listed'
