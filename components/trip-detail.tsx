@@ -1,12 +1,10 @@
-import {Binoculars, CalendarCheck, Car, Check, Clock3, Hotel, MapPin, Star, SunMedium, UtensilsCrossed, X} from 'lucide-react'
+import {Binoculars, CalendarCheck, Car, Check, Clock3, Hotel, MapPin, Star, SunMedium, X} from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
   accommodationOptionTitle,
   atAGlanceLabel,
   formatMonths,
-  itineraryActivityLabel,
-  overnightTypeLabel,
   seasonLabel,
   serviceLabel,
   tripTypeLabel,
@@ -19,6 +17,7 @@ import {GalleryLightbox} from './gallery-lightbox'
 import {JourneyButton} from './journey-button'
 import {JourneyFooter} from './journey-footer'
 import {JourneyForm} from './journey-form'
+import {ItineraryJourney} from './itinerary-journey'
 import {TripTypeIcon} from './trip-type-icon'
 
 const usd = new Intl.NumberFormat('en-US', {
@@ -26,12 +25,6 @@ const usd = new Intl.NumberFormat('en-US', {
   currency: 'USD',
   maximumFractionDigits: 0,
 })
-
-const mealLabel: Record<string, string> = {
-  breakfast: 'Breakfast',
-  lunch: 'Lunch',
-  dinner: 'Dinner',
-}
 
 const travelerReviews = [
   {image: '/assets/testimonials/bbm-guests-vehicle.jpg', quote: 'Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.', name: 'Sarah & David K.', trip: 'Bush & Beach Safari - 12 Days'},
@@ -166,18 +159,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
           </div>
         </section>
 
-        <section className="detail-itinerary" id="itinerary">
-          <div className="journey-shell">
-            <div className="journey-heading journey-heading--left" data-reveal><p>Daily Plan</p><h2>Your journey, day by day</h2><span>Each day has a clear plan, with enough flexibility to follow wildlife conditions, weather, and your interests.</span></div>
-            <ol>{trip.itinerary.map((item, index) => {
-              const stay = [labelFor(overnightTypeLabel, item.overnightType), item.accommodationName].filter(Boolean).join(' · ')
-              const route = item.locations.map((location) => labelFor(atAGlanceLabel, location)).join(' to ') || `Day ${index + 1}`
-              const itineraryImage = trip.gallery[index]
-              const meals = item.meals.length ? item.meals.map((meal) => labelFor(mealLabel, meal)).join(', ') : 'Not listed'
-              return <li key={item._key} data-reveal><span className="detail-itinerary__day">Day {index + 1}</span><article><div><h3>{route}</h3><p>{item.description}</p><ul>{item.activities.map((activity) => <li key={activity}><Check aria-hidden="true" />{labelFor(itineraryActivityLabel, activity)}</li>)}</ul><footer><div><UtensilsCrossed aria-hidden="true" /><span><small>Meals</small><strong>{meals}</strong></span></div><div><Hotel aria-hidden="true" /><span><small>Accommodation</small><strong>{stay || 'To be confirmed'}</strong></span></div></footer></div><div className="detail-itinerary__image detail-media-slot"><TripImageSlot image={itineraryImage} alt={itineraryImage?.alt ?? ''} width={560} height={460} sizes="17.5rem" /></div></article>{index < trip.itinerary.length - 1 && <i aria-hidden="true" />}</li>
-            })}</ol>
-          </div>
-        </section>
+        <ItineraryJourney trip={trip} />
 
         <section className="detail-pricing" id="pricing"><div className="detail-pattern" aria-hidden="true" /><div className="journey-shell"><div className="journey-heading journey-heading--left journey-heading--inverse" data-reveal><p>Pricing &amp; Seasons</p><h2>Choose the travel period that suits you</h2><span>Prices are per person in USD and vary by season, group size, and accommodation level.</span></div><div className="detail-pricing__layout" data-reveal><div className="detail-pricing__table" role="table" aria-label={`${trip.title} seasonal prices`}><div className="detail-pricing__row detail-pricing__head" role="row"><span>Season</span><span>2 Travellers</span><span>4 Travellers</span><span>6+ Travellers</span></div>{trip.seasonalRates.map((rate) => <div className="detail-pricing__row" role="row" key={rate._key}><span><strong>{rate.season === 'custom' ? rate.customLabel || 'Custom season' : labelFor(seasonLabel, rate.season)}</strong><small>{formatMonths(rate.months)}</small></span><span>{usd.format(rate.priceForTwo)} <small>Per person</small></span><span>{usd.format(rate.priceForFour)} <small>Per person</small></span><span>{usd.format(rate.priceForSixPlus)} <small>Per person</small></span></div>)}</div><aside><div className="detail-pricing__visual detail-media-slot"><TripImageSlot image={trip.coverImage} alt={trip.coverImage?.alt ?? ''} width={680} height={460} sizes="21.25rem" /></div><p><strong>Included at every level</strong>Private guide, planned logistics, and the services listed for this trip.</p></aside></div><div className="detail-pricing__cta"><p>Your final quote is tailored to your dates, party size, accommodation level, and optional experiences.</p><JourneyButton href="#enquiry">Create My Custom Safari</JourneyButton><small>No obligation. Local safari experts reply within 24 hours.</small></div></div></section>
 
