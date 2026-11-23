@@ -146,7 +146,7 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
               <div className={styles.dayMeta}>
                 <span className={styles.accommodationLabel}><Image src="/itinerary-assets/accommodation.svg" alt="" width={45} height={45} />Day {index + 1} | {labelFor(overnightTypeLabel, day.overnightType)}</span>
                 <button type="button" className={styles.mealButton} aria-expanded={isMealInfoOpen} aria-controls={`meal-note-${index + 1}`} onClick={() => setMealInfoDay(isMealInfoOpen ? null : index)}>
-                  <Image src="/itinerary-assets/meal.png" alt="" width={20} height={20} />Meal Plan: {meals}<Image src="/itinerary-assets/meal-info.svg" alt="" width={20} height={20} />
+                  <Image src="/itinerary-assets/meal.png" alt="" width={20} height={20} /><span>Meal Plan: {meals}</span><Image src="/itinerary-assets/meal-info.svg" alt="" width={20} height={20} />
                 </button>
               </div>
               {isMealInfoOpen && <p className={styles.mealNote} id={`meal-note-${index + 1}`}>Please share allergies or dietary requirements when you request your trip.</p>}
