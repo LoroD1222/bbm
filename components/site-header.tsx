@@ -8,7 +8,7 @@ import { LogoMark } from "./logo-mark";
 
 const links = [
   { href: "/tours", label: "Tours" },
-  { href: "/destinations", label: "Locations" },
+  { href: "/destinations", label: "Destinations" },
   { href: "/#about", label: "About us" },
 ] as const;
 
@@ -31,7 +31,15 @@ export function SiteHeader() {
         </Link>
 
         <nav id="primary-navigation" className={`site-header__nav${isOpen ? " is-open" : ""}`} aria-label="Primary navigation">
-          {links.map((link) => <Link key={link.href} href={link.href} aria-current={link.href === "/tours" && pathname.startsWith("/tours") ? "page" : undefined} onClick={() => setIsOpen(false)}>{link.label}</Link>)}
+          {links.map((link) => {
+            const isCurrent = link.href === "/tours"
+              ? pathname.startsWith("/tours")
+              : link.href === "/destinations"
+                ? pathname.startsWith("/destinations")
+                : false;
+
+            return <Link key={link.href} href={link.href} aria-current={isCurrent ? "page" : undefined} onClick={() => setIsOpen(false)}>{link.label}</Link>;
+          })}
           <Link className="site-header__mobile-cta" href="/#contact" data-plan-trip onClick={() => setIsOpen(false)}>Plan My Tanzania Trip</Link>
         </nav>
 

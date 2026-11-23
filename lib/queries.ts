@@ -21,6 +21,7 @@ export const TRIP_BY_SLUG_QUERY = defineQuery(`
       _key,
       locations,
       description,
+      "details": coalesce(details, []),
       activities,
       "meals": coalesce(meals, []),
       overnightType,

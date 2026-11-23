@@ -3,6 +3,7 @@
 import {ArrowUpRight, Check, Maximize2, MapPinned, X} from 'lucide-react'
 import Image from 'next/image'
 import {useEffect, useMemo, useRef, useState} from 'react'
+import {getItineraryDayDetails} from '@/lib/itinerary-content'
 import {atAGlanceLabel, itineraryActivityLabel, overnightTypeLabel} from '@/lib/trip-options'
 import {tripImageUrl} from '@/lib/sanity-image'
 import type {TripImage, TripPageData} from '@/lib/trip-types'
@@ -301,6 +302,7 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
           const imageSrc = image ? tripImageUrl(image, 1000, 720) : null
           const meals = day.meals.length ? day.meals.map((meal) => labelFor(mealLabel, meal)).join(' · ') : 'Not listed'
           const isMealInfoOpen = mealInfoDay === index
+          const dayDetails = getItineraryDayDetails(trip, day)
 
           return <details className={styles.day} id={`day-${index + 1}`} open={openDays.has(index)} key={day._key}>
             <summary onClick={(event) => {event.preventDefault(); toggleDay(index)}}>
@@ -310,7 +312,7 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
               <Image className={styles.chevron} src="/itinerary-assets/itinerary-chevron.svg" alt="" width={50} height={50} />
             </summary>
             <div className={styles.dayContent}>
-              <p className={styles.daySummary}>{day.description}</p>
+              <p className={styles.dayCopy}>{[day.description, ...dayDetails].join(' ')}</p>
               <div className={`${styles.experience}${imageSrc ? ` ${styles.experienceWithImage}` : ''}`}>
                 {imageSrc && <figure><Image src={imageSrc} alt={image?.alt || `${route} experience`} fill sizes="(max-width: 900px) 100vw, 42vw" /></figure>}
                 <div className={styles.activities}>

@@ -53,9 +53,11 @@ export default async function DestinationPage({params}: DestinationPageProps) {
 
     <section className={styles.intro}>
       <div className={styles.introCopy}>
-        <p className={styles.eyebrow}>Inside the destination</p>
-        <h2>Why travel to {destination.shortName}?</h2>
-        {destination.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div className={styles.introHeading}>
+          <p className={styles.eyebrow}>Inside the destination</p>
+          <h2>Why travel to {destination.shortName}?</h2>
+        </div>
+        <div className={styles.introText}>{destination.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
       </div>
       <aside className={styles.facts}>
         <article className={styles.factCard}><Compass aria-hidden="true" /><h3>Experiences</h3><ul>{destination.activities.map((item) => <li key={item}>{item}</li>)}</ul></article>

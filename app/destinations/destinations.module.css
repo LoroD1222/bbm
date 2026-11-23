@@ -12,12 +12,16 @@
 .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.25rem; padding: 0 1.2rem; border: .0625rem solid #ffd20a; border-radius: .55rem; font-size: .82rem; font-weight: 800; }
 .primary { color: #172019; background: #ffd20a; }
 .secondary { color: #fff; background: rgba(23,32,25,.38); }
-.intro { width: min(90rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(4.5rem, 8vw, 8rem) 0; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(18rem, .75fr); gap: clamp(2.5rem, 7vw, 7rem); }
+.intro { width: min(90rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(4.5rem, 8vw, 8rem) 0; }
 .eyebrow { margin: 0 0 1rem; color: #876e00; font-size: .74rem; font-weight: 900; text-transform: uppercase; letter-spacing: .13em; }
 .intro h2, .journeys h2, .indexHero h1 { margin: 0; font-size: clamp(2.4rem, 4.5vw, 4.8rem); line-height: .98; letter-spacing: -.05em; }
-.introCopy > p:not(.eyebrow) { max-width: 54rem; margin: 1.35rem 0 0; color: #4e554f; font-size: 1.05rem; line-height: 1.8; }
-.facts { display: grid; align-content: start; gap: 1rem; }
-.factCard { padding: 1.5rem; border: .0625rem solid #d9d5ca; border-radius: 1rem; background: #fff; box-shadow: 0 .9rem 2.3rem rgba(28,34,29,.07); }
+.introCopy { display: grid; grid-template-columns: minmax(20rem, .9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; }
+.introHeading { max-width: 39rem; }
+.introText { max-width: 49rem; padding-top: .05rem; }
+.introText p { margin: 0; color: #4e554f; font-size: 1.08rem; line-height: 1.82; }
+.introText p + p { margin-top: 1.35rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.75rem, 5vw, 4.5rem); }
+.factCard { min-height: 100%; padding: 1.65rem; border: .0625rem solid #d9d5ca; border-radius: 1rem; background: #fff; box-shadow: 0 .9rem 2.3rem rgba(28,34,29,.07); }
 .factCard svg { width: 1.3rem; color: #b89600; }
 .factCard h3 { margin: .75rem 0 .7rem; font-size: 1rem; }
 .factCard ul { display: grid; gap: .48rem; margin: 0; padding: 0; list-style: none; color: #606660; font-size: .86rem; line-height: 1.45; }
@@ -52,7 +56,8 @@
 .destinationLinkBody p { margin: 0; color: #626962; font-size: .9rem; line-height: 1.55; }
 
 @media (max-width: 62rem) {
-  .intro { grid-template-columns: 1fr; }
+  .introCopy { grid-template-columns: 1fr; gap: 1.75rem; }
+  .introText { max-width: 52rem; }
   .facts { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .journeyGrid, .destinationIndex { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
@@ -63,5 +68,6 @@
   .heroInner { padding-bottom: 3rem; }
   .heroActions { align-items: stretch; flex-direction: column; }
   .facts, .journeyGrid, .destinationIndex { grid-template-columns: 1fr; }
+  .facts { margin-top: 2.25rem; }
   .destinationLinkImage { height: 14rem; }
 }

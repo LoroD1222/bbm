@@ -70,7 +70,18 @@ export const itineraryDay = defineType({
       title: 'Plan',
       type: 'text',
       rows: 3,
-      validation: (rule) => rule.required(),
+      validation: (rule) => [
+        rule.required(),
+        rule.min(80).warning('Add a little more detail so the day feels useful to a traveller.'),
+      ],
+    }),
+    defineField({
+      name: 'details',
+      title: 'More about this day',
+      description: 'Add one or two short paragraphs about the landscape, pace, wildlife or experience. The website supplies destination-aware copy when this is left empty.',
+      type: 'array',
+      of: [defineArrayMember({type: 'text', rows: 4})],
+      validation: (rule) => rule.max(3),
     }),
     defineField({
       name: 'activities',

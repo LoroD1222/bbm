@@ -56,6 +56,7 @@ export type TripPageData = {
     _key: string
     locations: string[]
     description: string
+    details?: string[]
     activities: string[]
     meals: string[]
     overnightType: string
