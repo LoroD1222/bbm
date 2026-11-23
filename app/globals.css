@@ -241,8 +241,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .team-card__content > p { margin: 0; color: var(--yellow); font-size: .67rem; font-weight: 700; }
 
 .contact { overflow: hidden; background: #fdfaf4; }
-.contact__layout { display: grid; grid-template-columns: 54% 46%; min-height: 53.125rem; }
-.contact__content { position: relative; z-index: 2; align-self: center; padding: 6.25rem clamp(3rem, 6vw, 7rem) 6.25rem max(2.25rem, calc((100vw - 93.5rem) / 2)); }
+.contact__layout { display: grid; grid-template-columns: 54% 46%; min-height: 38rem; }
+.contact__content { position: relative; z-index: 2; align-self: center; padding: 4.5rem clamp(3rem, 6vw, 7rem) 4.5rem max(2.25rem, calc((100vw - 93.5rem) / 2)); }
 .contact__content h2 { max-width: 47.5rem; }
 .contact__content > p:not(.section-label) { max-width: 42.5rem; margin: 1.5625rem 0 0; color: #60655f; font-size: .9rem; line-height: 1.74; }
 .contact__content > .cta-link { margin-top: 2rem; }
@@ -379,9 +379,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .review-card { scroll-snap-align: start; }
   .team__intro { max-width: 35rem; }
   .team__cards { overflow-x: auto; grid-template-columns: repeat(2, minmax(15.625rem,1fr)); padding-bottom: 1rem; scrollbar-width: none; }
-  .contact__layout { grid-template-columns: 1fr; }
-  .contact__content { padding: 5.625rem max(1.25rem, calc((100vw - 47.5rem)/2)) 1.875rem; }
-  .contact__visual { min-height: 38.75rem; margin: -4.375rem 0 0; clip-path: polygon(0 12%,100% 0,100% 100%,0 100%); }
+  .contact__layout { grid-template-columns: 1fr; min-height: 0; }
+  .contact__content { padding: 4.5rem max(1.25rem, calc((100vw - 47.5rem)/2)) 2.5rem; }
+  .contact__visual { min-height: 28rem; margin: -1rem 0 0; clip-path: polygon(0 12%,100% 0,100% 100%,0 100%); }
   .contact__visual::after { background: linear-gradient(180deg,var(--paper),transparent 26%); }
   .contact__logo { top: 16%; }
   .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
@@ -671,16 +671,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .team-card__content > p { margin: 0 0 0.5rem; font-size: 0.9375rem; }
   .team-card__content > span { display: block; color: rgba(255,255,255,.75); font-size: 0.875rem; line-height: 1.4; }
 
-  .contact { position: relative; z-index: 4; height: 36.625rem; overflow: visible; }
-  .contact__layout { position: absolute; top: -11.8125rem; left: 50%; display: block; width: 95.375rem; height: 44.5625rem; min-height: 0; overflow: hidden; transform: translateX(-50%); border: 1px solid rgba(0,0,0,.24); border-radius: 1.25rem; background: white; }
-  .contact__content { position: relative; z-index: 4; width: 42.375rem; padding: 3.375rem 0 0 3.3125rem; }
+  .contact { position: relative; z-index: 4; height: 28rem; overflow: visible; }
+  .contact__layout { position: absolute; top: -7rem; left: 50%; display: block; width: min(90rem, calc(100vw - 4rem)); height: 32rem; min-height: 0; overflow: hidden; transform: translateX(-50%); border: 1px solid rgba(0,0,0,.24); border-radius: 1.25rem; background: white; }
+  .contact__content { position: relative; z-index: 4; display: flex; width: 40rem; height: 100%; flex-direction: column; align-items: flex-start; justify-content: center; padding: 3.5rem; }
   .contact__content .section-label { display: none; }
-  .contact__content h2 { width: 34rem; max-width: 100%; font-size: 2.7rem; line-height: 1.2; }
-  .contact__content > p:not(.section-label) { width: 38.875rem; margin-top: 1.25rem; font-size: 1.1875rem; line-height: 1.6; }
-  .contact__visual { position: absolute; right: 0; top: 0; width: 53rem; height: 44.5625rem; margin: 0; clip-path: polygon(6% 0,100% 0,100% 100%,0 100%); }
+  .contact__content h2 { width: 33rem; max-width: 100%; font-size: 2.55rem; line-height: 1.16; }
+  .contact__content > p:not(.section-label) { width: 34rem; margin-top: 1.25rem; font-size: 1.05rem; line-height: 1.55; }
+  .contact__content > .cta-link { margin-top: 1.75rem; }
+  .contact__visual { position: absolute; right: 0; top: 0; width: 51rem; height: 32rem; margin: 0; clip-path: polygon(6% 0,100% 0,100% 100%,0 100%); }
   .contact__visual::after { display: none; }
   .contact__visual img { object-position: 50% 50%; }
-  .contact__logo { right: 9.1875rem; top: 1.8125rem; width: 25rem; height: 21.9375rem; }
+  .contact__logo { right: 15rem; top: 50%; width: 18rem; height: 16rem; transform: translateY(-50%); }
   .inquiry-form, .form-success { width: 44.0625rem; margin-top: 1.25rem; padding: 2rem; border-radius: 1.25rem; }
   .inquiry-form h3 { margin-bottom: 1.25rem; font-size: 1.125rem; }
   .inquiry-form__grid { gap: 0.75rem; }
