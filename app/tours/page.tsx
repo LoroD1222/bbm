@@ -5,8 +5,9 @@ import { JourneyButton } from "@/components/journey-button";
 import { JourneyFooter } from "@/components/journey-footer";
 import { TripsExplorer } from "@/components/trips-explorer";
 import {getTripsForList} from "@/lib/trip-data";
+import {GOOGLE_REVIEWS_URL} from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const travelStyles = [
   { title: "Wildlife Safaris", text: "Untamed natural encounters.", image: "/assets/travel-styles/tanzania-wildlife-giraffe.jpg", alt: "Giraffe grazing in Tanzania", position: "center 58%", category: "wildlife-safari" },
@@ -39,7 +40,7 @@ export default async function ToursPage() {
               <h1 id="trips-title">Find Your Perfect Tanzania Journey</h1>
               <p>From wildlife-packed safaris to Kilimanjaro climbs and Zanzibar escapes, discover trips designed around unforgettable moments.</p>
               <div className="trips-hero__actions"><JourneyButton href="/#contact">Plan a custom trip</JourneyButton><JourneyButton href="#all-trips" secondary>See classic routes</JourneyButton></div>
-              <div className="trips-hero__metrics"><div><strong>100%</strong><span>Tailor-Made Route Design</span></div><i /><div><strong>120+</strong><span>Summits of Kilimanjaro</span></div></div>
+              <div className="trips-hero__metrics"><div><strong>100%</strong><span>Tailor-Made Route Design</span></div><i /><div><strong>Local</strong><span>Arusha-Based Planning</span></div></div>
             </div>
             <div className="trips-hero__collage" data-reveal>
               <div className="trips-hero__mountain"><Image src="/assets/figma/pages/trips-hero-balloon-safari.png" alt="Hot-air balloons above the Tanzanian savanna" fill priority sizes="19.375rem" /></div>
@@ -66,7 +67,7 @@ export default async function ToursPage() {
 
         <section className="trips-reviews">
           <div className="journey-shell">
-            <div className="trips-reviews__heading" data-reveal><div><p className="journey-eyebrow journey-eyebrow--pill">Reviews</p><h2>What Our Travelers Say</h2></div><span><Image src="/assets/google-icon.svg" alt="" width={18} height={18} />Reviews from Google</span></div>
+            <div className="trips-reviews__heading" data-reveal><div><p className="journey-eyebrow journey-eyebrow--pill">Reviews</p><h2>What Our Travelers Say</h2></div><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer"><Image src="/assets/google-icon.svg" alt="" width={18} height={18} />Read BBM reviews on Google</a></div>
             <div className="trips-reviews__grid">{reviews.map((review, index) => <article key={review.name} data-reveal style={{ transitionDelay: `${index * 70}ms` }}><div><Image src={review.image} alt={review.alt} fill sizes="(max-width: 43.75rem) 84vw, 31vw" /></div><p className="trips-reviews__stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" />)}</p><blockquote>“{review.quote}”</blockquote><footer><strong>{review.name}</strong><span>{review.trip}</span></footer></article>)}</div>
           </div>
         </section>

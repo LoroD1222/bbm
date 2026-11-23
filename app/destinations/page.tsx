@@ -3,11 +3,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {JourneyFooter} from '@/components/journey-footer'
 import {destinations} from '@/lib/destinations'
+import {DEFAULT_SOCIAL_IMAGE} from '@/lib/site'
 import styles from './destinations.module.css'
 
 export const metadata: Metadata = {
   title: 'Tanzania Destinations | BBM Safaris',
   description: 'Explore Tanzania with BBM Safaris: Serengeti, Ngorongoro, Kilimanjaro, Zanzibar, the southern parks and more.',
+  alternates: {canonical: '/destinations'},
+  openGraph: {url: '/destinations', title: 'Tanzania Destinations | BBM Safaris', description: 'Explore Tanzania’s parks, mountains and islands with BBM Safaris.', images: [{url: DEFAULT_SOCIAL_IMAGE, width: 1200, height: 630, alt: 'Explore Tanzania with BBM Safaris'}]},
 }
 
 export default function DestinationsPage() {

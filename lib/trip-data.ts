@@ -12,7 +12,7 @@ export const getTripBySlug = cache(async (slug: string): Promise<TripPageData | 
     const trip = await client.fetch(
       TRIP_BY_SLUG_QUERY,
       {slug},
-      {cache: 'no-store'},
+      {next: {revalidate: 3600, tags: ['trips', `trip:${slug}`]}},
     )
 
     if (!trip) return getLocalTrip(slug)
@@ -20,7 +20,7 @@ export const getTripBySlug = cache(async (slug: string): Promise<TripPageData | 
     const relatedTrips = await client.fetch(
       RELATED_TRIPS_QUERY,
       {id: trip._id, tripType: trip.tripType},
-      {cache: 'no-store'},
+      {next: {revalidate: 3600, tags: ['trips']}},
     )
 
     return {...trip, relatedTrips}
@@ -38,7 +38,7 @@ export async function getTripSlugs() {
     const sanitySlugs = await client.fetch(
       TRIP_SLUGS_QUERY,
       {},
-      {cache: 'no-store'},
+      {next: {revalidate: 3600, tags: ['trips']}},
     )
     return [...sanitySlugs, ...localSlugs.filter(({slug}) => !sanitySlugs.some((item: {slug: string}) => item.slug === slug))]
   } catch (error) {
@@ -61,7 +61,7 @@ export const getTripsForList = cache(async (): Promise<readonly Journey[]> => {
     const trips = await client.fetch<TRIPS_FOR_LIST_QUERY_RESULT>(
       TRIPS_FOR_LIST_QUERY,
       {},
-      {cache: 'no-store'},
+      {next: {revalidate: 3600, tags: ['trips']}},
     )
 
     const sanityTrips = trips.map((trip) => ({

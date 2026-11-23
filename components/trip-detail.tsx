@@ -11,6 +11,7 @@ import {
 } from '@/lib/trip-options'
 import {detailAssets} from '@/lib/journeys'
 import {tripImageUrl} from '@/lib/sanity-image'
+import {GOOGLE_REVIEWS_URL} from '@/lib/site'
 import type {TripImage, TripPageData} from '@/lib/trip-types'
 import {Experience} from './experience'
 import {FallbackImage} from './fallback-image'
@@ -190,7 +191,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
             <div className="center-heading center-heading--dark" data-reveal>
               <p className="yellow-label">Reviews</p>
               <h2 id="detail-reviews-title">What Our Travelers Say</h2>
-              <p className="verified"><Image src="/assets/google-icon.svg" alt="" width={24} height={24} aria-hidden="true" />Reviews from Google</p>
+              <a className="verified" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer"><Image src="/assets/google-icon.svg" alt="" width={24} height={24} aria-hidden="true" />Read BBM reviews on Google</a>
             </div>
             <div className="review-grid">
               {travelerReviews.map((review, index) => (

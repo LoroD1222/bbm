@@ -23,8 +23,9 @@ import { LogoMark } from "@/components/logo-mark";
 import { TourCarousel } from "@/components/tour-carousel";
 import { destinations as destinationList, homeDestinationSlugs } from "@/lib/destinations";
 import { getTripsForList } from "@/lib/trip-data";
+import { GOOGLE_REVIEWS_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const assets = {
   heroLeft: "/assets/figma/reference/hero-left.png",
@@ -117,7 +118,7 @@ export default async function Home() {
               <p>BBM Safaris is a Tanzania-based operator that plans journeys across the Serengeti and Ngorongoro Crater, up Mount Kilimanjaro, and onto the beaches of Zanzibar — combined into a single itinerary built around how you want to travel.</p>
               <div className="tours__actions">
                 <ArrowLink href="/tours">See more tours</ArrowLink>
-                <Link className="underlined-link" href="/tours">See more tours <ArrowUpRight aria-hidden="true" /></Link>
+                <Link className="underlined-link" href="/destinations">Explore destinations <ArrowUpRight aria-hidden="true" /></Link>
               </div>
             </div>
             <TourCarousel tours={trips} />
@@ -195,8 +196,8 @@ export default async function Home() {
                 })}
               </ol>
               <div className="planning__closing" data-reveal>
-                <h3>How We Plan Your Trip?</h3>
-                <p>Endless plains and the annual wildebeest migration — one of the largest wildlife movements on Earth.</p>
+                <h3>Ready to shape your route?</h3>
+                <p>Share a rough idea and our Arusha team will turn it into a clear, practical itinerary for your dates and travel style.</p>
                 <div>
                   <ArrowLink href="#contact">Plan My Tanzania Trip</ArrowLink>
                   <a href="mailto:info@bbmsafaris.com"><Mail aria-hidden="true" /> info@bbmsafaris.com</a>
@@ -218,10 +219,10 @@ export default async function Home() {
             <div className="center-heading center-heading--dark" data-reveal>
               <p className="yellow-label">Reviews</p>
               <h2 id="reviews-title">What Our Travelers Say</h2>
-              <p className="verified">
+              <a className="verified" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer">
                 <Image src="/assets/google-icon.svg" alt="" width={24} height={24} aria-hidden="true" />
-                Reviews from Google
-              </p>
+                Read BBM reviews on Google
+              </a>
             </div>
             <div className="review-grid">
               {reviews.map((review, index) => (
@@ -243,7 +244,7 @@ export default async function Home() {
             <div className="team__intro" data-reveal>
               <p className="section-label section-label--inverse">Our Local Experts</p>
               <h2 id="team-title">Meet Our Team</h2>
-              <p>“Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment.”</p>
+              <p>Patrick and Winfried bring local knowledge, practical care and a warm welcome to every route. Your trip is planned and guided by people who know Tanzania first-hand.</p>
               <ArrowLink href="#contact">Plan My Tanzania Trip</ArrowLink>
             </div>
             <div className="team__cards">

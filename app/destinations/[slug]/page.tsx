@@ -4,13 +4,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {JourneyFooter} from '@/components/journey-footer'
-import {getDestination} from '@/lib/destinations'
+import {destinations, getDestination} from '@/lib/destinations'
 import {getTripsForList} from '@/lib/trip-data'
+import {SITE_URL} from '@/lib/site'
 import styles from '../destinations.module.css'
 
 type DestinationPageProps = {params: Promise<{slug: string}>}
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
+
+export function generateStaticParams() {
+  return destinations.map(({slug}) => ({slug}))
+}
 
 export async function generateMetadata({params}: DestinationPageProps): Promise<Metadata> {
   const destination = getDestination((await params).slug)
@@ -18,7 +23,9 @@ export async function generateMetadata({params}: DestinationPageProps): Promise<
   return {
     title: `${destination.name} | BBM Safaris`,
     description: destination.summary,
-    openGraph: {title: `${destination.name} with BBM Safaris`, description: destination.summary},
+    alternates: {canonical: `/destinations/${destination.slug}`},
+    openGraph: {title: `${destination.name} with BBM Safaris`, description: destination.summary, url: `/destinations/${destination.slug}`, images: [{url: destination.image, alt: destination.imageAlt}]},
+    twitter: {card: 'summary_large_image', title: `${destination.name} with BBM Safaris`, description: destination.summary, images: [destination.image]},
   }
 }
 
@@ -33,7 +40,8 @@ export default async function DestinationPage({params}: DestinationPageProps) {
     '@type': 'TouristAttraction',
     name: destination.name,
     description: destination.summary,
-    image: destination.image,
+    url: `${SITE_URL}/destinations/${destination.slug}`,
+    image: `${SITE_URL}${destination.image}`,
     containedInPlace: { '@type': 'Country', name: 'Tanzania' },
   }
 

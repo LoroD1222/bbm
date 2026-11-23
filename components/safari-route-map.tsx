@@ -126,5 +126,5 @@ export function SafariRouteMap({
     markers.current[selectedIndex]?.openPopup()
   }, [selectedIndex, stops])
 
-  return <div ref={canvas} role="application" aria-label="Interactive BBM trip route map" />
+  return <div ref={canvas} role="region" aria-label="Interactive BBM trip route map" />
 }
