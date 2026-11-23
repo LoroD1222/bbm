@@ -8,6 +8,7 @@ export type ItineraryRouteStop = {
   name: string
   label: string
   description: string
+  detail?: string
   dayNumber: number
   coordinates: {lat: number; lng: number}
 }
@@ -16,10 +17,12 @@ export function SafariRouteMap({
   stops,
   selectedIndex,
   onSelect,
+  expanded = false,
 }: Readonly<{
   stops: ItineraryRouteStop[]
   selectedIndex: number
   onSelect: (index: number) => void
+  expanded?: boolean
 }>) {
   const canvas = useRef<HTMLDivElement>(null)
   const map = useRef<LeafletMap | null>(null)
@@ -44,7 +47,7 @@ export function SafariRouteMap({
       const instance = leaflet.map(canvas.current, {
         attributionControl: true,
         dragging: true,
-        scrollWheelZoom: false,
+        scrollWheelZoom: expanded,
         touchZoom: true,
         zoomControl: true,
       })
@@ -80,17 +83,17 @@ export function SafariRouteMap({
         const title = document.createElement('strong')
         title.textContent = `${String(index + 1).padStart(2, '0')}. ${stop.name}`
         const description = document.createElement('p')
-        description.textContent = stop.description
+        description.textContent = expanded ? stop.detail || stop.description : stop.description
         const action = document.createElement('button')
         action.type = 'button'
         action.textContent = 'Explore this destination →'
         action.addEventListener('click', () => onSelectRef.current(index))
         popup.append(title, description, action)
         marker.bindPopup(popup, {
-          autoPan: false,
+          autoPan: expanded,
           closeButton: false,
-          maxWidth: 285,
-          minWidth: 245,
+          maxWidth: expanded ? 380 : 285,
+          minWidth: expanded ? 300 : 245,
           offset: [0, -4],
         })
         marker.on('click', () => onSelectRef.current(index))
@@ -108,7 +111,7 @@ export function SafariRouteMap({
       markers.current = []
       route.current = null
     }
-  }, [stops])
+  }, [expanded, stops])
 
   useEffect(() => {
     const instance = map.current

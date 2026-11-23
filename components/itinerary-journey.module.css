@@ -24,6 +24,12 @@
 .mapCard { overflow: hidden; overflow-anchor: none; border: 1px solid var(--itinerary-line); border-radius: 1.25rem; background: var(--itinerary-cream); box-shadow: 0 0.625rem 1.75rem rgba(30, 35, 31, 0.08); }
 .mapCanvas { position: relative; z-index: 1; width: 100%; height: 22.5rem; background: #e9e7df; }
 .mapCanvas > div { width: 100%; height: 100%; }
+.mapExpandButton { position: absolute; z-index: 1001; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 1rem; border: 0; color: #fff; background: linear-gradient(180deg, transparent 48%, rgba(16, 21, 17, 0.5)); font: inherit; cursor: zoom-in; }
+.mapExpandButton::before { position: absolute; inset: 0; border: 0 solid var(--itinerary-accent); content: ""; pointer-events: none; transition: border-width var(--fast) var(--ease-out), background var(--fast) linear; }
+.mapExpandButton > span { display: inline-flex; min-height: 2.5rem; align-items: center; padding: 0.5rem 0.875rem; border-radius: 62.4375rem; background: rgba(30, 35, 31, 0.88); box-shadow: 0 0.375rem 1rem rgba(0, 0, 0, 0.22); font-size: 0.8125rem; font-weight: 750; }
+.mapExpandButton > svg { width: 1rem; height: 1rem; margin-right: -1.65rem; color: var(--itinerary-accent); pointer-events: none; transform: translate(-0.875rem, -0.75rem); }
+.mapExpandButton:hover::before, .mapExpandButton:focus-visible::before { border-width: 0.1875rem; background: rgba(252, 208, 15, 0.06); }
+.mapExpandButton:focus-visible { outline: none; }
 .mapCard :global(.leaflet-control-attribution) { font-size: 0.5rem; }
 .mapCard :global(.leaflet-popup-content-wrapper) { border-radius: 0.625rem; box-shadow: 0 0.625rem 1.75rem rgba(30, 35, 31, 0.18); }
 .mapCard :global(.leaflet-popup-content) { min-width: 9.375rem; margin: 0.875rem 1.0625rem; color: var(--itinerary-ink); font-family: inherit; line-height: 1.45; }
@@ -98,6 +104,41 @@
 .stayCard h3 { margin: 0 0 0.4375rem; color: var(--itinerary-ink); font-size: 1.125rem; font-weight: 700; letter-spacing: -0.025em; }
 .stayCard p { max-width: 43rem; margin: 0; color: var(--itinerary-copy); font-size: 0.875rem; line-height: 1.7; }
 
+.mapModal { position: fixed; z-index: 400; inset: 0; display: grid; place-items: center; padding: clamp(1rem, 3vw, 2.5rem); background: rgba(9, 13, 10, 0.86); backdrop-filter: blur(0.75rem); }
+.mapDialog { display: grid; width: min(94vw, 90rem); height: min(90dvh, 56rem); grid-template-rows: auto minmax(0, 1fr); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 1.5rem; background: #fdfaf4; box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.48); }
+.mapDialogHeader { display: flex; min-height: 6.25rem; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.25rem 1.5rem 1.25rem 1.75rem; border-bottom: 1px solid var(--itinerary-line); background: #fff; }
+.mapDialogHeader p { margin: 0 0 0.25rem; color: var(--itinerary-accent-ink); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.mapDialogHeader h2 { margin: 0; font-family: "Urbanist Variable", Urbanist, "Inter", Arial, sans-serif; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+.mapDialogHeader > button { display: grid; width: 3rem; height: 3rem; flex: none; place-items: center; border: 0; border-radius: 50%; color: var(--itinerary-accent); background: var(--itinerary-ink); transition: transform var(--fast) var(--ease-out), background var(--fast) linear; }
+.mapDialogHeader > button:hover { background: #323a33; transform: rotate(5deg) scale(1.04); }
+.mapDialogHeader > button:focus-visible { outline: 0.1875rem solid var(--itinerary-accent); outline-offset: 0.1875rem; }
+.mapDialogHeader svg { width: 1.25rem; height: 1.25rem; }
+.mapDialogLayout { display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem); }
+.expandedMapCanvas { position: relative; min-width: 0; min-height: 31.25rem; overflow: hidden; background: #e9e7df; }
+.expandedMapCanvas > div { width: 100%; height: 100%; }
+.mapDialog :global(.leaflet-control-attribution) { font-size: 0.5625rem; }
+.mapDialog :global(.leaflet-popup-content-wrapper) { border-radius: 0.75rem; box-shadow: 0 0.75rem 2rem rgba(30, 35, 31, 0.2); }
+.mapDialog :global(.leaflet-popup-content) { margin: 1rem 1.125rem; color: var(--itinerary-ink); font-family: inherit; line-height: 1.5; }
+.mapDialog :global(.leaflet-popup-content strong) { display: block; font-size: 0.9375rem; }
+.mapDialog :global(.leaflet-popup-content p) { margin: 0.5rem 0 0; color: var(--itinerary-copy); font-size: 0.8125rem; line-height: 1.6; }
+.mapDialog :global(.leaflet-popup-content button) { display: inline-block; margin-top: 0.625rem; padding: 0; border: 0; background: transparent; color: var(--itinerary-accent-ink); font: inherit; font-size: 0.75rem; font-weight: 750; }
+.expandedRoute { min-height: 0; overflow-y: auto; padding: 1.5rem; border-left: 1px solid var(--itinerary-line); background: #f8f4ea; }
+.expandedRoute ol { display: grid; gap: 0.375rem; margin: 0.75rem 0 1.25rem; padding: 0; list-style: none; }
+.expandedRoute li > button { display: grid; width: 100%; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.625rem; align-items: center; padding: 0.75rem; border: 1px solid transparent; border-radius: 0.75rem; color: var(--itinerary-ink); background: transparent; text-align: left; transition: border-color var(--fast) linear, background var(--fast) linear, transform var(--fast) var(--ease-out); }
+.expandedRoute li > button:hover { border-color: var(--itinerary-line); background: #fff; transform: translateX(0.125rem); }
+.expandedRoute li > button.expandedActiveStop { border-color: rgba(161, 130, 0, 0.32); background: var(--itinerary-accent); }
+.expandedRoute li > button > span:first-child { color: var(--itinerary-accent-ink); font-size: 0.6875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.expandedRoute li > button.expandedActiveStop > span:first-child { color: var(--itinerary-ink); }
+.expandedRoute li > button > span:last-child { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
+.expandedRoute strong { overflow: hidden; font-size: 0.8125rem; font-weight: 750; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.expandedRoute small { color: var(--itinerary-muted); font-size: 0.6875rem; font-weight: 600; white-space: nowrap; }
+.expandedActiveStop small { color: rgba(30, 35, 31, 0.68); }
+.expandedRouteDetail { padding: 1.125rem; border: 1px solid var(--itinerary-line); border-radius: 1rem; background: #fff; }
+.expandedRouteDetail > p:first-child { margin: 0; color: var(--itinerary-accent-ink); font-size: 0.625rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.expandedRouteDetail h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0.5rem 0 0; font-size: 1.125rem; }
+.expandedRouteDetail h3 span { flex: none; padding: 0.25rem 0.5rem; border-radius: 62.4375rem; color: var(--itinerary-accent-ink); background: var(--itinerary-cream); font-size: 0.625rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.expandedRouteDetail > p:last-child { margin: 0.75rem 0 0; color: var(--itinerary-copy); font-size: 0.8125rem; line-height: 1.62; }
+
 @media (max-width: 80rem) {
   .section { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
   .layout { grid-template-columns: minmax(0, 23.5rem) minmax(0, 1fr); gap: 2.5rem; }
@@ -119,6 +160,10 @@
   .mapCanvas { height: 26rem; }
   .routeStops ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.125rem; }
   .quoteCard { max-width: 27.875rem; }
+  .mapDialog { width: min(96vw, 48rem); height: min(94dvh, 58rem); }
+  .mapDialogLayout { grid-template-columns: 1fr; grid-template-rows: minmax(19rem, 1fr) minmax(12rem, 38dvh); }
+  .expandedMapCanvas { min-height: 19rem; }
+  .expandedRoute { border-top: 1px solid var(--itinerary-line); border-left: 0; }
 }
 
 @media (max-width: 43.75rem) {
@@ -126,6 +171,8 @@
   .layout { gap: 2rem; }
   .mapCard { border-radius: 1rem; }
   .mapCanvas { height: 22rem; }
+  .mapExpandButton { padding: 0.75rem; }
+  .mapExpandButton > span { min-height: 2.25rem; font-size: 0.75rem; }
   .routeStops ol { grid-template-columns: 1fr; }
   .titleRow { align-items: flex-start; }
   .titleRow h2 { font-size: 2.5rem; }
@@ -142,6 +189,15 @@
   .accommodationLabel img { width: 2.5rem; height: 2.5rem; }
   .stayCard { grid-template-columns: 1fr; padding: 1.125rem; }
   .stayCard > span { justify-self: start; }
+  .mapModal { padding: 0.5rem; }
+  .mapDialog { width: calc(100vw - 1rem); height: calc(100dvh - 1rem); border-radius: 1rem; }
+  .mapDialogHeader { min-height: 5rem; gap: 1rem; padding: 0.875rem 1rem; }
+  .mapDialogHeader h2 { font-size: 1.375rem; }
+  .mapDialogHeader > button { width: 2.625rem; height: 2.625rem; }
+  .mapDialogLayout { grid-template-rows: minmax(17rem, 1fr) minmax(13rem, 40dvh); }
+  .expandedRoute { padding: 1rem; }
+  .expandedRoute li > button { padding: 0.625rem; }
+  .expandedRouteDetail > p:last-child { font-size: 0.75rem; }
 }
 
 @media (max-width: 30rem) {

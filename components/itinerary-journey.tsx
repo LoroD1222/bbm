@@ -1,8 +1,8 @@
 'use client'
 
-import {ArrowUpRight, Check, MapPinned} from 'lucide-react'
+import {ArrowUpRight, Check, Maximize2, MapPinned, X} from 'lucide-react'
 import Image from 'next/image'
-import {useMemo, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import {atAGlanceLabel, itineraryActivityLabel, overnightTypeLabel} from '@/lib/trip-options'
 import {tripImageUrl} from '@/lib/sanity-image'
 import type {TripImage, TripPageData} from '@/lib/trip-types'
@@ -43,7 +43,8 @@ function buildRouteStops(trip: TripPageData): ItineraryRouteStop[] {
     return [{
       name: labelFor(atAGlanceLabel, location),
       label: `Day ${dayIndex + 1}`,
-      description: details.description || day.description,
+      description: details.description,
+      detail: day.description,
       dayNumber: dayIndex + 1,
       coordinates: details.coordinates,
     }]
@@ -55,10 +56,51 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
   const [selectedStop, setSelectedStop] = useState(routeStops.length > 1 ? 1 : 0)
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]))
   const [mealInfoDay, setMealInfoDay] = useState<number | null>(null)
+  const [mapExpanded, setMapExpanded] = useState(false)
+  const mapOpenButton = useRef<HTMLButtonElement>(null)
+  const mapCloseButton = useRef<HTMLButtonElement>(null)
+  const mapDialog = useRef<HTMLDivElement>(null)
   const activeStop = routeStops[selectedStop]
   const allDaysOpen = trip.itinerary.length > 0 && openDays.size === trip.itinerary.length
   const isMountainTrip = trip.tripType === 'mountain-trekking'
   const isBeachTrip = trip.tripType === 'beach'
+
+  useEffect(() => {
+    if (!mapExpanded) return
+
+    const previousOverflow = document.body.style.overflow
+    const openButton = mapOpenButton.current
+    document.body.style.overflow = 'hidden'
+    window.setTimeout(() => mapCloseButton.current?.focus(), 0)
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMapExpanded(false)
+        return
+      }
+
+      if (event.key !== 'Tab' || !mapDialog.current) return
+      const focusable = Array.from(mapDialog.current.querySelectorAll<HTMLElement>('button, a[href], [tabindex]:not([tabindex="-1"])'))
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable.at(-1)!
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      openButton?.focus()
+    }
+  }, [mapExpanded])
 
   function selectStop(index: number) {
     setSelectedStop(index)
@@ -82,6 +124,9 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
           {routeStops.length > 0 && <div className={styles.mapCard}>
             <div className={styles.mapCanvas}>
               <SafariRouteMap stops={routeStops} selectedIndex={selectedStop} onSelect={selectStop} />
+              <button ref={mapOpenButton} className={styles.mapExpandButton} type="button" aria-haspopup="dialog" aria-controls="expanded-route-map" onClick={() => setMapExpanded(true)}>
+                <Maximize2 aria-hidden="true" /><span>Open interactive map</span>
+              </button>
             </div>
             <div className={styles.routeStops}>
               <p className={styles.routeKicker}>Your route</p>
@@ -159,5 +204,33 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
         })}
       </div>
     </div>
+
+    {mapExpanded && <div className={styles.mapModal} role="presentation" onMouseDown={() => setMapExpanded(false)}>
+      <div ref={mapDialog} className={styles.mapDialog} id="expanded-route-map" role="dialog" aria-modal="true" aria-labelledby="expanded-route-map-title" onMouseDown={(event) => event.stopPropagation()}>
+        <header className={styles.mapDialogHeader}>
+          <div><p>Interactive route</p><h2 id="expanded-route-map-title">Explore {trip.title}</h2></div>
+          <button ref={mapCloseButton} type="button" onClick={() => setMapExpanded(false)} aria-label="Close interactive map"><X aria-hidden="true" /></button>
+        </header>
+        <div className={styles.mapDialogLayout}>
+          <div className={styles.expandedMapCanvas}>
+            <SafariRouteMap stops={routeStops} selectedIndex={selectedStop} onSelect={selectStop} expanded />
+          </div>
+          <aside className={styles.expandedRoute} aria-label="Trip destinations">
+            <p className={styles.routeKicker}>Choose a destination</p>
+            <ol>{routeStops.map((stop, index) => <li key={`expanded-${stop.name}-${stop.label}-${index}`}>
+              <button type="button" className={selectedStop === index ? styles.expandedActiveStop : ''} aria-pressed={selectedStop === index} onClick={() => selectStop(index)}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <span><strong>{stop.name}</strong><small>{stop.label}</small></span>
+              </button>
+            </li>)}</ol>
+            {activeStop && <div className={styles.expandedRouteDetail} aria-live="polite">
+              <p>Selected destination</p>
+              <h3>{activeStop.name}<span>{activeStop.label}</span></h3>
+              <p>{activeStop.detail || activeStop.description}</p>
+            </div>}
+          </aside>
+        </div>
+      </div>
+    </div>}
   </section>
 }
