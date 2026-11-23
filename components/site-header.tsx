@@ -8,7 +8,7 @@ import { LogoMark } from "./logo-mark";
 
 const links = [
   { href: "/tours", label: "Tours" },
-  { href: "/#destinations", label: "Locations" },
+  { href: "/destinations", label: "Locations" },
   { href: "/#about", label: "About us" },
 ] as const;
 

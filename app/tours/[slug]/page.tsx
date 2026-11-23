@@ -2,19 +2,12 @@ import type {Metadata} from 'next'
 import {notFound} from 'next/navigation'
 import {TripDetail} from '@/components/trip-detail'
 import {tripImageUrl} from '@/lib/sanity-image'
-import {getTripBySlug, getTripSlugs} from '@/lib/trip-data'
+import {getTripBySlug} from '@/lib/trip-data'
+
+export const dynamic = 'force-dynamic'
 
 type TripPageProps = {
   params: Promise<{slug: string}>
-}
-
-export async function generateStaticParams() {
-  try {
-    return await getTripSlugs()
-  } catch (error) {
-    console.error('Unable to pre-render Sanity trip slugs.', error)
-    return []
-  }
 }
 
 export async function generateMetadata({params}: TripPageProps): Promise<Metadata> {

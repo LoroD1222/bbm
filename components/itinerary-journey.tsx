@@ -19,7 +19,17 @@ const routeLocations: Record<string, {coordinates: {lat: number; lng: number}; d
   zanzibar: {coordinates: {lat: -6.1659, lng: 39.2026}, description: 'Indian Ocean beaches, historic Stone Town and a relaxed island finish.'},
   nyerere: {coordinates: {lat: -7.75, lng: 37.85}, description: 'A vast southern reserve shaped by the Rufiji River and remote wilderness.'},
   ruaha: {coordinates: {lat: -7.5, lng: 34.9}, description: 'Wild southern landscapes, baobabs and rewarding predator sightings.'},
+  mikumi: {coordinates: {lat: -7.2148, lng: 37.1379}, description: 'Open Mkata floodplains and accessible southern Tanzania wildlife viewing.'},
   mkomazi: {coordinates: {lat: -4.25, lng: 38.1}, description: 'A quiet northern park known for dramatic scenery and conservation work.'},
+  'mount-meru': {coordinates: {lat: -3.2459, lng: 36.7496}, description: 'A steep volcanic trek through Arusha National Park to a dramatic crater rim.'},
+  pemba: {coordinates: {lat: -5.196, lng: 39.775}, description: 'A quieter island of deep-water reefs, clove country and forested shores.'},
+  'stone-town': {coordinates: {lat: -6.1622, lng: 39.1921}, description: 'Zanzibar’s historic centre, known for carved doors, markets and rooftop sunsets.'},
+  jozani: {coordinates: {lat: -6.2644, lng: 39.4164}, description: 'Forest and mangrove habitat known for the endemic Zanzibar red colobus.'},
+  'zanzibar-north': {coordinates: {lat: -5.7263, lng: 39.2965}, description: 'White-sand beaches, reef excursions and relaxed Indian Ocean days.'},
+  'central-serengeti': {coordinates: {lat: -2.4426, lng: 34.8218}, description: 'The Seronera plains and kopjes offer strong year-round predator viewing.'},
+  'migration-zone': {coordinates: {lat: -1.65, lng: 34.82}, description: 'The exact camp region follows seasonal herd movement and current field reports.'},
+  'mto-wa-mbu': {coordinates: {lat: -3.3548, lng: 35.8547}, description: 'A lively Rift Valley community with farms, workshops and rich cultural variety.'},
+  'dar-es-salaam': {coordinates: {lat: -6.7924, lng: 39.2083}, description: 'Tanzania’s Indian Ocean city and the main gateway to the southern safari circuit.'},
 }
 
 type MountainRouteStage = {
@@ -84,6 +94,30 @@ const kilimanjaroStages: Record<string, MountainRouteStage> = {
     coordinates: {lat: -3.21954, lng: 37.34156},
     stageLabel: 'Finish',
   },
+  'mandara hut': {
+    name: 'Mandara Hut',
+    description: 'The first Marangu Route hut at about 2,720 m in the montane forest zone.',
+    coordinates: {lat: -3.17, lng: 37.51},
+    stageLabel: 'Mountain hut',
+  },
+  'horombo hut': {
+    name: 'Horombo Hut',
+    description: 'A broad moorland camp at about 3,720 m used for rest and acclimatisation.',
+    coordinates: {lat: -3.14, lng: 37.44},
+    stageLabel: 'Mountain hut',
+  },
+  'kibo hut': {
+    name: 'Kibo Hut',
+    description: 'The Marangu summit base at about 4,703 m on the alpine saddle.',
+    coordinates: {lat: -3.08, lng: 37.39},
+    stageLabel: 'Summit base',
+  },
+  'marangu gate': {
+    name: 'Marangu Gate',
+    description: 'The Marangu trailhead and finish point at the edge of the rainforest.',
+    coordinates: {lat: -3.223, lng: 37.519},
+    stageLabel: 'Finish',
+  },
 }
 
 const mealLabel: Record<string, string> = {
@@ -112,7 +146,7 @@ function buildKilimanjaroRouteStops(trip: TripPageData): ItineraryRouteStop[] {
 
     const camp = day.accommodationName ? kilimanjaroStages[day.accommodationName.toLowerCase()] : undefined
     if (camp) stages.push(camp)
-    else if (day.activities.includes('departure-transfer')) stages.push(kilimanjaroStages['mweka gate'])
+    else if (day.activities.includes('departure-transfer')) stages.push(kilimanjaroStages[trip.slug.includes('marangu') ? 'marangu gate' : 'mweka gate'])
 
     return stages.map((stage) => ({
       name: stage.name,

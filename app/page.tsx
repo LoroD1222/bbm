@@ -21,14 +21,17 @@ import { Experience } from "@/components/experience";
 import { InquiryForm } from "@/components/inquiry-form";
 import { LogoMark } from "@/components/logo-mark";
 import { TourCarousel } from "@/components/tour-carousel";
+import { destinations as destinationList, homeDestinationSlugs } from "@/lib/destinations";
 import { getTripsForList } from "@/lib/trip-data";
+
+export const dynamic = "force-dynamic";
 
 const assets = {
   heroLeft: "/assets/figma/reference/hero-left.png",
   heroCenter: "/assets/figma/reference/hero-center.png",
   heroRight: "/assets/figma/reference/hero-right.png",
-  expertise: "/assets/figma/reference/expertise-safari.png",
-  expertiseMobile: "/assets/mobile-about-safari.png",
+  expertise: "/assets/bbm-drive/bbm-guests-safari.jpg",
+  expertiseMobile: "/assets/bbm-drive/bbm-guests-safari.jpg",
   planningTop: "/assets/figma/reference/planning-top.png",
   planningMain: "/assets/figma/reference/planning-main.png",
   planningBottom: "/assets/figma/reference/planning-bottom.png",
@@ -36,16 +39,7 @@ const assets = {
   contactLogo: "/assets/figma/reference/contact-logo.png",
 } as const;
 
-const destinations = [
-  { name: "Serengeti National Park", image: "/assets/figma/reference/destination-serengeti.png", text: "Endless plains and the annual wildebeest migration — one of the largest wildlife movements on Earth.", icon: PawPrint },
-  { name: "Ngorongoro Crater", image: "/assets/figma/reference/destination-ngorongoro.png", text: "A collapsed volcanic caldera holding one of Africa's densest concentrations of wildlife, year-round.", icon: PawPrint },
-  { name: "Tarangire National Park", image: "/assets/figma/reference/destination-tarangire.png", text: "Endless plains and the annual wildebeest migration — one of the largest wildlife movements on Earth.", icon: PawPrint },
-  { name: "Lake Manyara National Park", image: "/assets/figma/reference/destination-manyara.png", text: "Endless plains and the annual wildebeest migration — one of the largest wildlife movements on Earth.", icon: PawPrint },
-  { name: "Arusha National Park", image: "/assets/figma/reference/destination-arusha.png", text: "Endless plains and the annual wildebeest migration — one of the largest wildlife movements on Earth.", icon: PawPrint },
-  { name: "Kilimanjaro", image: "/assets/figma/reference/destination-kilimanjaro.png", text: "Africa’s highest peak, climbed over 6–9 days on routes for every fitness level.", icon: Mountain },
-  { name: "Zanzibar", image: "/assets/figma/reference/destination-zanzibar.png", text: "Endless plains and the annual wildebeest migration — one of the largest wildlife movements on Earth.", icon: TreePalm },
-  { name: "Pemba", image: "/assets/figma/reference/destination-pemba.png", text: "Endless plains and the annual wildebeest migration — one of the largest wildlife movements on Earth.", icon: TreePalm },
-] as const;
+const destinations = homeDestinationSlugs.map((slug) => destinationList.find((destination) => destination.slug === slug)!);
 
 const planningSteps = [
   { number: "01", title: "Tell us what you're picturing", text: "Fill in the form below with your rough dates, who's travelling, and whether you're drawn to safari, Kilimanjaro, Zanzibar, or a combination.", icon: Send },
@@ -55,9 +49,9 @@ const planningSteps = [
 ] as const;
 
 const reviews = [
-  { image: "/assets/testimonials/bbm-guests-vehicle.jpg", quote: "Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.", name: "Sarah & David K.", trip: "Bush & Beach Safari - 12 Days" },
-  { image: "/assets/testimonials/bbm-guests-tarangire.jpg", quote: "Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.", name: "Marcus Chen", trip: "Kilimanjaro Climb Machame - 8 Days" },
-  { image: "/assets/testimonials/bbm-guests-safari-vehicle.jpg", quote: "Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.", name: "Elena Petrova", trip: "Wildlife & Zanzibar - 10 Days" },
+  { image: "/assets/figma/reference/review-safari.png", alt: "Great Migration herds crossing the Serengeti plains", quote: "Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.", name: "Sarah & David K.", trip: "Bush & Beach Safari - 12 Days" },
+  { image: "/assets/travel-styles/kilimanjaro-trekkers.jpg", alt: "Trekkers climbing rocky terrain on Mount Kilimanjaro", quote: "Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.", name: "Marcus Chen", trip: "Kilimanjaro Climb Machame - 8 Days" },
+  { image: "/assets/figma/reference/review-zanzibar.png", alt: "A dhow beside a palm-lined Zanzibar beach", quote: "Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.", name: "Elena Petrova", trip: "Wildlife & Zanzibar - 10 Days" },
 ] as const;
 
 const team = [
@@ -145,7 +139,7 @@ export default async function Home() {
             </div>
             <div className="expertise__visual" data-reveal>
               <div className="expertise__wash" />
-              <Image className="expertise__image--desktop" src={assets.expertise} alt="Safari vehicle and wildebeest on the plains" fill sizes="(max-width: 56.25rem) 100vw, 46.375rem" />
+              <Image className="expertise__image--desktop" src={assets.expertise} alt="BBM guests beside a branded safari vehicle in Tanzania" fill sizes="(max-width: 56.25rem) 100vw, 46.375rem" />
               <Image className="expertise__image--mobile" src={assets.expertiseMobile} alt="" fill sizes="100vw" />
               <div className="expertise__logo"><LogoMark /></div>
             </div>
@@ -158,23 +152,23 @@ export default async function Home() {
             <div className="center-heading" data-reveal>
               <p className="section-label section-label--inverse">Where You&apos;ll Go</p>
               <h2>Signature Destinations</h2>
-              <p>Every sample journey on this site draws from these six destinations — mix and match them into your own route.</p>
+              <p>Explore Tanzania’s parks, mountains and islands, then combine the places that suit your own pace.</p>
             </div>
             <div className="destination-grid">
               {destinations.map((destination, index) => {
-                const DestinationIcon = destination.icon;
+                const DestinationIcon = destination.slug.includes("kilimanjaro") ? Mountain : destination.slug.includes("zanzibar") || destination.slug.includes("pemba") ? TreePalm : PawPrint;
 
                 return (
-                  <article className="destination-card" key={destination.name} data-reveal style={{ transitionDelay: `${(index % 4) * 65}ms` }}>
+                  <Link className="destination-card" href={`/destinations/${destination.slug}`} key={destination.name} data-reveal style={{ transitionDelay: `${(index % 4) * 65}ms` }}>
                     <div className="destination-card__image image-frame">
-                      <Image src={destination.image} alt="" fill sizes="(max-width: 38.75rem) 88vw, (max-width: 62.5rem) 44vw, 22vw" />
+                      <Image src={destination.image} alt={destination.imageAlt} fill sizes="(max-width: 38.75rem) 88vw, (max-width: 62.5rem) 44vw, 22vw" />
                       <span aria-hidden="true"><DestinationIcon /></span>
                     </div>
                     <div className="destination-card__body">
                       <h3>{destination.name}</h3>
-                      <p>{destination.text}</p>
+                      <p>{destination.summary}</p>
                     </div>
-                  </article>
+                  </Link>
                 );
               })}
             </div>
@@ -225,14 +219,14 @@ export default async function Home() {
               <p className="yellow-label">Reviews</p>
               <h2 id="reviews-title">What Our Travelers Say</h2>
               <p className="verified">
-                <Image src="/assets/tripadvisor-icon.png" alt="" width={24} height={24} aria-hidden="true" />
-                Verified by TripAdvisor
+                <Image src="/assets/google-icon.svg" alt="" width={24} height={24} aria-hidden="true" />
+                Reviews from Google
               </p>
             </div>
             <div className="review-grid">
               {reviews.map((review, index) => (
                 <article className="review-card" key={review.name} data-reveal style={{ transitionDelay: `${index * 75}ms` }}>
-                  <div className="review-card__image image-frame"><Image src={review.image} alt="" fill sizes="(max-width: 47.5rem) 88vw, 31vw" /></div>
+                  <div className="review-card__image image-frame"><Image src={review.image} alt={review.alt} fill sizes="(max-width: 47.5rem) 88vw, 31vw" /></div>
                   <div className="review-card__content">
                     <div className="stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" />)}</div>
                     <blockquote>“{review.quote}”</blockquote>
@@ -286,10 +280,10 @@ export default async function Home() {
           <div className="shell footer__grid">
             <div className="footer__brand"><LogoMark /><p>Based in Arusha, Tanzania. We specialize in tailor-made private tours combining the legendary northern circuit parks, mountain climbing, and idyllic Indian Ocean islands.</p></div>
             <div><h2>Tours</h2><a href="#tours">Classic Safari</a><a href="#tours">Kilimanjaro Routes</a><a href="#tours">Zanzibar Getaway</a><a href="#contact">Custom Itineraries</a></div>
-            <div><h2>Locations</h2><a href="#destinations">Serengeti</a><a href="#destinations">Ngorongoro Crater</a><a href="#destinations">Mount Kilimanjaro</a><a href="#destinations">Stone Town</a></div>
+            <div><h2>Locations</h2><Link href="/destinations/serengeti-national-park">Serengeti</Link><Link href="/destinations/ngorongoro-crater">Ngorongoro Crater</Link><Link href="/destinations/kilimanjaro-national-park">Mount Kilimanjaro</Link><Link href="/destinations/zanzibar-island">Zanzibar &amp; Stone Town</Link></div>
             <div><h2>Contact Us</h2><a href="mailto:info@bbmsafaris.com"><Mail aria-hidden="true" />info@bbmsafaris.com</a><a href="https://wa.me/255757662052" target="_blank" rel="noreferrer"><Phone aria-hidden="true" />+255 757 662 052</a><p>Arusha, Tanzania — Gateway to Safari</p></div>
           </div>
-          <div className="shell footer__bottom"><span>© 2026 BBM Safaris Limited. All rights reserved. Registered Operator in Tanzania.</span><nav aria-label="Social media"><a href="#top">Facebook</a><a href="#top">Instagram</a><a href="#top">TripAdvisor</a></nav></div>
+          <div className="shell footer__bottom"><span>© 2026 BBM Safaris Limited. All rights reserved. Registered Operator in Tanzania.</span><nav aria-label="Social media"><a href="#top">Facebook</a><a href="#top">Instagram</a><a href="https://www.google.com/search?q=bbm+safari&lrd=0x183705f4f40797d7:0x7b384d4dfe15f2ca,1" target="_blank" rel="noreferrer">Google Reviews</a></nav></div>
         </footer>
       </main>
     </Experience>

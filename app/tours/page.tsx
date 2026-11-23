@@ -7,6 +7,8 @@ import { JourneyForm } from "@/components/journey-form";
 import { TripsExplorer } from "@/components/trips-explorer";
 import {getTripsForList} from "@/lib/trip-data";
 
+export const dynamic = "force-dynamic";
+
 const travelStyles = [
   { title: "Wildlife Safaris", text: "Untamed natural encounters.", image: "/assets/travel-styles/tanzania-wildlife-giraffe.jpg", alt: "Giraffe grazing in Tanzania", position: "center 58%", category: "wildlife-safari" },
   { title: "Kilimanjaro Treks", text: "Climb the roof of Africa.", image: "/assets/travel-styles/kilimanjaro-trekkers.jpg", alt: "Trekkers climbing Mount Kilimanjaro", position: "center 54%", category: "mountain-trekking" },
@@ -22,9 +24,9 @@ const benefits = [
 ] as const;
 
 const reviews = [
-  { image: "/assets/testimonials/bbm-guests-vehicle.jpg", quote: "Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.", name: "Sarah & David K.", trip: "Bush & Beach Safari - 12 Days" },
-  { image: "/assets/testimonials/bbm-guests-tarangire.jpg", quote: "Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.", name: "Marcus Chen", trip: "Kilimanjaro Climb Machame - 8 Days" },
-  { image: "/assets/testimonials/bbm-guests-safari-vehicle.jpg", quote: "Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.", name: "Elena Petrova", trip: "Wildlife & Zanzibar - 10 Days" },
+  { image: "/assets/figma/reference/review-safari.png", alt: "Great Migration herds crossing the Serengeti plains", quote: "Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.", name: "Sarah & David K.", trip: "Bush & Beach Safari - 12 Days" },
+  { image: "/assets/travel-styles/kilimanjaro-trekkers.jpg", alt: "Trekkers climbing rocky terrain on Mount Kilimanjaro", quote: "Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.", name: "Marcus Chen", trip: "Kilimanjaro Climb Machame - 8 Days" },
+  { image: "/assets/figma/reference/review-zanzibar.png", alt: "A dhow beside a palm-lined Zanzibar beach", quote: "Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.", name: "Elena Petrova", trip: "Wildlife & Zanzibar - 10 Days" },
 ] as const;
 
 export default async function ToursPage() {
@@ -65,8 +67,8 @@ export default async function ToursPage() {
 
         <section className="trips-reviews">
           <div className="journey-shell">
-            <div className="trips-reviews__heading" data-reveal><div><p className="journey-eyebrow journey-eyebrow--pill">Reviews</p><h2>What Our Travelers Say</h2></div><span><Image src="/assets/tripadvisor-icon.png" alt="" width={18} height={18} />Verified by TripAdvisor</span></div>
-            <div className="trips-reviews__grid">{reviews.map((review, index) => <article key={review.name} data-reveal style={{ transitionDelay: `${index * 70}ms` }}><div><Image src={review.image} alt="" fill sizes="(max-width: 43.75rem) 84vw, 31vw" /></div><p className="trips-reviews__stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" />)}</p><blockquote>“{review.quote}”</blockquote><footer><strong>{review.name}</strong><span>{review.trip}</span></footer></article>)}</div>
+            <div className="trips-reviews__heading" data-reveal><div><p className="journey-eyebrow journey-eyebrow--pill">Reviews</p><h2>What Our Travelers Say</h2></div><span><Image src="/assets/google-icon.svg" alt="" width={18} height={18} />Reviews from Google</span></div>
+            <div className="trips-reviews__grid">{reviews.map((review, index) => <article key={review.name} data-reveal style={{ transitionDelay: `${index * 70}ms` }}><div><Image src={review.image} alt={review.alt} fill sizes="(max-width: 43.75rem) 84vw, 31vw" /></div><p className="trips-reviews__stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" />)}</p><blockquote>“{review.quote}”</blockquote><footer><strong>{review.name}</strong><span>{review.trip}</span></footer></article>)}</div>
           </div>
         </section>
 

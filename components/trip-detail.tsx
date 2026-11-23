@@ -28,9 +28,9 @@ const usd = new Intl.NumberFormat('en-US', {
 })
 
 const travelerReviews = [
-  {image: '/assets/testimonials/bbm-guests-vehicle.jpg', quote: 'Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.', name: 'Sarah & David K.', trip: 'Bush & Beach Safari - 12 Days'},
-  {image: '/assets/testimonials/bbm-guests-tarangire.jpg', quote: 'Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.', name: 'Marcus Chen', trip: 'Kilimanjaro Climb Machame - 8 Days'},
-  {image: '/assets/testimonials/bbm-guests-safari-vehicle.jpg', quote: 'Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.', name: 'Elena Petrova', trip: 'Wildlife & Zanzibar - 10 Days'},
+  {image: '/assets/figma/reference/review-safari.png', alt: 'Great Migration herds crossing the Serengeti plains', quote: 'Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.', name: 'Sarah & David K.', trip: 'Bush & Beach Safari - 12 Days'},
+  {image: '/assets/travel-styles/kilimanjaro-trekkers.jpg', alt: 'Trekkers climbing rocky terrain on Mount Kilimanjaro', quote: 'Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.', name: 'Marcus Chen', trip: 'Kilimanjaro Climb Machame - 8 Days'},
+  {image: '/assets/figma/reference/review-zanzibar.png', alt: 'A dhow beside a palm-lined Zanzibar beach', quote: 'Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.', name: 'Elena Petrova', trip: 'Wildlife & Zanzibar - 10 Days'},
 ] as const
 
 const accommodationPlaceholderByLevel: Record<string, string> = {
@@ -64,6 +64,12 @@ function hasTripImage(image: TripImage | null | undefined): image is TripImage {
 
 function imageUrl(image: TripImage | null | undefined, width: number, height: number) {
   return hasTripImage(image) ? tripImageUrl(image, width, height) : null
+}
+
+function stayOptionTitle(trip: TripPageData, option: TripPageData['accommodationOptions'][number]) {
+  if (trip.tripType === 'mountain-trekking') return option._key === 'mountain' ? 'Mountain Huts' : 'Pre- & Post-Climb Hotels'
+  if (trip.tripType === 'beach') return option.level === 'classic' ? 'Island Guesthouses' : option.level === 'comfort' ? 'Beach Resorts' : 'Private Villas & Boutique Resorts'
+  return labelFor(accommodationOptionTitle, option.level)
 }
 
 function TripImageSlot({
@@ -183,12 +189,12 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
             <div className="center-heading center-heading--dark" data-reveal>
               <p className="yellow-label">Reviews</p>
               <h2 id="detail-reviews-title">What Our Travelers Say</h2>
-              <p className="verified"><Image src="/assets/tripadvisor-icon.png" alt="" width={24} height={24} aria-hidden="true" />Verified by TripAdvisor</p>
+              <p className="verified"><Image src="/assets/google-icon.svg" alt="" width={24} height={24} aria-hidden="true" />Reviews from Google</p>
             </div>
             <div className="review-grid">
               {travelerReviews.map((review, index) => (
                 <article className="review-card" key={review.name} data-reveal style={{transitionDelay: `${index * 75}ms`}}>
-                  <div className="review-card__image image-frame"><Image src={review.image} alt="" fill sizes="(max-width: 47.5rem) 88vw, 31vw" /></div>
+                  <div className="review-card__image image-frame"><Image src={review.image} alt={review.alt} fill sizes="(max-width: 47.5rem) 88vw, 31vw" /></div>
                   <div className="review-card__content">
                     <div className="stars" aria-label="5 out of 5 stars">{Array.from({length: 5}, (_, star) => <Star key={star} aria-hidden="true" />)}</div>
                     <blockquote>“{review.quote}”</blockquote>
@@ -205,7 +211,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
             src: accommodationPlaceholderByLevel[option.level] ?? accommodationPlaceholderByLevel.classic,
             alt: '',
           }
-          return <article key={option._key} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><TripImageSlot image={image} alt={image.alt} width={900} height={650} sizes="(max-width: 43.75rem) 88vw, 31vw" /></div>{option.packageNote && <span>{option.packageNote}</span>}<h3>{labelFor(accommodationOptionTitle, option.level)}</h3><p>{option.description}</p></article>
+          return <article key={option._key} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><TripImageSlot image={image} alt={image.alt} width={900} height={650} sizes="(max-width: 43.75rem) 88vw, 31vw" /></div>{option.packageNote && <span>{option.packageNote}</span>}<h3>{stayOptionTitle(trip, option)}</h3><p>{option.description}</p></article>
         })}</div></div></section>}
 
         {galleryItems.length > 0 && <section className="detail-gallery" id="gallery"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Captured Moments</p><h2>{trip.title} gallery</h2></div><GalleryLightbox items={galleryItems} /></div></section>}

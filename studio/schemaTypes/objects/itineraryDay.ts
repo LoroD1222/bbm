@@ -11,7 +11,17 @@ const locations = [
   {title: 'Zanzibar', value: 'zanzibar'},
   {title: 'Nyerere National Park', value: 'nyerere'},
   {title: 'Ruaha National Park', value: 'ruaha'},
+  {title: 'Mikumi National Park', value: 'mikumi'},
   {title: 'Mkomazi National Park', value: 'mkomazi'},
+  {title: 'Mount Meru', value: 'mount-meru'},
+  {title: 'Pemba Island', value: 'pemba'},
+  {title: 'Stone Town', value: 'stone-town'},
+  {title: 'Jozani Forest', value: 'jozani'},
+  {title: 'Zanzibar North Coast', value: 'zanzibar-north'},
+  {title: 'Central Serengeti', value: 'central-serengeti'},
+  {title: 'Seasonal Migration Zone', value: 'migration-zone'},
+  {title: 'Mto wa Mbu', value: 'mto-wa-mbu'},
+  {title: 'Dar es Salaam', value: 'dar-es-salaam'},
 ]
 
 const activities = [
@@ -24,6 +34,8 @@ const activities = [
   {title: 'Night game drive', value: 'night-game-drive'},
   {title: 'Scenic drive', value: 'scenic-drive'},
   {title: 'Birdwatching', value: 'birdwatching'},
+  {title: 'Boat safari', value: 'boat-safari'},
+  {title: 'Wildlife photography', value: 'wildlife-photography'},
   {title: 'Domestic flight', value: 'domestic-flight'},
   {title: 'Cultural visit', value: 'cultural-visit'},
   {title: 'Bush lunch', value: 'bush-lunch'},
