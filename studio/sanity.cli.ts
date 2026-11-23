@@ -5,7 +5,9 @@ export default defineCliConfig({
     projectId: '35bcy8l2',
     dataset: 'production'
   },
+  studioHost: 'bbm-safaris',
   deployment: {
+    appId: 'lkqh3ede3i2lqqoa0uw4gurt',
     /**
      * Enable auto-updates for studios.
      * Learn more at https://www.sanity.io/docs/studio/latest-version-of-sanity#k47faf43faf56
