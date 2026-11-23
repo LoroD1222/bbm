@@ -78,6 +78,7 @@ function TripImageSlot({
   height,
   sizes,
   priority = false,
+  quality,
 }: Readonly<{
   image?: TripImage | null
   alt?: string
@@ -85,9 +86,10 @@ function TripImageSlot({
   height: number
   sizes: string
   priority?: boolean
+  quality?: number
 }>) {
   const src = imageUrl(image, width, height)
-  return src ? <Image src={src} alt={alt} fill sizes={sizes} priority={priority} /> : null
+  return src ? <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={quality} /> : null
 }
 
 export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
@@ -162,7 +164,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
               </div>
             </div>
             <div className="detail-hero__image detail-media-slot" data-reveal>
-              <TripImageSlot image={trip.coverImage} alt={trip.coverImage?.alt ?? ''} width={900} height={700} sizes="(max-width: 42.5rem) calc(100vw - 2rem), 35.625rem" priority />
+              <TripImageSlot image={trip.coverImage} alt={trip.coverImage?.alt ?? ''} width={1200} height={800} sizes="(max-width: 42.5rem) calc(100vw - 2rem), 38rem" priority quality={90} />
             </div>
           </div>
         </section>
