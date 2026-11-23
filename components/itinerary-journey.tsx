@@ -1,6 +1,6 @@
 'use client'
 
-import {ArrowUpRight, BedDouble, Check, ChevronDown, CircleHelp, MapPinned, UtensilsCrossed} from 'lucide-react'
+import {ArrowUpRight, Check, MapPinned} from 'lucide-react'
 import Image from 'next/image'
 import {useMemo, useState} from 'react'
 import {atAGlanceLabel, itineraryActivityLabel, overnightTypeLabel} from '@/lib/trip-options'
@@ -132,7 +132,7 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
               <span className={styles.dayNumber}>Day {index + 1}</span>
               <span className={styles.dayDot} aria-hidden="true" />
               <span className={styles.dayName}>{route}</span>
-              <ChevronDown className={styles.chevron} aria-hidden="true" />
+              <Image className={styles.chevron} src="/itinerary-assets/itinerary-chevron.svg" alt="" width={50} height={50} />
             </summary>
             <div className={styles.dayContent}>
               <p className={styles.daySummary}>{day.description}</p>
@@ -144,9 +144,9 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
                 </div>
               </div>
               <div className={styles.dayMeta}>
-                <span className={styles.accommodationLabel}><BedDouble aria-hidden="true" />Day {index + 1} | {labelFor(overnightTypeLabel, day.overnightType)}</span>
+                <span className={styles.accommodationLabel}><Image src="/itinerary-assets/accommodation.svg" alt="" width={45} height={45} />Day {index + 1} | {labelFor(overnightTypeLabel, day.overnightType)}</span>
                 <button type="button" className={styles.mealButton} aria-expanded={isMealInfoOpen} aria-controls={`meal-note-${index + 1}`} onClick={() => setMealInfoDay(isMealInfoOpen ? null : index)}>
-                  <UtensilsCrossed aria-hidden="true" />Meal Plan: {meals}<CircleHelp aria-hidden="true" />
+                  <Image src="/itinerary-assets/meal.png" alt="" width={20} height={20} />Meal Plan: {meals}<Image src="/itinerary-assets/meal-info.svg" alt="" width={20} height={20} />
                 </button>
               </div>
               {isMealInfoOpen && <p className={styles.mealNote} id={`meal-note-${index + 1}`}>Please share allergies or dietary requirements when you request your trip.</p>}

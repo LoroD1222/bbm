@@ -1,3 +1,4 @@
+import "@fontsource-variable/urbanist";
 import type { Metadata } from "next";
 import { PlanTripModal } from "@/components/plan-trip-modal";
 import { SiteHeader } from "@/components/site-header";
