@@ -20,6 +20,7 @@ export const TRIP_BY_SLUG_QUERY = defineQuery(`
     itinerary[] {
       _key,
       locations,
+      image {asset->{_id, url}, alt, hotspot, crop},
       description,
       "details": coalesce(details, []),
       activities,

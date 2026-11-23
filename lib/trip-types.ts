@@ -55,6 +55,7 @@ export type TripPageData = {
   itinerary: Array<{
     _key: string
     locations: string[]
+    image?: TripImage | null
     description: string
     details?: string[]
     activities: string[]

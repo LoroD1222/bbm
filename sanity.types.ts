@@ -53,9 +53,17 @@ export type ItineraryDay = {
   _type: "itineraryDay";
   locations: Array<string>;
   description: string;
+  image?: TripImage;
+  details?: Array<string>;
   activities: Array<string>;
   meals?: Array<string>;
-  overnightType: "lodge" | "tented-camp" | "hotel" | "beach-resort" | "mountain-hut" | "no-overnight";
+  overnightType:
+    | "lodge"
+    | "tented-camp"
+    | "hotel"
+    | "beach-resort"
+    | "mountain-hut"
+    | "no-overnight";
   accommodationName?: string;
 };
 
@@ -74,7 +82,15 @@ export type Trip = {
   _rev: string;
   title: string;
   slug: Slug;
-  tripType: "private-safari" | "wildlife-safari" | "mountain-trekking" | "beach" | "safari-plus-beach" | "family" | "honeymoon" | "luxury";
+  tripType:
+    | "private-safari"
+    | "wildlife-safari"
+    | "mountain-trekking"
+    | "beach"
+    | "safari-plus-beach"
+    | "family"
+    | "honeymoon"
+    | "luxury";
   badge?: "best-seller" | "new" | "family-favourite" | "luxury-pick";
   coverImage?: TripImage;
   summary: string;
@@ -89,22 +105,30 @@ export type Trip = {
   atAGlance: Array<string>;
   overview: string;
   highlights: Array<string>;
-  itinerary: Array<{
-    _key: string;
-  } & ItineraryDay>;
-  seasonalRates: Array<{
-    _key: string;
-  } & SeasonalRate>;
+  itinerary: Array<
+    {
+      _key: string;
+    } & ItineraryDay
+  >;
+  seasonalRates: Array<
+    {
+      _key: string;
+    } & SeasonalRate
+  >;
   included: Array<string>;
   extraIncluded?: Array<string>;
   excluded?: Array<string>;
   extraExcluded?: Array<string>;
-  accommodationOptions: Array<{
-    _key: string;
-  } & AccommodationOption>;
-  gallery?: Array<{
-    _key: string;
-  } & TripImage>;
+  accommodationOptions: Array<
+    {
+      _key: string;
+    } & AccommodationOption
+  >;
+  gallery?: Array<
+    {
+      _key: string;
+    } & TripImage
+  >;
 };
 
 export type SanityImageCrop = {
@@ -226,17 +250,43 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = AccommodationOption | SanityImageAssetReference | TripImage | SeasonalRate | ItineraryDay | SanityFileAssetReference | Trip | SanityImageCrop | SanityImageHotspot | Slug | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes =
+  | AccommodationOption
+  | SanityImageAssetReference
+  | TripImage
+  | SeasonalRate
+  | ItineraryDay
+  | SanityFileAssetReference
+  | Trip
+  | SanityImageCrop
+  | SanityImageHotspot
+  | Slug
+  | SanityImagePaletteSwatch
+  | SanityImagePalette
+  | SanityImageDimensions
+  | SanityImageMetadata
+  | SanityFileAsset
+  | SanityAssetSourceData
+  | SanityImageAsset
+  | Geopoint;
 
 // Source: ../lib/queries.ts
 // Variable: TRIP_BY_SLUG_QUERY
-// Query: *[_type == "trip" && slug.current == $slug][0] {    _id,    _updatedAt,    title,    "slug": slug.current,    tripType,    badge,    coverImage {asset->{_id, url}, alt, hotspot, crop},    summary,    days,    nights,    startingPrice,    "itineraryPdfUrl": itineraryPdf.asset->url,    atAGlance,    overview,    highlights,    itinerary[] {      _key,      locations,      description,      activities,      "meals": coalesce(meals, []),      overnightType,      accommodationName    },    seasonalRates[] {      _key,      season,      months,      customLabel,      priceForTwo,      priceForFour,      priceForSixPlus    },    included,    "extraIncluded": coalesce(extraIncluded, []),    "excluded": coalesce(excluded, []),    "extraExcluded": coalesce(extraExcluded, []),    "accommodationOptions": coalesce(accommodationOptions[] {      _key,      level,      image {asset->{_id, url}, alt, hotspot, crop},      description,      packageNote    }, []),    "gallery": coalesce(gallery[] {      _key,      asset->{_id, url},      alt,      hotspot,      crop    }, [])  }
+// Query: *[_type == "trip" && slug.current == $slug][0] {    _id,    _updatedAt,    title,    "slug": slug.current,    tripType,    badge,    coverImage {asset->{_id, url}, alt, hotspot, crop},    summary,    days,    nights,    startingPrice,    "itineraryPdfUrl": itineraryPdf.asset->url,    atAGlance,    overview,    highlights,    itinerary[] {      _key,      locations,      image {asset->{_id, url}, alt, hotspot, crop},      description,      "details": coalesce(details, []),      activities,      "meals": coalesce(meals, []),      overnightType,      accommodationName    },    seasonalRates[] {      _key,      season,      months,      customLabel,      priceForTwo,      priceForFour,      priceForSixPlus    },    included,    "extraIncluded": coalesce(extraIncluded, []),    "excluded": coalesce(excluded, []),    "extraExcluded": coalesce(extraExcluded, []),    "accommodationOptions": coalesce(accommodationOptions[] {      _key,      level,      image {asset->{_id, url}, alt, hotspot, crop},      description,      packageNote    }, []),    "gallery": coalesce(gallery[] {      _key,      asset->{_id, url},      alt,      hotspot,      crop    }, [])  }
 export type TRIP_BY_SLUG_QUERY_RESULT = {
   _id: string;
   _updatedAt: string;
   title: string;
   slug: string;
-  tripType: "beach" | "family" | "honeymoon" | "luxury" | "mountain-trekking" | "private-safari" | "safari-plus-beach" | "wildlife-safari";
+  tripType:
+    | "beach"
+    | "family"
+    | "honeymoon"
+    | "luxury"
+    | "mountain-trekking"
+    | "private-safari"
+    | "safari-plus-beach"
+    | "wildlife-safari";
   badge: "best-seller" | "family-favourite" | "luxury-pick" | "new" | null;
   coverImage: {
     asset: {
@@ -258,10 +308,26 @@ export type TRIP_BY_SLUG_QUERY_RESULT = {
   itinerary: Array<{
     _key: string;
     locations: Array<string>;
+    image: {
+      asset: {
+        _id: string;
+        url: string;
+      } | null;
+      alt: string;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+    } | null;
     description: string;
+    details: Array<string> | Array<never>;
     activities: Array<string>;
     meals: Array<string> | Array<never>;
-    overnightType: "beach-resort" | "hotel" | "lodge" | "mountain-hut" | "no-overnight" | "tented-camp";
+    overnightType:
+      | "beach-resort"
+      | "hotel"
+      | "lodge"
+      | "mountain-hut"
+      | "no-overnight"
+      | "tented-camp";
     accommodationName: string | null;
   }>;
   seasonalRates: Array<{
@@ -292,26 +358,38 @@ export type TRIP_BY_SLUG_QUERY_RESULT = {
     description: string;
     packageNote: string | null;
   }>;
-  gallery: Array<{
-    _key: string;
-    asset: {
-      _id: string;
-      url: string;
-    } | null;
-    alt: string;
-    hotspot: SanityImageHotspot | null;
-    crop: SanityImageCrop | null;
-  }> | Array<never>;
+  gallery:
+    | Array<{
+        _key: string;
+        asset: {
+          _id: string;
+          url: string;
+        } | null;
+        alt: string;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+      }>
+    | Array<never>;
 } | null;
 
 // Source: ../lib/queries.ts
-// Variable: RELATED_TRIPS_BY_TYPE_QUERY
-// Query: *[    _type == "trip" &&    _id != $id &&    tripType == $tripType &&    defined(slug.current)  ] | order(_createdAt desc)[0...3] {    _id,    title,    "slug": slug.current,    tripType,    coverImage {asset->{_id, url}, alt, hotspot, crop},    days,    nights,    startingPrice  }
-export type RELATED_TRIPS_BY_TYPE_QUERY_RESULT = Array<{
+// Variable: RELATED_TRIPS_QUERY
+// Query: *[    _type == "trip" &&    _id != $id &&    defined(slug.current)  ] {    _id,    _createdAt,    "sameTripType": tripType == $tripType,    title,    "slug": slug.current,    tripType,    coverImage {asset->{_id, url}, alt, hotspot, crop},    days,    nights,    startingPrice  } | order(sameTripType desc, _createdAt desc)[0...3]
+export type RELATED_TRIPS_QUERY_RESULT = Array<{
   _id: string;
+  _createdAt: string;
+  sameTripType: boolean;
   title: string;
   slug: string;
-  tripType: "beach" | "family" | "honeymoon" | "luxury" | "mountain-trekking" | "private-safari" | "safari-plus-beach" | "wildlife-safari";
+  tripType:
+    | "beach"
+    | "family"
+    | "honeymoon"
+    | "luxury"
+    | "mountain-trekking"
+    | "private-safari"
+    | "safari-plus-beach"
+    | "wildlife-safari";
   coverImage: {
     asset: {
       _id: string;
@@ -333,7 +411,15 @@ export type TRIPS_FOR_LIST_QUERY_RESULT = Array<{
   _id: string;
   title: string;
   slug: string;
-  tripType: "beach" | "family" | "honeymoon" | "luxury" | "mountain-trekking" | "private-safari" | "safari-plus-beach" | "wildlife-safari";
+  tripType:
+    | "beach"
+    | "family"
+    | "honeymoon"
+    | "luxury"
+    | "mountain-trekking"
+    | "private-safari"
+    | "safari-plus-beach"
+    | "wildlife-safari";
   badge: "best-seller" | "family-favourite" | "luxury-pick" | "new" | null;
   summary: string;
   days: number;
@@ -348,3 +434,14 @@ export type TRIPS_FOR_LIST_QUERY_RESULT = Array<{
 export type TRIP_SLUGS_QUERY_RESULT = Array<{
   slug: string;
 }>;
+
+// Query TypeMap
+import "@sanity/client";
+declare module "@sanity/client" {
+  interface SanityQueries {
+    '\n  *[_type == "trip" && slug.current == $slug][0] {\n    _id,\n    _updatedAt,\n    title,\n    "slug": slug.current,\n    tripType,\n    badge,\n    coverImage {asset->{_id, url}, alt, hotspot, crop},\n    summary,\n    days,\n    nights,\n    startingPrice,\n    "itineraryPdfUrl": itineraryPdf.asset->url,\n    atAGlance,\n    overview,\n    highlights,\n    itinerary[] {\n      _key,\n      locations,\n      image {asset->{_id, url}, alt, hotspot, crop},\n      description,\n      "details": coalesce(details, []),\n      activities,\n      "meals": coalesce(meals, []),\n      overnightType,\n      accommodationName\n    },\n    seasonalRates[] {\n      _key,\n      season,\n      months,\n      customLabel,\n      priceForTwo,\n      priceForFour,\n      priceForSixPlus\n    },\n    included,\n    "extraIncluded": coalesce(extraIncluded, []),\n    "excluded": coalesce(excluded, []),\n    "extraExcluded": coalesce(extraExcluded, []),\n    "accommodationOptions": coalesce(accommodationOptions[] {\n      _key,\n      level,\n      image {asset->{_id, url}, alt, hotspot, crop},\n      description,\n      packageNote\n    }, []),\n    "gallery": coalesce(gallery[] {\n      _key,\n      asset->{_id, url},\n      alt,\n      hotspot,\n      crop\n    }, [])\n  }\n': TRIP_BY_SLUG_QUERY_RESULT;
+    '\n  *[\n    _type == "trip" &&\n    _id != $id &&\n    defined(slug.current)\n  ] {\n    _id,\n    _createdAt,\n    "sameTripType": tripType == $tripType,\n    title,\n    "slug": slug.current,\n    tripType,\n    coverImage {asset->{_id, url}, alt, hotspot, crop},\n    days,\n    nights,\n    startingPrice\n  } | order(sameTripType desc, _createdAt desc)[0...3]\n': RELATED_TRIPS_QUERY_RESULT;
+    '\n  *[_type == "trip" && defined(slug.current)] | order(title asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    tripType,\n    badge,\n    summary,\n    days,\n    nights,\n    startingPrice,\n    "imageUrl": coverImage.asset->url\n  }\n': TRIPS_FOR_LIST_QUERY_RESULT;
+    '\n  *[_type == "trip" && defined(slug.current)][]{"slug": slug.current}\n': TRIP_SLUGS_QUERY_RESULT;
+  }
+}

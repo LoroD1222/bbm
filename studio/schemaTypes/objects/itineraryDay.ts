@@ -76,6 +76,12 @@ export const itineraryDay = defineType({
       ],
     }),
     defineField({
+      name: 'image',
+      title: 'Day image (optional)',
+      type: 'tripImage',
+      description: 'Use a large landscape photo for this day. When left empty, the website selects a matching destination image without repeating earlier days.',
+    }),
+    defineField({
       name: 'details',
       title: 'More about this day',
       description: 'Add one or two short paragraphs about the landscape, pace, wildlife or experience. The website supplies destination-aware copy when this is left empty.',

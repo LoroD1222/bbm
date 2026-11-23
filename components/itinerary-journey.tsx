@@ -4,9 +4,10 @@ import {ArrowUpRight, Check, Maximize2, MapPinned, X} from 'lucide-react'
 import Image from 'next/image'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {getItineraryDayDetails} from '@/lib/itinerary-content'
+import {buildItineraryDayImages} from '@/lib/itinerary-images'
 import {atAGlanceLabel, itineraryActivityLabel, overnightTypeLabel} from '@/lib/trip-options'
 import {tripImageUrl} from '@/lib/sanity-image'
-import type {TripImage, TripPageData} from '@/lib/trip-types'
+import type {TripPageData} from '@/lib/trip-types'
 import {SafariRouteMap, type ItineraryRouteStop} from './safari-route-map'
 import styles from './itinerary-journey.module.css'
 
@@ -131,10 +132,6 @@ function labelFor(labels: object, value: string) {
   return (labels as Record<string, string>)[value] ?? value
 }
 
-function hasImage(image: TripImage | null | undefined): image is TripImage {
-  return Boolean(image?.src || image?.asset?.url)
-}
-
 function buildKilimanjaroRouteStops(trip: TripPageData): ItineraryRouteStop[] {
   if (trip.tripType !== 'mountain-trekking') return []
 
@@ -183,6 +180,7 @@ function buildRouteStops(trip: TripPageData): ItineraryRouteStop[] {
 
 export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
   const routeStops = useMemo(() => buildRouteStops(trip), [trip])
+  const dayImages = useMemo(() => buildItineraryDayImages(trip), [trip])
   const [selectedStop, setSelectedStop] = useState(routeStops.length > 1 ? 1 : 0)
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]))
   const [mealInfoDay, setMealInfoDay] = useState<number | null>(null)
@@ -298,8 +296,8 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
         {trip.itinerary.map((day, index) => {
           const mappedRoute = routeStops.filter((stop) => stop.dayNumber === index + 1).map((stop) => stop.name).join(' → ')
           const route = mappedRoute || day.locations.map((location) => labelFor(atAGlanceLabel, location)).join(' → ') || `Day ${index + 1}`
-          const image = hasImage(trip.gallery[index]) ? trip.gallery[index] : hasImage(trip.coverImage) ? trip.coverImage : null
-          const imageSrc = image ? tripImageUrl(image, 1000, 720) : null
+          const image = dayImages[index]
+          const imageSrc = image ? tripImageUrl(image, 1600, 1100) : null
           const meals = day.meals.length ? day.meals.map((meal) => labelFor(mealLabel, meal)).join(' · ') : 'Not listed'
           const isMealInfoOpen = mealInfoDay === index
           const dayDetails = getItineraryDayDetails(trip, day)

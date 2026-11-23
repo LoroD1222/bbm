@@ -34,20 +34,20 @@ const travelerReviews = [
 ] as const
 
 const accommodationPlaceholderByLevel: Record<string, string> = {
-  classic: '/assets/figma/pages/detail-lodge-classic.png',
-  comfort: '/assets/figma/pages/detail-lodge-comfort.png',
-  luxury: '/assets/figma/pages/detail-lodge-premium.png',
+  classic: '/assets/bbm-drive/mobile-tented-camp.jpg',
+  comfort: '/assets/bbm-drive/lodge-twin-room.jpg',
+  luxury: '/assets/bbm-drive/safari-camp-dining.jpg',
 }
 
 const relatedImageFallbacksByTripType: Record<string, readonly string[]> = {
-  'private-safari': ['/assets/figma/pages/detail-related-01.png', '/assets/figma/pages/detail-related-02.png', '/assets/figma/pages/detail-related-03.png'],
-  'wildlife-safari': ['/assets/figma/pages/detail-related-01.png', '/assets/figma/pages/detail-related-02.png', '/assets/figma/pages/detail-related-03.png'],
-  'mountain-trekking': ['/assets/figma/pages/featured-kilimanjaro.png', '/assets/figma/pages/style-kilimanjaro.png', '/assets/figma/pages/trips-hero-mountain.png'],
-  beach: ['/assets/figma/pages/trips-hero-beach.png', '/assets/figma/pages/style-bush-beach.png', '/assets/figma/hero-beach.png'],
-  'safari-plus-beach': ['/assets/figma/pages/style-bush-beach.png', '/assets/figma/pages/trips-hero-beach.png', '/assets/figma/pages/detail-related-01.png'],
-  family: ['/assets/figma/pages/trip-03.png', '/assets/figma/pages/trip-06.png', '/assets/figma/pages/trip-09.png'],
-  honeymoon: ['/assets/figma/pages/trips-hero-beach.png', '/assets/figma/hero-beach.png', '/assets/figma/pages/style-bush-beach.png'],
-  luxury: ['/assets/figma/pages/detail-related-03.png', '/assets/figma/pages/detail-related-02.png', '/assets/figma/pages/detail-related-01.png'],
+  'private-safari': ['/assets/figma/reference/review-safari.png', '/assets/figma/reference/destination-ngorongoro.png', '/assets/travel-styles/tanzania-wildlife-giraffe.jpg'],
+  'wildlife-safari': ['/assets/figma/reference/destination-serengeti.png', '/assets/figma/reference/destination-tarangire.png', '/assets/travel-styles/tanzania-safari-vehicle.jpg'],
+  'mountain-trekking': ['/assets/figma/reference/destination-kilimanjaro.png', '/assets/travel-styles/kilimanjaro-trekkers.jpg', '/assets/figma/reference/review-kilimanjaro.png'],
+  beach: ['/assets/figma/reference/review-zanzibar.png', '/assets/travel-styles/zanzibar-dhows.jpg', '/assets/figma/hero-beach.png'],
+  'safari-plus-beach': ['/assets/figma/reference/destination-serengeti.png', '/assets/figma/reference/review-zanzibar.png', '/assets/travel-styles/tanzania-wildlife-giraffe.jpg'],
+  family: ['/assets/bbm-drive/bbm-guests-safari.jpg', '/assets/testimonials/bbm-guests-safari-vehicle.jpg', '/assets/figma/reference/destination-manyara.png'],
+  honeymoon: ['/assets/bbm-drive/safari-camp-dining.jpg', '/assets/figma/reference/review-zanzibar.png', '/assets/figma/hero-beach.png'],
+  luxury: ['/assets/bbm-drive/safari-camp-dining.jpg', '/assets/bbm-drive/lodge-dining-room.jpg', '/assets/figma/reference/destination-serengeti.png'],
 }
 
 function duration(days: number, nights: number) {
@@ -220,7 +220,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
           const fallbackSet = relatedImageFallbacksByTripType[related.tripType] ?? relatedImageFallbacksByTripType['private-safari']
           const relatedFallback = fallbackSet[index % fallbackSet.length]
           const relatedSrc = imageUrl(related.coverImage, 900, 620) ?? relatedFallback
-          return <article key={related._id} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><FallbackImage src={relatedSrc} fallbackSrc={relatedFallback} alt={related.coverImage?.alt ?? `${related.title} tour`} fill sizes="(max-width: 43.75rem) 88vw, 31vw" unoptimized /></div><p>{tripTypeLabel[related.tripType]}<span>{duration(related.days, related.nights)}</span></p><h3>{related.title}</h3><footer><strong>From {usd.format(related.startingPrice)} USD</strong><Link href={related._id.startsWith('fallback-') ? '/#contact' : `/tours/${related.slug}`}>View Trip</Link></footer></article>
+          return <article key={related._id} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><FallbackImage src={relatedSrc} fallbackSrc={relatedFallback} alt={related.coverImage?.alt ?? `${related.title} tour`} fill sizes="(max-width: 43.75rem) 88vw, 31vw" /></div><p>{tripTypeLabel[related.tripType]}<span>{duration(related.days, related.nights)}</span></p><h3>{related.title}</h3><footer><strong>From {usd.format(related.startingPrice)} USD</strong><Link href={related._id.startsWith('fallback-') ? '/#contact' : `/tours/${related.slug}`}>View Trip</Link></footer></article>
         })}</div></div></section>}
 
         <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul></div><div data-reveal><JourneyForm title="Plan Your Trip" buttonLabel="Get Started" /></div></div></section>

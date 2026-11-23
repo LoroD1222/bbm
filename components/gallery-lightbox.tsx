@@ -87,7 +87,7 @@ export function GalleryLightbox({ items }: GalleryLightboxProps) {
             }}
             aria-label={`Open image ${index + 1} of ${items.length}: ${item.label}`}
           >
-            <FallbackImage src={item.src} fallbackSrc={item.fallbackSrc} alt={item.alt} fill sizes={index === 0 ? "45rem" : "27.5rem"} unoptimized />
+            <FallbackImage src={item.src} fallbackSrc={item.fallbackSrc} alt={item.alt} fill sizes={index === 0 ? "45rem" : "27.5rem"} />
             <span>{item.label}</span>
           </button>
         ))}
@@ -98,7 +98,7 @@ export function GalleryLightbox({ items }: GalleryLightboxProps) {
           <div className="gallery-lightbox__panel" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={captionId} onMouseDown={(event) => event.stopPropagation()}>
             <button ref={closeButtonRef} className="gallery-lightbox__close" type="button" onClick={() => setActiveIndex(null)} aria-label="Close gallery"><X aria-hidden="true" /></button>
             {items.length > 1 && <button className="gallery-lightbox__nav gallery-lightbox__nav--prev" type="button" onClick={() => setActiveIndex((index) => (index === null ? 0 : (index - 1 + items.length) % items.length))} aria-label="Previous image"><ChevronLeft aria-hidden="true" /></button>}
-            <div className="gallery-lightbox__image"><FallbackImage src={activeItem.src} fallbackSrc={activeItem.fallbackSrc} alt={activeItem.alt} fill sizes="90vw" priority unoptimized /></div>
+            <div className="gallery-lightbox__image"><FallbackImage src={activeItem.src} fallbackSrc={activeItem.fallbackSrc} alt={activeItem.alt} fill sizes="90vw" priority /></div>
             {items.length > 1 && <button className="gallery-lightbox__nav gallery-lightbox__nav--next" type="button" onClick={() => setActiveIndex((index) => (index === null ? 0 : (index + 1) % items.length))} aria-label="Next image"><ChevronRight aria-hidden="true" /></button>}
             <p id={captionId} aria-live="polite">{activeItem.label} <span>{(activeIndex ?? 0) + 1} / {items.length}</span></p>
           </div>
