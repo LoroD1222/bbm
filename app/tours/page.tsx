@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Experience } from "@/components/experience";
 import { JourneyButton } from "@/components/journey-button";
 import { JourneyFooter } from "@/components/journey-footer";
-import { JourneyForm } from "@/components/journey-form";
 import { TripsExplorer } from "@/components/trips-explorer";
 import {getTripsForList} from "@/lib/trip-data";
 
@@ -74,7 +73,7 @@ export default async function ToursPage() {
           <Image className="custom-trip__background" src="/assets/figma/pages/custom-cta-section.jpg" alt="" fill sizes="100vw" />
           <div className="journey-shell custom-trip__layout">
             <div data-reveal><p className="journey-eyebrow">Tailor-Made Tanzania</p><h2>Not seeing your perfect trip?</h2><p>Tell us how you want to travel and our local experts will design a Tanzania journey completely around you. Routes, park permits, lodgings, and flights managed in one single plan.</p><ul><li><Mail aria-hidden="true" />info@bbmsafaris.com</li><li><Phone aria-hidden="true" />+255 757 662 052</li></ul></div>
-            <div data-reveal><JourneyForm /></div>
+            <div className="custom-trip__action" data-reveal><JourneyButton href="/#contact">Start Planning My Trip</JourneyButton><p>The enquiry form opens in a secure popup. No booking commitment.</p></div>
           </div>
         </section>
         <JourneyFooter />

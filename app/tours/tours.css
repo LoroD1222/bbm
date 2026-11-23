@@ -147,6 +147,8 @@
 .custom-trip ul { display: grid; gap: 0.625rem; padding: 0; list-style: none; color: var(--yellow); font-weight: 700; }
 .custom-trip li { display: flex; align-items: center; gap: 0.625rem; }
 .custom-trip li svg { width: 1.125rem; }
+.custom-trip__action, .detail-enquiry__action { display: grid; justify-items: start; align-content: center; gap: 1rem; }
+.custom-trip__action > p, .detail-enquiry__action > p { margin: 0; color: rgba(255,255,255,.68); font-size: .75rem; }
 
 .journey-form { padding: 2rem; border-radius: 1.125rem; color: var(--ink); background: white; box-shadow: 0 1rem 2.125rem rgba(0,0,0,.15); }
 .journey-form h3 { margin-bottom: 1.25rem; font-size: 1.3125rem; }
