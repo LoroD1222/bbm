@@ -56,14 +56,15 @@ export const TRIP_BY_SLUG_QUERY = defineQuery(`
   }
 `)
 
-export const RELATED_TRIPS_BY_TYPE_QUERY = defineQuery(`
+export const RELATED_TRIPS_QUERY = defineQuery(`
   *[
     _type == "trip" &&
     _id != $id &&
-    tripType == $tripType &&
     defined(slug.current)
-  ] | order(_createdAt desc)[0...3] {
+  ] {
     _id,
+    _createdAt,
+    "sameTripType": tripType == $tripType,
     title,
     "slug": slug.current,
     tripType,
@@ -71,7 +72,7 @@ export const RELATED_TRIPS_BY_TYPE_QUERY = defineQuery(`
     days,
     nights,
     startingPrice
-  }
+  } | order(sameTripType desc, _createdAt desc)[0...3]
 `)
 
 export const TRIPS_FOR_LIST_QUERY = defineQuery(`

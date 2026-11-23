@@ -356,12 +356,16 @@
 
 @media (max-width: 72.5rem) {
   .trips-hero__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
-  .detail-hero__layout { grid-template-columns: 1fr; }
-  .trips-hero__copy, .detail-hero__copy { max-width: 47.5rem; }
+  .trips-hero__copy { max-width: 47.5rem; }
   .trips-hero__collage { justify-self: stretch; width: 100%; grid-template-columns: 1.2fr 1fr; height: 24rem; }
   .trips-hero { padding-bottom: 0; }
   .detail-overview__facts { grid-template-columns: repeat(3,1fr); }
   .detail-enquiry__layout { grid-template-columns: 1fr 1fr; gap: 2.375rem; }
+}
+
+@media (max-width: 64rem) {
+  .detail-hero__layout { grid-template-columns: 1fr; }
+  .detail-hero__copy { max-width: 47.5rem; }
 }
 
 @media (min-width: 56.3125rem) {

@@ -13,6 +13,7 @@ import {detailAssets} from '@/lib/journeys'
 import {tripImageUrl} from '@/lib/sanity-image'
 import type {TripImage, TripPageData} from '@/lib/trip-types'
 import {Experience} from './experience'
+import {FallbackImage} from './fallback-image'
 import {GalleryLightbox} from './gallery-lightbox'
 import {JourneyButton} from './journey-button'
 import {JourneyFooter} from './journey-footer'
@@ -36,6 +37,17 @@ const accommodationPlaceholderByLevel: Record<string, string> = {
   classic: '/assets/figma/pages/detail-lodge-classic.png',
   comfort: '/assets/figma/pages/detail-lodge-comfort.png',
   luxury: '/assets/figma/pages/detail-lodge-premium.png',
+}
+
+const relatedImageFallbacksByTripType: Record<string, readonly string[]> = {
+  'private-safari': ['/assets/figma/pages/detail-related-01.png', '/assets/figma/pages/detail-related-02.png', '/assets/figma/pages/detail-related-03.png'],
+  'wildlife-safari': ['/assets/figma/pages/detail-related-01.png', '/assets/figma/pages/detail-related-02.png', '/assets/figma/pages/detail-related-03.png'],
+  'mountain-trekking': ['/assets/figma/pages/featured-kilimanjaro.png', '/assets/figma/pages/style-kilimanjaro.png', '/assets/figma/pages/trips-hero-mountain.png'],
+  beach: ['/assets/figma/pages/trips-hero-beach.png', '/assets/figma/pages/style-bush-beach.png', '/assets/figma/hero-beach.png'],
+  'safari-plus-beach': ['/assets/figma/pages/style-bush-beach.png', '/assets/figma/pages/trips-hero-beach.png', '/assets/figma/pages/detail-related-01.png'],
+  family: ['/assets/figma/pages/trip-03.png', '/assets/figma/pages/trip-06.png', '/assets/figma/pages/trip-09.png'],
+  honeymoon: ['/assets/figma/pages/trips-hero-beach.png', '/assets/figma/hero-beach.png', '/assets/figma/pages/style-bush-beach.png'],
+  luxury: ['/assets/figma/pages/detail-related-03.png', '/assets/figma/pages/detail-related-02.png', '/assets/figma/pages/detail-related-01.png'],
 }
 
 function duration(days: number, nights: number) {
@@ -77,8 +89,9 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
   const tripDuration = duration(trip.days, trip.nights)
   const includedItems = [...trip.included.map((item) => labelFor(serviceLabel, item)), ...trip.extraIncluded]
   const excludedItems = [...trip.excluded.map((item) => labelFor(serviceLabel, item)), ...trip.extraExcluded]
-  const galleryItems = trip.gallery.slice(0, 3).map((image) => ({
+  const galleryItems = trip.gallery.slice(0, 3).map((image, index) => ({
     src: tripImageUrl(image, 1600, 1200),
+    fallbackSrc: `/assets/figma/pages/detail-gallery-0${index + 1}.png`,
     alt: image.alt,
     label: image.alt,
   }))
@@ -195,9 +208,14 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
           return <article key={option._key} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><TripImageSlot image={image} alt={image.alt} width={900} height={650} sizes="(max-width: 43.75rem) 88vw, 31vw" /></div>{option.packageNote && <span>{option.packageNote}</span>}<h3>{labelFor(accommodationOptionTitle, option.level)}</h3><p>{option.description}</p></article>
         })}</div></div></section>}
 
-        {galleryItems.length > 0 && <section className="detail-gallery"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Captured Moments</p><h2>{trip.title} gallery</h2></div><GalleryLightbox items={galleryItems} /></div></section>}
+        {galleryItems.length > 0 && <section className="detail-gallery" id="gallery"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Captured Moments</p><h2>{trip.title} gallery</h2></div><GalleryLightbox items={galleryItems} /></div></section>}
 
-        {trip.relatedTrips.length > 0 && <section className="detail-related"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Continue The Adventure</p><h2>Continue your Tanzania journey</h2></div><div className="detail-related__grid">{trip.relatedTrips.map((related, index) => <article key={related._id} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><TripImageSlot image={related.coverImage} alt={related.coverImage?.alt ?? ''} width={900} height={620} sizes="(max-width: 43.75rem) 88vw, 31vw" /></div><p>{tripTypeLabel[related.tripType]}<span>{duration(related.days, related.nights)}</span></p><h3>{related.title}</h3><footer><strong>From {usd.format(related.startingPrice)} USD</strong><Link href={related._id.startsWith('fallback-') ? '/#contact' : `/tours/${related.slug}`}>View Trip</Link></footer></article>)}</div></div></section>}
+        {trip.relatedTrips.length > 0 && <section className="detail-related" id="related-trips"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Continue The Adventure</p><h2>Continue your Tanzania journey</h2></div><div className="detail-related__grid">{trip.relatedTrips.map((related, index) => {
+          const fallbackSet = relatedImageFallbacksByTripType[related.tripType] ?? relatedImageFallbacksByTripType['private-safari']
+          const relatedFallback = fallbackSet[index % fallbackSet.length]
+          const relatedSrc = imageUrl(related.coverImage, 900, 620) ?? relatedFallback
+          return <article key={related._id} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><FallbackImage src={relatedSrc} fallbackSrc={relatedFallback} alt={related.coverImage?.alt ?? `${related.title} tour`} fill sizes="(max-width: 43.75rem) 88vw, 31vw" unoptimized /></div><p>{tripTypeLabel[related.tripType]}<span>{duration(related.days, related.nights)}</span></p><h3>{related.title}</h3><footer><strong>From {usd.format(related.startingPrice)} USD</strong><Link href={related._id.startsWith('fallback-') ? '/#contact' : `/tours/${related.slug}`}>View Trip</Link></footer></article>
+        })}</div></div></section>}
 
         <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul></div><div data-reveal><JourneyForm title="Plan Your Trip" buttonLabel="Get Started" /></div></div></section>
         <JourneyFooter />

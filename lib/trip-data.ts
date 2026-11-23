@@ -1,6 +1,6 @@
 import {cache} from 'react'
 import type {Journey} from './journeys'
-import {RELATED_TRIPS_BY_TYPE_QUERY, TRIP_BY_SLUG_QUERY, TRIP_SLUGS_QUERY, TRIPS_FOR_LIST_QUERY} from './queries'
+import {RELATED_TRIPS_QUERY, TRIP_BY_SLUG_QUERY, TRIP_SLUGS_QUERY, TRIPS_FOR_LIST_QUERY} from './queries'
 import {client} from './sanity'
 import type {TripType} from './trip-options'
 import type {TripPageData} from './trip-types'
@@ -16,7 +16,7 @@ export const getTripBySlug = cache(async (slug: string): Promise<TripPageData | 
   if (!trip) return null
 
   const relatedTrips = await client.fetch(
-    RELATED_TRIPS_BY_TYPE_QUERY,
+    RELATED_TRIPS_QUERY,
     {id: trip._id, tripType: trip.tripType},
     {cache: 'no-store'},
   )
