@@ -98,16 +98,22 @@
 .stayCard h3 { margin: 0 0 0.4375rem; color: var(--itinerary-ink); font-size: 1.125rem; font-weight: 700; letter-spacing: -0.025em; }
 .stayCard p { max-width: 43rem; margin: 0; color: var(--itinerary-copy); font-size: 0.875rem; line-height: 1.7; }
 
-@media (max-width: 68.75rem) {
+@media (max-width: 80rem) {
+  .section { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
   .layout { grid-template-columns: minmax(0, 23.5rem) minmax(0, 1fr); gap: 2.5rem; }
-  .mapCanvas { height: 21rem; }
+  .content { padding-right: 0.75rem; }
+  .mapCanvas { height: 22rem; }
   .experienceWithImage { grid-template-columns: 1fr; }
   .experience figure { min-height: 18.75rem; }
   .dayMeta { flex-wrap: wrap; gap: 0.75rem; }
+  .accommodationLabel { flex: 1 1 15rem; }
+  .mealButton { flex: 1 1 18rem; justify-content: flex-start; white-space: normal; }
+  .mealButton > span { flex: 1 1 auto; min-width: 0; }
 }
 
 @media (max-width: 56.25rem) {
   .layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .content { padding-right: 0; }
   .sticky { position: static; }
   .mapCard { max-width: 48rem; }
   .mapCanvas { height: 26rem; }
