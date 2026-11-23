@@ -17,7 +17,6 @@ import {FallbackImage} from './fallback-image'
 import {GalleryLightbox} from './gallery-lightbox'
 import {JourneyButton} from './journey-button'
 import {JourneyFooter} from './journey-footer'
-import {JourneyForm} from './journey-form'
 import {ItineraryJourney} from './itinerary-journey'
 import {TripTypeIcon} from './trip-type-icon'
 
@@ -223,7 +222,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
           return <article key={related._id} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><FallbackImage src={relatedSrc} fallbackSrc={relatedFallback} alt={related.coverImage?.alt ?? `${related.title} tour`} fill sizes="(max-width: 43.75rem) 88vw, 31vw" /></div><p>{tripTypeLabel[related.tripType]}<span>{duration(related.days, related.nights)}</span></p><h3>{related.title}</h3><footer><strong>From {usd.format(related.startingPrice)} USD</strong><Link href={related._id.startsWith('fallback-') ? '/#contact' : `/tours/${related.slug}`}>View Trip</Link></footer></article>
         })}</div></div></section>}
 
-        <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul></div><div data-reveal><JourneyForm title="Plan Your Trip" buttonLabel="Get Started" /></div></div></section>
+        <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul></div><div className="detail-enquiry__action" data-reveal><JourneyButton href="#enquiry">Start Planning My Trip</JourneyButton><p>The enquiry form opens in a secure popup. No booking commitment.</p></div></div></section>
         <JourneyFooter />
       </main>
     </Experience>

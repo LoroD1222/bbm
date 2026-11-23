@@ -18,7 +18,6 @@ import {
   TreePalm,
 } from "lucide-react";
 import { Experience } from "@/components/experience";
-import { InquiryForm } from "@/components/inquiry-form";
 import { JourneyFooter } from "@/components/journey-footer";
 import { LogoMark } from "@/components/logo-mark";
 import { TourCarousel } from "@/components/tour-carousel";
@@ -268,7 +267,7 @@ export default async function Home() {
               <p className="section-label">Start planning</p>
               <h2>Your <span className="sun-word sun-word--flag">Tanzania</span> adventure starts with one message.</h2>
               <p>Tell us where you want to go, how long you have, and what kind of traveler you are. We&apos;ll take care of the rest — routes, permits, gear, guides, and every detail in between.</p>
-              <InquiryForm />
+              <ArrowLink href="#contact">Start Planning My Trip</ArrowLink>
             </div>
             <div className="contact__visual" data-reveal>
               <Image src={assets.contact} alt="Zebras on the Tanzanian savanna beneath Mount Kilimanjaro" fill sizes="(max-width: 56.25rem) 100vw, 53rem" />
