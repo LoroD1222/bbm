@@ -328,14 +328,15 @@
 .detail-related article footer { display: flex; justify-content: space-between; margin-block: 1.125rem; font-size: 0.8125rem; }
 .detail-related article footer a { font-weight: 700; text-decoration: underline; }
 
-.detail-enquiry { position: relative; overflow: hidden; padding: 6rem 0; color: white; background: var(--ink); isolation: isolate; }
+.detail-enquiry { position: relative; display: flex; align-items: center; overflow: hidden; padding: 6rem 0; color: white; background: var(--ink); isolation: isolate; }
 .detail-enquiry__background { z-index: 0; object-fit: cover; object-position: center; }
-.detail-enquiry__layout { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 35rem; align-items: center; gap: 4rem; }
+.detail-enquiry__layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 40rem); align-items: center; width: 100%; }
 .detail-enquiry h2 { max-width: 32.5rem; font-size: 2.75rem; font-weight: 700; }
 .detail-enquiry__layout > div:first-child > p { max-width: 33.75rem; margin-top: 1.125rem; color: rgba(255,255,255,.64); line-height: 1.65; }
 .detail-enquiry ul { display: grid; gap: 0.625rem; padding: 0; list-style: none; }
 .detail-enquiry li { display: flex; align-items: center; gap: 0.5625rem; font-size: 0.8125rem; font-weight: 700; }
 .detail-enquiry li svg { width: 1rem; color: var(--yellow); }
+.detail-enquiry__action { margin-top: 2rem; }
 
 /* Detail-page supporting copy uses a more readable scale than catalogue metadata. */
 .detail-page .detail-breadcrumbs { font-size: 0.875rem; }
@@ -373,7 +374,6 @@
   .trips-hero__collage { justify-self: stretch; width: 100%; grid-template-columns: 1.2fr 1fr; height: 24rem; }
   .trips-hero { padding-bottom: 0; }
   .detail-overview__facts { grid-template-columns: repeat(3,1fr); }
-  .detail-enquiry__layout { grid-template-columns: 1fr 1fr; gap: 2.375rem; }
 }
 
 @media (max-width: 64rem) {
