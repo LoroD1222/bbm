@@ -535,7 +535,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     align-items: start;
     gap: 3.75rem;
     min-height: 46.625rem;
-    padding-top: 10rem;
+    padding-top: 10.75rem;
   }
   .hero__copy { align-self: start; max-width: 36.1875rem; padding: 0.5rem 0 0; }
   .kicker { margin-bottom: 1.3125rem; font-size: 1.375rem; line-height: 1.3; }
