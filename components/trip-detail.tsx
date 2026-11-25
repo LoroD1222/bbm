@@ -129,7 +129,17 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
     <Experience>
       <main className="journeys-page detail-page" id="top">
         <section className="detail-hero" aria-labelledby="detail-title">
-          <TripHeroGallery items={heroGalleryItems} variant="background" />
+          <div className="detail-hero__background-gallery detail-hero__static-image detail-media-slot">
+            <FallbackImage
+              src={heroGalleryItems[0].src}
+              fallbackSrc={heroGalleryItems[0].fallbackSrc}
+              alt={heroGalleryItems[0].alt}
+              fill
+              sizes="100vw"
+              priority
+              quality={90}
+            />
+          </div>
           <div className="journey-shell detail-hero__layout">
             <div className="detail-hero__copy" data-reveal>
               <Link className="detail-hero__back" href="/tours"><ArrowLeft aria-hidden="true" />Back to trips</Link>
@@ -158,8 +168,16 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
         <section className="detail-overview" id="overview">
           <div className="journey-shell">
             <div className="detail-overview__intro" data-reveal>
-              <div><p className="journey-eyebrow journey-eyebrow--pill">The Experience</p><h2>Explore Tanzania at your own pace</h2><p>{trip.overview}</p></div>
-              <aside><h3>Why you&apos;ll love this trip</h3><ul>{trip.highlights.map((highlight) => <li key={highlight}><Check aria-hidden="true" />{highlight}</li>)}</ul></aside>
+              <div className="detail-overview__copy">
+                <p className="journey-eyebrow journey-eyebrow--pill">The Experience</p>
+                <h2>Explore Tanzania at your own pace</h2>
+                <p>{trip.overview}</p>
+                <div className="detail-overview__highlights">
+                  <h3>Why you&apos;ll love this trip</h3>
+                  <ul>{trip.highlights.map((highlight) => <li key={highlight}><Check aria-hidden="true" />{highlight}</li>)}</ul>
+                </div>
+              </div>
+              <TripHeroGallery items={heroGalleryItems} />
             </div>
             <div className="detail-overview__facts">{overviewFacts.map((fact, index) => { const Icon = fact.icon; return <article key={fact.title} data-reveal style={{transitionDelay: `${index * 45}ms`}}><Icon aria-hidden="true" /><span>{fact.title}</span><strong>{fact.value}</strong></article> })}</div>
           </div>
@@ -208,7 +226,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
           return <article key={related._id} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><FallbackImage src={relatedSrc} fallbackSrc={relatedFallback} alt={related.coverImage?.alt ?? `${related.title} tour`} fill sizes="(max-width: 43.75rem) 88vw, 31vw" /></div><p>{tripTypeLabel[related.tripType]}<span>{duration(related.days, related.nights)}</span></p><h3>{related.title}</h3><footer><strong>From {usd.format(related.startingPrice)} USD</strong><Link href={related._id.startsWith('fallback-') ? '/#contact' : `/tours/${related.slug}`}>View Trip</Link></footer></article>
         })}</div></div></section>}
 
-        <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" quality={95} /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul><div className="detail-enquiry__action"><JourneyButton href="#enquiry">Start Planning My Trip</JourneyButton><p>The enquiry form opens in a secure popup. No booking commitment.</p></div></div></div></section>
+        <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" quality={90} /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul><div className="detail-enquiry__action"><JourneyButton href="#enquiry">Start Planning My Trip</JourneyButton><p>The enquiry form opens in a secure popup. No booking commitment.</p></div></div></div></section>
         <JourneyFooter />
       </main>
     </Experience>
