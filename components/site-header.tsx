@@ -16,6 +16,7 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const usesOverlayHeader = isHome || pathname.startsWith("/destinations") || pathname.startsWith("/tours/");
   const planTripHref = pathname === "/tanzania-adventure" ? "#builder" : "/#contact";
 
   useEffect(() => {
@@ -25,7 +26,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className={`site-header${isHome ? "" : " site-header--solid"}`}>
+    <header className={`site-header${usesOverlayHeader ? "" : " site-header--solid"}`}>
       <div className="shell site-header__inner">
         <Link className="site-header__logo" href="/" aria-label="BBM Safaris home" onClick={() => setIsOpen(false)}>
           <LogoMark compact />

@@ -1,4 +1,4 @@
-import {Binoculars, CalendarCheck, Car, Check, Clock3, Hotel, MapPin, Star, SunMedium, X} from 'lucide-react'
+import {ArrowLeft, Binoculars, Car, Check, Clock3, Hotel, MapPin, Star, SunMedium, X} from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -20,7 +20,6 @@ import {JourneyButton} from './journey-button'
 import {JourneyFooter} from './journey-footer'
 import {ItineraryJourney} from './itinerary-journey'
 import {TripHeroGallery} from './trip-hero-gallery'
-import {TripTypeIcon} from './trip-type-icon'
 
 const usd = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -129,6 +128,22 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
   return (
     <Experience>
       <main className="journeys-page detail-page" id="top">
+        <section className="detail-hero" aria-labelledby="detail-title">
+          <TripHeroGallery items={heroGalleryItems} variant="background" />
+          <div className="journey-shell detail-hero__layout">
+            <div className="detail-hero__copy" data-reveal>
+              <Link className="detail-hero__back" href="/tours"><ArrowLeft aria-hidden="true" />Back to trips</Link>
+              <p className="detail-hero__price">From <strong>{usd.format(trip.startingPrice)}</strong> USD</p>
+              <h1 id="detail-title">{trip.title}</h1>
+              <p className="detail-hero__summary">{trip.summary}</p>
+              <div className="detail-hero__rating" aria-label="TripAdvisor rating: 5 out of 5 stars">
+                <div><Image src="/assets/tripadvisor-icon.png" alt="" width={36} height={36} aria-hidden="true" /><strong>Tripadvisor</strong></div>
+                <p><b>5.0</b><span aria-hidden="true">★ ★ ★ ★ ★</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <nav className="detail-subnav" aria-label="Trip page sections">
           <div className="journey-shell">
             <div>
@@ -143,37 +158,6 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
             </p>
           </div>
         </nav>
-
-        <section className="detail-hero" aria-labelledby="detail-title">
-          <div className="detail-pattern" aria-hidden="true" />
-          <div className="journey-shell detail-hero__layout">
-            <div className="detail-hero__copy" data-reveal>
-              <p className="journey-eyebrow"><TripTypeIcon tripType={trip.tripType} aria-hidden="true" />{tripTypeLabel[trip.tripType]}</p>
-              <p className="detail-breadcrumbs">Tours / {tripTypeLabel[trip.tripType]} / {trip.title}</p>
-              <h1 id="detail-title">{trip.title}</h1>
-              <p>{trip.summary}</p>
-              <div className="detail-hero__facts">
-                <span><Clock3 aria-hidden="true" />{tripDuration}</span>
-                {trip.atAGlance.slice(0, 3).map((item, index) => {
-                  const Icon = index === 0 ? Car : index === 1 ? MapPin : CalendarCheck
-                  return <span key={item}><Icon aria-hidden="true" />{labelFor(atAGlanceLabel, item)}</span>
-                })}
-              </div>
-              <div className="detail-hero__actions">
-                <div>
-                  <JourneyButton href="#enquiry">Request This Trip</JourneyButton>
-                  <JourneyButton href={trip.itineraryPdfUrl ?? '#itinerary'} secondary>{trip.itineraryPdfUrl ? 'Download Itinerary' : 'View Itinerary'}</JourneyButton>
-                </div>
-                <aside>
-                  <span>Starting Price</span>
-                  <strong>{usd.format(trip.startingPrice)} <small>USD</small></strong>
-                  <p>Per person · based on four travellers. Flexible dates and tailored stays.</p>
-                </aside>
-              </div>
-            </div>
-            <TripHeroGallery items={heroGalleryItems} />
-          </div>
-        </section>
 
         <section className="detail-overview" id="overview">
           <div className="journey-shell">

@@ -10,7 +10,7 @@ export type TripHeroGalleryItem = {
   alt: string
 }
 
-export function TripHeroGallery({items}: Readonly<{items: readonly TripHeroGalleryItem[]}>) {
+export function TripHeroGallery({items, variant = 'panel'}: Readonly<{items: readonly TripHeroGalleryItem[]; variant?: 'background' | 'panel'}>) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isExpanded, setIsExpanded] = useState(false)
   const captionId = useId()
@@ -19,6 +19,7 @@ export function TripHeroGallery({items}: Readonly<{items: readonly TripHeroGalle
   const expandButtonRef = useRef<HTMLButtonElement | null>(null)
   const activeItem = items[activeIndex]
   const hasMultipleImages = items.length > 1
+  const isBackground = variant === 'background'
 
   const showPrevious = () => setActiveIndex((index) => (index - 1 + items.length) % items.length)
   const showNext = () => setActiveIndex((index) => (index + 1) % items.length)
@@ -67,7 +68,7 @@ export function TripHeroGallery({items}: Readonly<{items: readonly TripHeroGalle
 
   return (
     <>
-      <div className="detail-hero__image detail-media-slot" data-reveal aria-roledescription="carousel" aria-label="Trip photo gallery">
+      <div className={`${isBackground ? 'detail-hero__background-gallery' : 'detail-hero__image'} detail-media-slot`} data-reveal={isBackground ? undefined : true} aria-roledescription="carousel" aria-label="Trip photo gallery">
         <div className="detail-hero__slide" aria-live="polite">
           <FallbackImage
             key={activeItem.src}
@@ -75,7 +76,7 @@ export function TripHeroGallery({items}: Readonly<{items: readonly TripHeroGalle
             fallbackSrc={activeItem.fallbackSrc}
             alt={activeItem.alt}
             fill
-            sizes="(max-width: 42.5rem) calc(100vw - 2rem), 43rem"
+            sizes={isBackground ? '100vw' : '(max-width: 42.5rem) calc(100vw - 2rem), 43rem'}
             priority={activeIndex === 0}
             quality={90}
           />
