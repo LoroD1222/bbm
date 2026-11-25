@@ -5,8 +5,8 @@
 @import "tailwindcss";
 
 :root {
-  --site-shell: 90rem;
-  --site-gutter: 3rem;
+  --site-shell: 1440px;
+  --site-gutter: 48px;
   --site-container-width: min(calc(100% - var(--site-gutter)), var(--site-shell));
   --ink: #1e231f;
   --ink-2: #2b302c;
@@ -410,7 +410,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 @media (max-width: 43.75rem) {
-  :root { --site-gutter: 2rem; }
+  :root { --site-gutter: 32px; }
 }
 
 @media (max-width: 38.75rem) {
