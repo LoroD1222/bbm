@@ -70,7 +70,6 @@ export function PlanTripModal({ children }: Readonly<{ children: ReactNode }>) {
             <h2 id="plan-trip-modal-title">Let&apos;s plan your Tanzania journey</h2>
             <p className="plan-trip-modal__intro">Tell us the basics and our Arusha team will reply within one working day.</p>
             <InquiryForm title="Start planning" buttonLabel="Talk to a trip planner" />
-            <p className="plan-trip-modal__note">Your details stay with BBM Safaris. No obligation to book.</p>
           </div>
         </div>
       )}

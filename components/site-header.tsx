@@ -16,7 +16,7 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const usesOverlayHeader = isHome || pathname.startsWith("/destinations") || pathname.startsWith("/tours/");
+  const usesOverlayHeader = isHome || pathname.startsWith("/tours/");
   const planTripHref = pathname === "/tanzania-adventure" ? "#builder" : "/#contact";
 
   useEffect(() => {

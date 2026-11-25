@@ -5,6 +5,9 @@
 @import "tailwindcss";
 
 :root {
+  --site-shell: 90rem;
+  --site-gutter: 3rem;
+  --site-container-width: min(calc(100% - var(--site-gutter)), var(--site-shell));
   --ink: #1e231f;
   --ink-2: #2b302c;
   --yellow: #fcd00f;
@@ -55,7 +58,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .analytics-consent button { flex: 1; }
 }
 
-.shell { width: min(calc(100% - 4.5rem), 93.5rem); margin-inline: auto; }
+.shell { width: var(--site-container-width); margin-inline: auto; }
 .section { padding: clamp(6rem, 8vw, 8.5rem) 0; }
 .image-frame { position: relative; overflow: hidden; }
 
@@ -334,7 +337,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .plan-trip-modal .inquiry-form__submit { min-height: 3.5rem; margin-top: 1.25rem; font-size: .9rem; }
 .plan-trip-modal .trip-enquiry-form__actions { margin-top: 1.25rem; }
 .plan-trip-modal .trip-enquiry-form__actions .inquiry-form__submit { margin-top: 0; }
-.plan-trip-modal__note { margin: 1rem 0 0; color: #767a75; font-size: .7rem; text-align: center; }
 
 .footer { padding: 4.5rem 0 1.375rem; background: #fdfaf4; }
 .footer__grid { display: grid; grid-template-columns: 1.5fr repeat(3, .7fr); gap: clamp(2rem, 5vw, 6rem); }
@@ -349,7 +351,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .footer__bottom a { color: var(--ink); font-weight: 700; }
 
 @media (max-width: 78.75rem) {
-  .shell { width: min(calc(100% - 3rem), 70rem); }
   .site-header__contact a:first-child { display: none; }
   .hero__layout { grid-template-columns: minmax(0,.95fr) minmax(31.25rem,1.05fr); gap: 2rem; }
   .hero-collage__logo { right: -0.125rem; width: 11.875rem; }
@@ -359,7 +360,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 @media (max-width: 61.25rem) {
-  .shell { width: min(calc(100% - 2.5rem), 47.5rem); }
   .section { padding: 6rem 0; }
   .site-header__inner { min-height: 5.375rem; grid-template-columns: auto 1fr auto; }
   .site-header__logo { width: 4.75rem; }
@@ -409,9 +409,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero__actions .cta-link { width: 100%; min-width: 0; }
 }
 
+@media (max-width: 43.75rem) {
+  :root { --site-gutter: 2rem; }
+}
+
 @media (max-width: 38.75rem) {
   body { font-size: 1rem; }
-  .shell { width: calc(100% - 1.5rem); }
   .section { padding: 4.75rem 0; }
   h1 { font-size: clamp(2.5rem, 10.5vw, 3.125rem); line-height: 1.05; }
   h2 { font-size: clamp(2rem, 8.5vw, 2.375rem); line-height: 1.1; }
@@ -520,7 +523,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   h1, h2 { font-weight: 700; }
   h1 { font-size: 3.25rem; line-height: 1.3; letter-spacing: -.035em; }
   h2 { font-size: 3.375rem; line-height: 1.16; letter-spacing: -.04em; }
-  .shell { width: min(calc(100% - 4.5rem), 93.5rem); }
   .section { padding: 0; }
 
   .site-header { height: 7.5rem; }
@@ -540,7 +542,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     align-items: start;
     gap: 3.75rem;
     min-height: 46.625rem;
-    padding-block: 7.5rem;
+    padding: 10rem 0 5rem;
   }
   .hero__copy { align-self: start; max-width: 36.1875rem; padding: 0.5rem 0 0; }
   .kicker { margin-bottom: 1.3125rem; font-size: 1.375rem; line-height: 1.3; }
@@ -570,7 +572,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-collage__logo { z-index: 4; left: 20.5625rem; right: auto; top: calc(3.125rem + 10px); width: 12.625rem; transform: translateY(-50%); }
 
   .trust { height: 6.9375rem; }
-  .trust__grid { width: min(calc(100% - 4.5rem), 93.5rem); margin-inline: auto; grid-template-columns: repeat(3, 1fr); }
+  .trust__grid { width: var(--site-container-width); margin-inline: auto; grid-template-columns: repeat(3, 1fr); }
   .trust__grid > div { position: relative; min-height: 6.9375rem; padding-inline: 3.125rem; border-right: 0; }
   .trust__grid > div:first-child { padding-left: 2.0625rem; }
   .trust__grid > div:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 1.0625rem; width: 1px; height: 4.875rem; background: var(--line); }
@@ -611,7 +613,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .tour-card__body strong span { font-weight: 500; }
 
   .expertise { height: 39.0625rem; }
-  .expertise__layout { position: relative; display: block; width: 91.875rem; height: 30.6875rem; padding-top: 3.375rem; }
+  .expertise__layout { position: relative; display: block; width: var(--site-container-width); height: 30.6875rem; padding-top: 3.375rem; }
   .expertise__copy { position: absolute; left: 0; top: 3.375rem; width: 39.8125rem; }
   .expertise__copy .yellow-label { margin-bottom: 1rem; padding: 0.25rem 0.5rem; font-size: 1.0625rem; letter-spacing: 0; text-transform: none; }
   .expertise__copy h2 { width: 39.3125rem; font-size: 3.0625rem; line-height: 1.16; }
@@ -625,7 +627,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .expertise__logo { left: 0; top: 50%; width: 12.375rem; }
 
   .destinations { height: 60.9375rem; margin-top: -0.25rem; padding-top: 5.25rem; padding-bottom: 0; }
-  .destinations > .shell { width: 89.0625rem; }
+  .destinations > .shell { width: var(--site-container-width); }
   .center-heading { max-width: 70.9375rem; margin-bottom: 2.9375rem; }
   .center-heading .section-label { margin-bottom: 1.4375rem; font-size: 1.25rem; letter-spacing: 0; text-transform: none; }
   .center-heading h2 { font-size: 3.375rem; }
@@ -639,7 +641,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .destination-card p { font-size: 0.9375rem; line-height: 1.3; }
 
   .planning { position: relative; height: 64.375rem; }
-  .planning__layout { position: relative; display: block; width: 87.375rem; height: 64.375rem; }
+  .planning__layout { position: relative; display: block; width: var(--site-container-width); height: 64.375rem; }
   .planning__content { position: absolute; left: 0; top: 9.375rem; width: 50.625rem; }
   .planning__content .yellow-label { margin-bottom: 1.75rem; padding: 0.3125rem 0.8125rem; font-size: 1.0625rem; letter-spacing: 0; text-transform: none; }
   .planning__content h2 { font-size: 3.375rem; }
@@ -660,7 +662,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .planning-collage__bottom { left: 6.3125rem; right: auto; bottom: 0; width: 28.3125rem; height: 11.1875rem; border: 0; }
 
   .testimonials { position: relative; z-index: 2; min-height: 48.375rem; overflow: visible; padding-block: 4.8125rem 8rem; }
-  .testimonials > .shell { width: 88rem; }
+  .testimonials > .shell { width: var(--site-container-width); }
   .testimonials .center-heading { margin-bottom: 1.5625rem; }
   .testimonials .yellow-label { margin-bottom: 1rem; padding: 0.375rem 1rem; font-size: 0.875rem; }
   .testimonials h2 { font-size: 3rem; }
@@ -678,7 +680,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
   .team { height: 63.5rem; margin-top: -3.8125rem; padding-top: 20.375rem; background: var(--ink) url("/assets/figma/reference/team-pattern.png") center / cover no-repeat; }
   .team::after { display: none; }
-  .team .shell { width: 88rem; }
+  .team .shell { width: var(--site-container-width); }
   .team__layout { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: center; gap: 3rem; }
   .team__intro { align-self: center; padding: 0; }
   .team__intro .section-label { margin-bottom: 1.0625rem; font-size: 0.875rem; letter-spacing: 0; }
@@ -693,7 +695,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .team-card__content > span { display: block; color: rgba(255,255,255,.75); font-size: 0.875rem; line-height: 1.4; }
 
   .contact { position: relative; z-index: 4; height: 28rem; overflow: visible; }
-  .contact__layout { position: absolute; top: -7rem; left: 50%; display: block; width: min(90rem, calc(100vw - 4rem)); height: 32rem; min-height: 0; overflow: hidden; transform: translateX(-50%); border: 1px solid rgba(0,0,0,.24); border-radius: 1.25rem; background: white; }
+  .contact__layout { position: absolute; top: -7rem; left: 50%; display: block; width: var(--site-container-width); height: 32rem; min-height: 0; overflow: hidden; transform: translateX(-50%); border: 1px solid rgba(0,0,0,.24); border-radius: 1.25rem; background: white; }
   .contact__content { position: relative; z-index: 4; display: flex; width: 40rem; height: 100%; flex-direction: column; align-items: flex-start; justify-content: center; padding: 3.5rem; }
   .contact__content .section-label { display: none; }
   .contact__content h2 { width: 33rem; max-width: 100%; font-size: 2.55rem; line-height: 1.16; }
@@ -711,7 +713,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .inquiry-form__submit { min-height: 3.25rem; margin-top: 1.25rem; border-radius: 0.75rem; font-size: 1rem; }
 
   .footer { position: relative; height: 29.0625rem; padding: 2rem 0 0; }
-  .footer .shell { width: 88rem; }
+  .footer .shell { width: var(--site-container-width); }
   .footer__grid { grid-template-columns: 25rem 12.5rem 12.5rem 21.875rem; gap: 5.375rem; }
   .footer__brand .brand { width: 9.6875rem; height: 6.5625rem; margin-bottom: 1.5rem; }
   .footer__brand > p { width: 25rem; max-width: none; font-size: 1rem; line-height: 1.5; }
