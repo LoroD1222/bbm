@@ -45,7 +45,7 @@
 .trips-hero__collage > div { display: grid; gap: 1rem; }
 .trips-hero__collage > div, .trips-hero__collage span { position: relative; overflow: hidden; border-radius: 1.25rem; }
 .trips-hero__collage span { display: block; }
-.trips-hero__collage img { transition: transform var(--slow) var(--ease-out); }
+.trips-hero__collage img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow) var(--ease-out); }
 .trips-hero__collage:hover img { transform: scale(1.035); }
 
 .trips-filter { padding: 3rem 0; background: #f2ecdd; }

@@ -6,6 +6,7 @@ import { JourneyFooter } from "@/components/journey-footer";
 import { TripsExplorer } from "@/components/trips-explorer";
 import {getTripsForList} from "@/lib/trip-data";
 import {GOOGLE_REVIEWS_URL} from "@/lib/site";
+import {travelerReviews} from "@/lib/traveler-reviews";
 
 export const revalidate = 3600;
 
@@ -23,12 +24,6 @@ const benefits = [
   { title: "Personal 24/7 Support", text: "Total peace of mind with dedicated local coordinators from booking to departure.", icon: ShieldCheck },
 ] as const;
 
-const reviews = [
-  { image: "/assets/figma/reference/review-safari.png", alt: "Great Migration herds crossing the Serengeti plains", quote: "Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.", name: "Sarah & David K.", trip: "Bush & Beach Safari - 12 Days" },
-  { image: "/assets/travel-styles/kilimanjaro-trekkers.jpg", alt: "Trekkers climbing rocky terrain on Mount Kilimanjaro", quote: "Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.", name: "Marcus Chen", trip: "Kilimanjaro Climb Machame - 8 Days" },
-  { image: "/assets/figma/reference/review-zanzibar.png", alt: "A dhow beside a palm-lined Zanzibar beach", quote: "Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.", name: "Elena Petrova", trip: "Wildlife & Zanzibar - 10 Days" },
-] as const;
-
 export default async function ToursPage() {
   return (
     <Experience>
@@ -43,8 +38,8 @@ export default async function ToursPage() {
               <div className="trips-hero__metrics"><div><strong>100%</strong><span>Tailor-Made Route Design</span></div><i /><div><strong>Local</strong><span>Arusha-Based Planning</span></div></div>
             </div>
             <div className="trips-hero__collage" data-reveal>
-              <div className="trips-hero__mountain"><Image src="/assets/figma/pages/trips-hero-balloon-safari.png" alt="Hot-air balloons above the Tanzanian savanna" fill priority sizes="19.375rem" /></div>
-              <div><span><Image src="/assets/figma/pages/trips-hero-kilimanjaro-canoeing.png" alt="Canoeists beneath Mount Kilimanjaro" fill priority sizes="16.25rem" /></span><span><Image src="/assets/figma/pages/trips-hero-mountain-trek.png" alt="Trekkers on the slopes of Mount Kilimanjaro" fill priority sizes="16.25rem" /></span></div>
+              <div className="trips-hero__mountain"><Image src="/assets/figma/pages/trips-hero-balloon-safari-hd.webp" alt="Hot-air balloons above the Tanzanian savanna" fill priority quality={90} sizes="19.375rem" /></div>
+              <div><span><Image src="/assets/figma/pages/trips-hero-kilimanjaro-canoeing-hd.webp" alt="Canoeists beneath Mount Kilimanjaro" fill priority quality={90} sizes="16.25rem" /></span><span><Image src="/assets/figma/pages/trips-hero-mountain-trek-hd.webp" alt="Trekkers on the slopes of Mount Kilimanjaro" fill priority quality={90} sizes="16.25rem" /></span></div>
             </div>
           </div>
         </section>
@@ -68,7 +63,7 @@ export default async function ToursPage() {
         <section className="trips-reviews">
           <div className="journey-shell">
             <div className="trips-reviews__heading" data-reveal><div><p className="journey-eyebrow journey-eyebrow--pill">Reviews</p><h2>What Our Travelers Say</h2></div><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer"><Image src="/assets/google-icon.svg" alt="" width={18} height={18} />Read BBM reviews on Google</a></div>
-            <div className="trips-reviews__grid">{reviews.map((review, index) => <article key={review.name} data-reveal style={{ transitionDelay: `${index * 70}ms` }}><div><Image src={review.image} alt={review.alt} fill sizes="(max-width: 43.75rem) 84vw, 31vw" /></div><p className="trips-reviews__stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" />)}</p><blockquote>“{review.quote}”</blockquote><footer><strong>{review.name}</strong><span>{review.trip}</span></footer></article>)}</div>
+            <div className="trips-reviews__grid">{travelerReviews.map((review, index) => <article key={review.name} data-reveal style={{ transitionDelay: `${index * 70}ms` }}><div><Image src={review.image} alt={review.alt} fill sizes="(max-width: 43.75rem) 84vw, 31vw" /></div><p className="trips-reviews__stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" />)}</p><blockquote>“{review.quote}”</blockquote><footer><strong>{review.name}</strong><span>{review.trip}</span></footer></article>)}</div>
           </div>
         </section>
 

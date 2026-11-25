@@ -12,6 +12,7 @@ import {
 import {detailAssets} from '@/lib/journeys'
 import {tripImageUrl} from '@/lib/sanity-image'
 import {GOOGLE_REVIEWS_URL} from '@/lib/site'
+import {travelerReviews} from '@/lib/traveler-reviews'
 import type {TripImage, TripPageData} from '@/lib/trip-types'
 import {Experience} from './experience'
 import {FallbackImage} from './fallback-image'
@@ -26,12 +27,6 @@ const usd = new Intl.NumberFormat('en-US', {
   currency: 'USD',
   maximumFractionDigits: 0,
 })
-
-const travelerReviews = [
-  {image: '/assets/figma/reference/review-safari.png', alt: 'Great Migration herds crossing the Serengeti plains', quote: 'Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.', name: 'Sarah & David K.', trip: 'Bush & Beach Safari - 12 Days'},
-  {image: '/assets/travel-styles/kilimanjaro-trekkers.jpg', alt: 'Trekkers climbing rocky terrain on Mount Kilimanjaro', quote: 'Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.', name: 'Marcus Chen', trip: 'Kilimanjaro Climb Machame - 8 Days'},
-  {image: '/assets/figma/reference/review-zanzibar.png', alt: 'A dhow beside a palm-lined Zanzibar beach', quote: 'Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.', name: 'Elena Petrova', trip: 'Wildlife & Zanzibar - 10 Days'},
-] as const
 
 const accommodationPlaceholderByLevel: Record<string, string> = {
   classic: '/assets/bbm-drive/mobile-tented-camp.jpg',

@@ -24,6 +24,7 @@ import { TourCarousel } from "@/components/tour-carousel";
 import { destinations as destinationList, homeDestinationSlugs } from "@/lib/destinations";
 import { getTripsForList } from "@/lib/trip-data";
 import { GOOGLE_REVIEWS_URL } from "@/lib/site";
+import { travelerReviews } from "@/lib/traveler-reviews";
 
 export const revalidate = 3600;
 
@@ -47,12 +48,6 @@ const planningSteps = [
   { number: "02", title: "Get a real itinerary back", text: "We reply with a draft route and indicative pricing based on what you've told us — not a generic brochure.", icon: FileText },
   { number: "03", title: "Refine it together", text: "Move parks around, add or drop Kilimanjaro or Zanzibar, adjust accommodation level — as many rounds as you need.", icon: RefreshCw },
   { number: "04", title: "Book with a confirmed itinerary", text: "Once you're happy, we confirm dates, accommodation and vehicles, and send a final booking confirmation.", icon: CalendarCheck },
-] as const;
-
-const reviews = [
-  { image: "/assets/figma/reference/review-safari.png", alt: "Great Migration herds crossing the Serengeti plains", quote: "Our tailor-made safari across the Serengeti and Ngorongoro Crater exceeded every expectation. Seeing the Great Migration up close was a life-changing moment. Everything was timed perfectly.", name: "Sarah & David K.", trip: "Bush & Beach Safari - 12 Days" },
-  { image: "/assets/travel-styles/kilimanjaro-trekkers.jpg", alt: "Trekkers climbing rocky terrain on Mount Kilimanjaro", quote: "Climbing Mount Kilimanjaro via Lemosho was tough, but the BBM team guided us with unbelievable care and expertise. Pushing through summit night was made possible by their incredible crew.", name: "Marcus Chen", trip: "Kilimanjaro Climb Machame - 8 Days" },
-  { image: "/assets/figma/reference/review-zanzibar.png", alt: "A dhow beside a palm-lined Zanzibar beach", quote: "Zanzibar was pure paradise. Combining our dusty game drives with quiet, breezy beaches in Stone Town was the ultimate itinerary layout. Having a single contact made it so stress-free.", name: "Elena Petrova", trip: "Wildlife & Zanzibar - 10 Days" },
 ] as const;
 
 const team = [
@@ -225,7 +220,7 @@ export default async function Home() {
               </a>
             </div>
             <div className="review-grid">
-              {reviews.map((review, index) => (
+              {travelerReviews.map((review, index) => (
                 <article className="review-card" key={review.name} data-reveal style={{ transitionDelay: `${index * 75}ms` }}>
                   <div className="review-card__image image-frame"><Image src={review.image} alt={review.alt} fill sizes="(max-width: 47.5rem) 88vw, 31vw" /></div>
                   <div className="review-card__content">
