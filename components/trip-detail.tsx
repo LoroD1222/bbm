@@ -5,7 +5,6 @@ import {
   accommodationOptionTitle,
   atAGlanceLabel,
   formatMonths,
-  seasonLabel,
   serviceLabel,
   tripTypeLabel,
 } from '@/lib/trip-options'
@@ -135,7 +134,6 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
             <div>
               <a href="#overview">Overview</a>
               <a href="#itinerary">Itinerary</a>
-              <a href="#pricing">Pricing</a>
               <a href="#included">Included</a>
               <a href="#enquiry" data-plan-trip>Enquire</a>
             </div>
@@ -188,8 +186,6 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
         </section>
 
         <ItineraryJourney trip={trip} />
-
-        <section className="detail-pricing" id="pricing"><div className="detail-pattern" aria-hidden="true" /><div className="journey-shell"><div className="journey-heading journey-heading--left journey-heading--inverse" data-reveal><p>Pricing &amp; Seasons</p><h2>Choose the travel period that suits you</h2><span>Prices are per person in USD and vary by season, group size, and accommodation level.</span></div><div className="detail-pricing__layout" data-reveal><div className="detail-pricing__table" role="table" aria-label={`${trip.title} seasonal prices`}><div className="detail-pricing__row detail-pricing__head" role="row"><span>Season</span><span>2 Travellers</span><span>4 Travellers</span><span>6+ Travellers</span></div>{trip.seasonalRates.map((rate) => <div className="detail-pricing__row" role="row" key={rate._key}><span><strong>{rate.season === 'custom' ? rate.customLabel || 'Custom season' : labelFor(seasonLabel, rate.season)}</strong><small>{formatMonths(rate.months)}</small></span><span>{usd.format(rate.priceForTwo)} <small>Per person</small></span><span>{usd.format(rate.priceForFour)} <small>Per person</small></span><span>{usd.format(rate.priceForSixPlus)} <small>Per person</small></span></div>)}</div><aside><div className="detail-pricing__visual detail-media-slot"><TripImageSlot image={trip.coverImage} alt={trip.coverImage?.alt ?? ''} width={680} height={460} sizes="21.25rem" /></div><p><strong>Included at every level</strong>Private guide, planned logistics, and the services listed for this trip.</p></aside></div><div className="detail-pricing__cta"><p>Your final quote is tailored to your dates, party size, accommodation level, and optional experiences.</p><JourneyButton href="#enquiry">Create My Custom Safari</JourneyButton><small>No obligation. Local safari experts reply within 24 hours.</small></div></div></section>
 
         <section className="detail-included" id="included"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Trip Specifics</p><h2>What&apos;s included and excluded</h2></div><div className="detail-included__grid"><article data-reveal><h3><Check aria-hidden="true" />Included in your trip</h3><ul>{includedItems.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul></article><article data-reveal><h3><X aria-hidden="true" />Not included in your trip</h3><ul>{excludedItems.map((item) => <li key={item}><X aria-hidden="true" />{item}</li>)}</ul></article></div></div></section>
 

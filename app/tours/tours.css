@@ -252,28 +252,6 @@
 .detail-overview__facts strong { margin-top: 0.25rem; font-size: 0.75rem; }
 
 
-.detail-pricing { position: relative; overflow: hidden; padding: 4.5rem 0; color: white; background: var(--ink) url("/assets/dark-background.jpg") center / cover no-repeat; }
-.detail-pricing .journey-heading > p { width: auto; padding: 0; border-radius: 0; color: var(--yellow); background: transparent; font-size: 0.875rem; letter-spacing: 0.02em; }
-.detail-pricing .detail-pattern { opacity: .08; background: url("/assets/figma/reference/team-pattern.png") center / cover no-repeat; }
-.detail-pricing > .journey-shell { position: relative; }
-.detail-pricing__layout { display: grid; grid-template-columns: 1fr 21.25rem; gap: 2.25rem; align-items: stretch; }
-.detail-pricing__table { align-self: start; overflow: hidden; border: 1px solid rgba(255,255,255,.18); border-radius: 0.875rem; }
-.detail-pricing__row { display: grid; grid-template-columns: 1.4fr repeat(3,1fr); min-height: 5.125rem; border-top: 1px solid rgba(255,255,255,.12); }
-.detail-pricing__row:first-child { border-top: 0; }
-.detail-pricing__row > span { display: grid; place-content: center; padding: 0.875rem; border-left: 1px solid rgba(255,255,255,.12); color: white; font-size: 1.25rem; font-weight: 700; }
-.detail-pricing__row > span:first-child { place-content: center start; border-left: 0; font-size: 0.875rem; }
-.detail-pricing__row small { display: block; margin-top: 0.1875rem; color: rgba(255,255,255,.48); font-size: 0.5625rem; font-weight: 600; }
-.detail-pricing__head { min-height: 2.8125rem; color: var(--yellow); background: rgba(255,255,255,.05); }
-.detail-pricing__head > span { color: var(--yellow); font-size: 0.625rem; text-transform: uppercase; }
-.detail-pricing__row:not(.detail-pricing__head) > span:nth-child(3) { color: var(--yellow); background: rgba(252,208,15,.08); }
-.detail-pricing__layout aside { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border: 1px solid rgba(255,255,255,.18); border-radius: 0.875rem; background: rgba(255,255,255,.05); }
-.detail-pricing__visual { position: relative; min-height: 14.375rem; }
-.detail-pricing__layout aside p { margin: 0; padding: 1.125rem; color: rgba(255,255,255,.64); font-size: 0.6875rem; }
-.detail-pricing__layout aside strong { display: block; margin-bottom: 0.25rem; color: var(--yellow); font-size: 0.8125rem; }
-.detail-pricing__cta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.125rem 2.25rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,.12); }
-.detail-pricing__cta p { max-width: 43.75rem; margin: 0; color: rgba(255,255,255,.62); font-size: 0.8125rem; }
-.detail-pricing__cta small { grid-column: 2; color: rgba(255,255,255,.45); font-size: 0.625rem; text-align: center; }
-
 .detail-included { padding: 6rem 0; background: #fdfaf4; }
 .detail-included__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; align-items: start; }
 .detail-included__grid article { display: flex; min-width: 0; flex-direction: column; padding: 1.875rem; border: 1px solid rgba(30,35,31,.1); border-radius: 1rem; background: white; }
@@ -359,10 +337,6 @@
 .detail-page .detail-itinerary article p { font-size: 0.9375rem; }
 .detail-page .detail-itinerary article ul { font-size: 0.8125rem; }
 .detail-page .detail-itinerary article footer { font-size: 0.75rem; }
-.detail-page .detail-pricing__row small { font-size: 0.6875rem; }
-.detail-page .detail-pricing__layout aside p { font-size: 0.8125rem; }
-.detail-page .detail-pricing__cta p { font-size: 0.9375rem; }
-.detail-page .detail-pricing__cta small { font-size: 0.75rem; }
 .detail-page .detail-included li { font-size: 0.9375rem; }
 .detail-page .detail-lodges article > p { font-size: 0.875rem; }
 .detail-page .detail-lodges article > span { font-size: 0.6875rem; }
@@ -401,7 +375,6 @@
   .detail-page .detail-subnav, .detail-page .detail-subnav > div { min-height: 4.125rem; }
   .detail-page .detail-hero, .detail-page .detail-hero__layout { min-height: 52.875rem; }
   .detail-page .detail-overview { min-height: 45.625rem; }
-  .detail-page .detail-pricing { min-height: 0; }
   .detail-page .detail-included { display: flex; min-height: 46.5625rem; align-items: center; }
   .detail-page .detail-lodges { display: flex; min-height: 54.25rem; align-items: center; }
   .detail-page .detail-gallery { padding-block: 5.15625rem; }
@@ -415,7 +388,7 @@
   .trips-filter__selects { grid-template-columns: repeat(2,1fr); }
   .all-trips-grid, .trips-reviews__grid, .detail-reviews__grid { grid-template-columns: repeat(2,1fr); }
   .travel-styles__grid, .journey-benefits__grid { grid-template-columns: repeat(2,1fr); }
-  .custom-trip__layout, .detail-overview__intro, .detail-pricing__layout, .detail-enquiry__layout { grid-template-columns: 1fr; }
+  .custom-trip__layout, .detail-overview__intro, .detail-enquiry__layout { grid-template-columns: 1fr; }
   .journey-footer__grid { grid-template-columns: 1.4fr repeat(2,1fr); }
   .journey-footer__grid > div:last-child { grid-column: 2/4; }
   .detail-subnav > div > div { max-width: 60vw; overflow-x: auto; }
@@ -465,11 +438,6 @@
   .detail-hero__actions aside { width: 100%; }
   .detail-hero__image { width: 100%; height: 20.625rem; }
   .detail-overview__facts { grid-template-columns: repeat(2,1fr); }
-  .detail-pricing__row { grid-template-columns: 1.35fr repeat(3,.8fr); }
-  .detail-pricing__row > span { padding: 0.5rem 0.25rem; font-size: 0.875rem; text-align: center; }
-  .detail-pricing__row > span:first-child { padding-left: 0.5625rem; font-size: 0.6875rem; text-align: left; }
-  .detail-pricing__cta { grid-template-columns: 1fr; }
-  .detail-pricing__cta small { grid-column: auto; text-align: left; }
   .detail-included__grid, .detail-lodges__grid, .detail-related__grid { grid-template-columns: 1fr; }
   .detail-gallery__grid { grid-template-columns: 1fr; grid-template-rows: repeat(3,15rem); }
   .detail-gallery__item:first-child { grid-row: auto; }
