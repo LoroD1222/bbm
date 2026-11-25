@@ -20,6 +20,7 @@ import {GalleryLightbox} from './gallery-lightbox'
 import {JourneyButton} from './journey-button'
 import {JourneyFooter} from './journey-footer'
 import {ItineraryJourney} from './itinerary-journey'
+import {TripHeroGallery} from './trip-hero-gallery'
 import {TripTypeIcon} from './trip-type-icon'
 
 const usd = new Intl.NumberFormat('en-US', {
@@ -98,6 +99,19 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
     alt: image.alt,
     label: image.alt,
   }))
+  const heroFallbacks = [detailAssets.heroSavannah, detailAssets.heroJeep, detailAssets.heroSunset]
+  const tripHeroGalleryItems = [trip.coverImage, ...trip.gallery, ...trip.itinerary.map((day) => day.image)]
+    .filter(hasTripImage)
+    .map((image, index) => ({
+      src: tripImageUrl(image, 1600, 1200),
+      fallbackSrc: heroFallbacks[index % heroFallbacks.length],
+      alt: image.alt || `${trip.title} in Tanzania`,
+    }))
+    .filter((item, index, items) => items.findIndex((candidate) => candidate.src === item.src) === index)
+    .slice(0, 3)
+  const heroGalleryItems = tripHeroGalleryItems.length > 0
+    ? tripHeroGalleryItems
+    : heroFallbacks.map((src) => ({src, fallbackSrc: src, alt: `${trip.title} in Tanzania`}))
   const travelStyle = trip.atAGlance[0] ? labelFor(atAGlanceLabel, trip.atAGlance[0]) : tripTypeLabel[trip.tripType]
   const locations = trip.itinerary.flatMap((item) => item.locations)
   const start = locations[0] ? labelFor(atAGlanceLabel, locations[0]) : 'Tanzania'
@@ -159,9 +173,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
                 </aside>
               </div>
             </div>
-            <div className="detail-hero__image detail-media-slot" data-reveal>
-              <TripImageSlot image={trip.coverImage} alt={trip.coverImage?.alt ?? ''} width={1200} height={800} sizes="(max-width: 42.5rem) calc(100vw - 2rem), 38rem" priority quality={90} />
-            </div>
+            <TripHeroGallery items={heroGalleryItems} />
           </div>
         </section>
 
