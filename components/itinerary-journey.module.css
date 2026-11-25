@@ -6,7 +6,7 @@
   --itinerary-muted: #6a6f69;
   --itinerary-line: rgba(30, 35, 31, 0.14);
   --itinerary-cream: #f4f0e5;
-  padding: 3.5rem clamp(2rem, 5vw, 5rem) 7rem;
+  padding: 3.5rem 0 7rem;
   color: var(--itinerary-ink);
   background: #fff;
   font-family: "Inter", Arial, sans-serif;
@@ -16,7 +16,7 @@
 }
 
 .section * { box-sizing: border-box; }
-.layout { display: grid; width: 100%; max-width: 94rem; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: clamp(3rem, 4vw, 4.5rem); align-items: start; margin-inline: auto; }
+.layout { display: grid; width: min(calc(100% - 3rem), var(--journey-shell)); grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: clamp(3rem, 4vw, 4.5rem); align-items: start; margin-inline: auto; }
 .sidebar, .content { min-width: 0; }
 .sidebar { align-self: stretch; }
 .sticky { position: sticky; top: 7rem; padding-bottom: 0.625rem; }
@@ -140,7 +140,7 @@
 .expandedRouteDetail > p:last-child { margin: 0.75rem 0 0; color: var(--itinerary-copy); font-size: 0.8125rem; line-height: 1.62; }
 
 @media (max-width: 80rem) {
-  .section { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
+  .section { padding-inline: 0; }
   .layout { grid-template-columns: minmax(0, 23.5rem) minmax(0, 1fr); gap: 2.5rem; }
   .content { padding-right: 0.75rem; }
   .mapCanvas { height: 22rem; }
@@ -167,7 +167,8 @@
 }
 
 @media (max-width: 43.75rem) {
-  .section { padding: 2rem 1rem 4.5rem; }
+  .section { padding: 2rem 0 4.5rem; }
+  .layout { width: min(calc(100% - 2rem), var(--journey-shell)); }
   .layout { gap: 2rem; }
   .mapCard { border-radius: 1rem; }
   .mapCanvas { height: 22rem; }

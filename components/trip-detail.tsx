@@ -136,10 +136,6 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
               <p className="detail-hero__price">From <strong>{usd.format(trip.startingPrice)}</strong> USD</p>
               <h1 id="detail-title">{trip.title}</h1>
               <p className="detail-hero__summary">{trip.summary}</p>
-              <div className="detail-hero__rating" aria-label="TripAdvisor rating: 5 out of 5 stars">
-                <div><Image src="/assets/tripadvisor-icon.png" alt="" width={36} height={36} aria-hidden="true" /><strong>Tripadvisor</strong></div>
-                <p><b>5.0</b><span aria-hidden="true">★ ★ ★ ★ ★</span></p>
-              </div>
             </div>
           </div>
         </section>

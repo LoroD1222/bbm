@@ -38,8 +38,8 @@ export default async function ToursPage() {
               <div className="trips-hero__metrics"><div><strong>100%</strong><span>Tailor-Made Route Design</span></div><i /><div><strong>Local</strong><span>Arusha-Based Planning</span></div></div>
             </div>
             <div className="trips-hero__collage" data-reveal>
-              <div className="trips-hero__mountain"><Image src="/assets/figma/pages/trips-hero-balloon-safari-hd.webp" alt="Hot-air balloons above the Tanzanian savanna" fill priority quality={90} sizes="19.375rem" /></div>
-              <div><span><Image src="/assets/figma/pages/trips-hero-kilimanjaro-canoeing-hd.webp" alt="Canoeists beneath Mount Kilimanjaro" fill priority quality={90} sizes="16.25rem" /></span><span><Image src="/assets/figma/pages/trips-hero-mountain-trek-hd.webp" alt="Trekkers on the slopes of Mount Kilimanjaro" fill priority quality={90} sizes="16.25rem" /></span></div>
+              <div className="trips-hero__mountain"><Image src="/assets/figma/pages/trips-hero-balloon-safari-hd.webp" alt="Hot-air balloons above the Tanzanian savanna" fill priority quality={90} sizes="(max-width: 56.25rem) 54vw, 19.375rem" /></div>
+              <div><span><Image src="/assets/figma/pages/trips-hero-kilimanjaro-canoeing-hd.webp" alt="Canoeists beneath Mount Kilimanjaro" fill priority quality={90} sizes="(max-width: 56.25rem) 46vw, 16.25rem" /></span><span><Image src="/assets/figma/pages/trips-hero-mountain-trek-hd.webp" alt="Trekkers on the slopes of Mount Kilimanjaro" fill priority quality={90} sizes="(max-width: 56.25rem) 46vw, 16.25rem" /></span></div>
             </div>
           </div>
         </section>

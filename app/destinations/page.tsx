@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 export default function DestinationsPage() {
   return <main className={styles.page}>
     <section className={styles.indexHero}>
-      <p className={styles.eyebrow}>Where BBM travels</p>
       <h1>Tanzania, one remarkable place at a time.</h1>
       <p>Explore the parks, mountains and islands that can be combined into your own private journey.</p>
     </section>
