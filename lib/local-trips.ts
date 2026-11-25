@@ -145,7 +145,7 @@ export const localTrips: readonly TripPageData[] = [
     title: '7 Days Tanzania Family Safari', slug: 'tanzania-family-safari', tripType: 'family', badge: 'family-favourite',
     summary: 'A child-friendly northern circuit with shorter drives, flexible mornings and wildlife experiences designed for curious travellers of every age.',
     days: 7, nights: 6, startingPrice: 2400,
-    coverImage: {src: '/assets/bbm-drive/bbm-guests-safari.jpg', alt: 'Family safari with BBM in northern Tanzania'},
+    coverImage: {src: '/assets/bbm-drive/bbm-family-hero-enhanced.webp', alt: 'Family safari guests with their BBM vehicle in northern Tanzania'},
     atAGlance: ['family-friendly', 'private-guide', 'lake-manyara', 'ngorongoro', 'serengeti'],
     overview: 'This private family safari balances Tanzania’s headline wildlife with an easy pace. Drive times are broken up, lodges are chosen for family rooms or pools, and your guide adapts each day around energy levels. Children can learn tracks, bird calls and animal behaviour without turning the holiday into a classroom.',
     highlights: ['Private vehicle with flexible daily timing', 'Family-friendly stays and meal planning', 'Hands-on cultural and nature activities', 'Serengeti and Ngorongoro wildlife'],
