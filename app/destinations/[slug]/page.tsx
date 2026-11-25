@@ -45,7 +45,7 @@ export default async function DestinationPage({params}: DestinationPageProps) {
     containedInPlace: { '@type': 'Country', name: 'Tanzania' },
   }
 
-  return <main className={styles.page}>
+  return <main className={styles.page} id="top">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, '\\u003c')}} />
     <section className={styles.hero}>
       <Image className={styles.heroImage} src={destination.image} alt={destination.imageAlt} fill priority sizes="100vw" />
