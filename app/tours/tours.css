@@ -156,16 +156,25 @@
 .journey-form h3 { margin-bottom: 1.25rem; font-size: 1.3125rem; }
 .journey-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .journey-form label { display: grid; gap: 0.4375rem; color: var(--ink); font-size: 0.75rem; font-weight: 700; }
-.journey-form input, .journey-form textarea { width: 100%; border: 1px solid transparent; border-radius: 0.5rem; color: var(--ink); background: #f4f2eb; font-family: "Inter", Arial, sans-serif; font-size: 0.875rem; font-weight: 500; transition: border-color var(--fast) linear, box-shadow var(--fast) linear, background var(--fast) linear; }
+.journey-form input, .journey-form select, .journey-form textarea { width: 100%; border: 1px solid transparent; border-radius: 0.5rem; color: var(--ink); background: #f4f2eb; font-family: "Inter", Arial, sans-serif; font-size: 0.875rem; font-weight: 500; transition: border-color var(--fast) linear, box-shadow var(--fast) linear, background var(--fast) linear; }
 .journey-form input { height: 3rem; padding: 0 0.875rem; }
 .journey-form textarea { min-height: 5.625rem; padding: 0.875rem; resize: vertical; }
-.journey-form input:focus, .journey-form textarea:focus { outline: 0; border-color: #bd9900; background: white; box-shadow: 0 0 0 0.1875rem rgba(252,208,15,.25); }
+.journey-form input:focus, .journey-form select:focus, .journey-form textarea:focus { outline: 0; border-color: #bd9900; background: white; box-shadow: 0 0 0 0.1875rem rgba(252,208,15,.25); }
 .journey-form input[aria-invalid="true"] { border-color: #a73333; }
 .journey-form em { color: #9f2525; font-size: 0.6875rem; font-style: normal; font-weight: 700; }
 .journey-form__wide { grid-column: 1/-1; }
 .journey-form__submit { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 3.375rem; margin-top: 1.5rem; padding-inline: 1.25rem 0.875rem; border: 0; border-radius: 0.5rem; color: var(--ink); background: var(--yellow); font-weight: 700; transition: transform var(--fast) var(--ease-out), background var(--fast) linear; }
 .journey-form__submit:hover { transform: translateY(-0.125rem); background: #ffda23; }
 .journey-form__submit svg { width: 1.5rem; height: 1.5rem; padding: 0.3125rem; border-radius: 0.3125rem; color: var(--yellow); background: var(--ink); }
+.journey-form__submit .spinner { width: 1.0625rem; height: 1.0625rem; padding: 0; color: currentColor; background: transparent; }
+.journey-form .trip-enquiry-form__progress { margin-bottom: 1.5rem; }
+.journey-form .trip-enquiry-form__progress > span { font-size: .65rem; }
+.journey-form .trip-enquiry-form__progress i { width: 1.5rem; height: 1.5rem; }
+.journey-form .trip-enquiry-form__step { gap: 1rem; }
+.journey-form .trip-enquiry-form__heading { font-size: .875rem; }
+.journey-form .trip-enquiry-form__actions { margin-top: 1.5rem; }
+.journey-form .trip-enquiry-form__back { min-height: 3.375rem; font-size: .8125rem; }
+.journey-form .trip-enquiry-form__summary > div { font-size: .8125rem; }
 .journey-form--success { display: grid; justify-items: start; gap: 0.75rem; min-height: 26.25rem; align-content: center; }
 .journey-form--success > svg { width: 3rem; height: 3rem; color: #178a48; }
 .journey-form--success h3, .journey-form--success p { margin: 0; }
@@ -319,14 +328,15 @@
 .detail-related article footer { display: flex; justify-content: space-between; margin-block: 1.125rem; font-size: 0.8125rem; }
 .detail-related article footer a { font-weight: 700; text-decoration: underline; }
 
-.detail-enquiry { position: relative; overflow: hidden; padding: 6rem 0; color: white; background: var(--ink); isolation: isolate; }
+.detail-enquiry { position: relative; display: flex; align-items: center; overflow: hidden; padding: 6rem 0; color: white; background: var(--ink); isolation: isolate; }
 .detail-enquiry__background { z-index: 0; object-fit: cover; object-position: center; }
-.detail-enquiry__layout { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 35rem; align-items: center; gap: 4rem; }
+.detail-enquiry__layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 40rem); align-items: center; width: 100%; }
 .detail-enquiry h2 { max-width: 32.5rem; font-size: 2.75rem; font-weight: 700; }
 .detail-enquiry__layout > div:first-child > p { max-width: 33.75rem; margin-top: 1.125rem; color: rgba(255,255,255,.64); line-height: 1.65; }
 .detail-enquiry ul { display: grid; gap: 0.625rem; padding: 0; list-style: none; }
 .detail-enquiry li { display: flex; align-items: center; gap: 0.5625rem; font-size: 0.8125rem; font-weight: 700; }
 .detail-enquiry li svg { width: 1rem; color: var(--yellow); }
+.detail-enquiry__action { margin-top: 2rem; }
 
 /* Detail-page supporting copy uses a more readable scale than catalogue metadata. */
 .detail-page .detail-breadcrumbs { font-size: 0.875rem; }
@@ -364,7 +374,6 @@
   .trips-hero__collage { justify-self: stretch; width: 100%; grid-template-columns: 1.2fr 1fr; height: 24rem; }
   .trips-hero { padding-bottom: 0; }
   .detail-overview__facts { grid-template-columns: repeat(3,1fr); }
-  .detail-enquiry__layout { grid-template-columns: 1fr 1fr; gap: 2.375rem; }
 }
 
 @media (max-width: 64rem) {
