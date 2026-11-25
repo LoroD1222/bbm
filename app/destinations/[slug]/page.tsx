@@ -48,7 +48,7 @@ export default async function DestinationPage({params}: DestinationPageProps) {
   return <main className={styles.page} id="top">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, '\\u003c')}} />
     <section className={styles.hero}>
-      <Image className={styles.heroImage} src={destination.image} alt={destination.imageAlt} fill priority sizes="100vw" />
+      <Image className={styles.heroImage} src={destination.image} alt={destination.imageAlt} fill priority quality={90} sizes="100vw" />
       <div className={styles.heroOverlay} />
       <div className={styles.heroInner}>
         <nav className={styles.crumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/destinations">Destinations</Link><span>/</span><span>{destination.shortName}</span></nav>

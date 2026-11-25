@@ -21,7 +21,7 @@ export default function DestinationsPage() {
     </section>
     <section className={styles.destinationIndex} aria-label="Tanzania destinations">
       {destinations.map((destination, index) => <Link className={styles.destinationLink} href={`/destinations/${destination.slug}`} key={destination.slug}>
-        <div className={styles.destinationLinkImage}><Image src={destination.image} alt={destination.imageAlt} fill priority={index === 0} sizes="(max-width: 43rem) 100vw, (max-width: 62rem) 50vw, 33vw" /></div>
+        <div className={styles.destinationLinkImage}><Image src={destination.image} alt={destination.imageAlt} fill priority={index === 0} quality={90} sizes="(max-width: 43rem) 100vw, (max-width: 62rem) 50vw, 33vw" /></div>
         <div className={styles.destinationLinkBody}><span>{destination.region}</span><h2>{destination.name}</h2><p>{destination.summary}</p></div>
       </Link>)}
     </section>
