@@ -32,8 +32,8 @@ const assets = {
   heroLeft: "/assets/figma/reference/hero-left.png",
   heroCenter: "/assets/figma/reference/hero-center.png",
   heroRight: "/assets/figma/reference/hero-right.png",
-  expertise: "/assets/bbm-drive/bbm-guests-safari.jpg",
-  expertiseMobile: "/assets/bbm-drive/bbm-guests-safari.jpg",
+  expertise: "/assets/testimonials/bbm-guests-safari-vehicle.jpg",
+  expertiseMobile: "/assets/testimonials/bbm-guests-safari-vehicle.jpg",
   planningTop: "/assets/figma/reference/planning-top.png",
   planningMain: "/assets/figma/reference/planning-main.png",
   planningBottom: "/assets/figma/reference/planning-bottom.png",
@@ -135,7 +135,7 @@ export default async function Home() {
             </div>
             <div className="expertise__visual" data-reveal>
               <div className="expertise__wash" />
-              <Image className="expertise__image--desktop" src={assets.expertise} alt="BBM guests beside a branded safari vehicle in Tanzania" fill sizes="(max-width: 56.25rem) 100vw, 46.375rem" />
+              <Image className="expertise__image--desktop" src={assets.expertise} alt="BBM guests and their guide travelling together in a safari vehicle" fill sizes="(max-width: 56.25rem) 100vw, 46.375rem" />
               <Image className="expertise__image--mobile" src={assets.expertiseMobile} alt="" fill sizes="100vw" />
               <div className="expertise__logo"><LogoMark /></div>
             </div>

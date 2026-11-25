@@ -179,7 +179,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .expertise__visual > img { z-index: 0; border-radius: 1.375rem; }
 .expertise__image--mobile { display: none; }
 .expertise__wash { position: absolute; z-index: 1; inset: 0; border-radius: 1.375rem; background: linear-gradient(90deg, var(--paper) 0%, rgba(251,250,246,.88) 12%, rgba(251,250,246,.1) 66%, rgba(252,208,15,.17)); }
-.expertise__logo { position: absolute; z-index: 3; left: -3.5rem; top: 50%; width: 11.875rem; transform: translateY(-50%); filter: drop-shadow(0 0.875rem 1.25rem rgba(30,35,31,.18)); }
+.expertise__logo { position: absolute; z-index: 3; left: 1.5rem; bottom: 1.5rem; width: 9.5rem; filter: drop-shadow(0 0.875rem 1.25rem rgba(30,35,31,.18)); }
 .expertise__logo .brand { width: 100%; }
 
 .destinations { position: relative; z-index: 2; overflow: visible; padding-bottom: clamp(5.625rem, 10vw, 9.375rem); color: var(--warm-white); background: var(--ink); }
@@ -388,7 +388,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .tour-carousel__controls { position: static; display: flex; justify-content: flex-end; margin-bottom: 0.5rem; transform: none; }
   .tour-carousel__track { grid-auto-columns: minmax(18.75rem, 70vw); }
   .expertise__visual { min-height: 29.375rem; }
-  .expertise__logo { left: 1.25rem; }
+  .expertise__logo { left: 1.25rem; bottom: 1.25rem; }
   .destination-grid { grid-template-columns: repeat(2, 1fr); }
   .planning-collage { min-height: 35rem; }
   .review-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(19.375rem, 76vw); overflow-x: auto; padding: 0 0.125rem 1.25rem; scrollbar-width: none; scroll-snap-type: x mandatory; }
@@ -624,7 +624,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .expertise__visual { position: absolute; right: 0; top: 3.375rem; width: 53.0625rem; min-height: 30.6875rem; height: 30.6875rem; }
   .expertise__visual > img { inset: 0 0 0 auto !important; width: 46.375rem !important; height: 30.6875rem !important; border-radius: 2.375rem; object-position: 50% 45%; }
   .expertise__wash { left: 6.5625rem; width: 46.125rem; border-radius: 1.875rem; background: linear-gradient(90deg, var(--paper), rgba(242,236,221,.72) 22%, rgba(242,236,221,.1) 62%); }
-  .expertise__logo { left: 0; top: 50%; width: 12.375rem; }
+  .expertise__logo { left: 8rem; bottom: 1.5rem; width: 9.5rem; }
 
   .destinations { height: 60.9375rem; margin-top: -0.25rem; padding-top: 5.25rem; padding-bottom: 0; }
   .destinations > .shell { width: var(--site-container-width); }

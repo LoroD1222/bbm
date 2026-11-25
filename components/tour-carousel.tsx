@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { journeyCardFallback } from "@/lib/journey-card-images";
 import type { Journey } from "@/lib/journeys";
 import { tripTypeLabel } from "@/lib/trip-options";
+import { FallbackImage } from "./fallback-image";
 import { TripTypeIcon } from "./trip-type-icon";
 
 export function TourCarousel({ tours }: Readonly<{ tours: readonly Journey[] }>) {
@@ -68,11 +70,13 @@ export function TourCarousel({ tours }: Readonly<{ tours: readonly Journey[] }>)
       <div className="tour-carousel__track" ref={track}>
         {tours.map((tour, index) => {
           const href = `/tours/${tour.slug}`;
+          const fallbackImage = journeyCardFallback(tour);
+          const image = tour.image || fallbackImage;
 
           return (
             <Link className="tour-card" href={href} aria-label={`View ${tour.title}`} key={tour.slug}>
-              <div className={`tour-card__image${tour.image ? "" : " tour-card__image--placeholder"}`}>
-                {tour.image && <Image src={tour.image} alt={tour.title} fill priority={index === 0} sizes="(max-width: 47.5rem) 82vw, 23rem" />}
+              <div className="tour-card__image">
+                <FallbackImage src={image} fallbackSrc={fallbackImage} alt="" fill priority={index === 0} sizes="(max-width: 47.5rem) 82vw, 23rem" />
                 <span><TripTypeIcon tripType={tour.category} aria-hidden="true" />{tripTypeLabel[tour.category]}</span>
               </div>
               <div className="tour-card__body">
