@@ -136,7 +136,7 @@ export default async function Home() {
             <div className="expertise__visual" data-reveal>
               <div className="expertise__wash" />
               <Image className="expertise__image--desktop" src={assets.expertise} alt="BBM owner Winfried with safari guests beside a branded BBM vehicle" fill sizes="(max-width: 56.25rem) 100vw, 46.375rem" quality={90} />
-              <Image className="expertise__image--mobile" src={assets.expertiseMobile} alt="" fill sizes="100vw" quality={90} />
+              <Image className="expertise__image--mobile" src={assets.expertiseMobile} alt="BBM owner Winfried with safari guests beside a branded BBM vehicle" fill sizes="(max-width: 38.75rem) calc(100vw - 4rem), 100vw" quality={90} />
               <div className="expertise__logo"><LogoMark /></div>
             </div>
           </div>
