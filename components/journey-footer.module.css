@@ -86,6 +86,58 @@
   font-weight: 700;
 }
 
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  color: rgba(30, 35, 31, 0.7);
+  white-space: nowrap;
+  transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.safariMark {
+  display: block;
+  width: 1.75rem;
+  height: 1.375rem;
+  color: #3da97f;
+  background: currentColor;
+  -webkit-mask: url("/assets/brand/safari-digital-elephant.svg") center / contain no-repeat;
+  mask: url("/assets/brand/safari-digital-elephant.svg") center / contain no-repeat;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.credit:hover {
+  color: var(--ink);
+  background: rgba(93, 196, 154, 0.14);
+  box-shadow: 0 0.5rem 1.25rem rgba(30, 35, 31, 0.08);
+  transform: translateY(-0.125rem);
+}
+
+.credit:hover .safariMark {
+  color: #25845f;
+  transform: rotate(-4deg) scale(1.08);
+}
+
+.credit:active {
+  box-shadow: none;
+  transform: translateY(0) scale(0.96);
+}
+
+.credit:focus-visible {
+  outline: 0.1875rem solid #3da97f;
+  outline-offset: 0.1875rem;
+}
+
 @media (max-width: 60rem) {
   .grid {
     grid-template-columns: minmax(15rem, 1.2fr) repeat(2, minmax(9rem, 1fr));
@@ -112,6 +164,11 @@
   }
 
   .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .meta {
     align-items: flex-start;
     flex-direction: column;
   }
