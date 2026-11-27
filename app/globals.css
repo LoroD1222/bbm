@@ -578,7 +578,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .trust { height: 6.9375rem; }
   .trust__grid { width: var(--site-container-width); margin-inline: auto; grid-template-columns: repeat(3, 1fr); }
   .trust__grid > div { position: relative; min-height: 6.9375rem; padding-inline: 3.125rem; border-right: 0; }
-  .trust__grid > div:first-child { padding-left: 2.0625rem; }
+  .trust__grid > div:first-child { padding-left: 0; }
   .trust__grid > div:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 1.0625rem; width: 1px; height: 4.875rem; background: var(--line); }
   .trust svg { width: 2.8125rem; height: 2.8125rem; }
   .trust__grid > div:first-child svg { width: 2.0625rem; height: 2.75rem; }
