@@ -1,5 +1,7 @@
 "use client";
 
+import { hasAnalyticsConsent } from "@/lib/analytics-consent";
+
 import Image from "next/image";
 import { Check, CheckCircle2, ChevronDown, ChevronUp, Compass, LoaderCircle, MapPin, Mountain, Palmtree, PawPrint, ShieldCheck, SlidersHorizontal, Users } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -132,11 +134,12 @@ export function TanzaniaAdventure() {
       const response = await fetch("/api/tanzania-adventure", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ values, selectedExperiences: selected, selectedExperienceLabel: selectedNames, proposedOffer: offer, attribution: { ...attribution, landingPageUrl: window.location.href } }),
+        body: JSON.stringify({ values, analyticsConsent: hasAnalyticsConsent(), selectedExperiences: selected, selectedExperienceLabel: selectedNames, proposedOffer: offer, attribution: { ...attribution, landingPageUrl: window.location.href } }),
       });
       if (!response.ok) throw new Error("Unable to submit enquiry");
       setStatus("success");
-      if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: selectedNames, value: 0, currency: "USD" });
+      const { metaEventId } = await response.json().catch(() => ({}));
+      if (metaEventId && typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: selectedNames, value: 0, currency: "USD" }, { eventID: metaEventId });
     } catch {
       setStatus("error");
     }

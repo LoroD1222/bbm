@@ -1,5 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { isRateLimited, readJsonBody, requestAddress } from "@/lib/request-security";
+
+import { recordMetaLead } from "@/lib/meta-conversions";
 
 export const runtime = "nodejs";
 
@@ -12,6 +14,7 @@ type LeadPayload = {
   selectedExperienceLabel?: unknown;
   proposedOffer?: { title?: unknown; bonus?: unknown };
   attribution?: Record<string, unknown>;
+  analyticsConsent?: unknown;
 };
 
 function text(value: unknown, limit = 400) {
@@ -22,7 +25,7 @@ function isValidEmail(value: string) {
   return /^\S+@\S+\.\S+$/.test(value);
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   let payload: LeadPayload;
   try {
     payload = await readJsonBody<LeadPayload>(request, MAX_BODY_SIZE);
@@ -86,5 +89,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Lead delivery failed." }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true });
+  const metaEventId = recordMetaLead(request, payload.analyticsConsent);
+  return NextResponse.json({ ok: true, metaEventId });
 }

@@ -1,16 +1,24 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { isRateLimited, readJsonBody, requestAddress } from "@/lib/request-security";
+
+import { recordMetaLead } from "@/lib/meta-conversions";
 
 export const runtime = "nodejs";
 
 const MAX_BODY_SIZE = 12_000;
 
-type Payload = { values?: Record<string, unknown>; source?: unknown; pageTitle?: unknown; attribution?: Record<string, unknown> };
+type Payload = {
+  values?: Record<string, unknown>;
+  source?: unknown;
+  pageTitle?: unknown;
+  attribution?: Record<string, unknown>;
+  analyticsConsent?: unknown;
+};
 
 function text(value: unknown, limit = 400) { return typeof value === "string" ? value.trim().slice(0, limit) : ""; }
 function validEmail(value: string) { return /^\S+@\S+\.\S+$/.test(value); }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   let payload: Payload;
   try {
     payload = await readJsonBody<Payload>(request, MAX_BODY_SIZE);
@@ -36,5 +44,6 @@ export async function POST(request: Request) {
     const response = await fetch(webhookUrl, { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "BBM-Safaris-Lead-Endpoint/1.0" }, body: JSON.stringify(lead), signal: AbortSignal.timeout(10_000) });
     if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
   } catch (error) { console.error("Website enquiry delivery failed", error); return NextResponse.json({ error: "Lead delivery failed." }, { status: 502 }); }
-  return NextResponse.json({ ok: true });
+  const metaEventId = recordMetaLead(request, payload.analyticsConsent);
+  return NextResponse.json({ ok: true, metaEventId });
 }

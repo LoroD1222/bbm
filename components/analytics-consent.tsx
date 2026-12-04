@@ -3,8 +3,9 @@
 import Script from 'next/script'
 import {useEffect, useState} from 'react'
 
+import { ANALYTICS_CONSENT_KEY } from '@/lib/analytics-consent'
+
 type Consent = 'granted' | 'denied' | null
-const STORAGE_KEY = 'bbm-analytics-consent'
 
 export function AnalyticsConsent({gaId, metaPixelId}: Readonly<{gaId?: string; metaPixelId?: string}>) {
   const [consent, setConsent] = useState<Consent>(null)
@@ -12,7 +13,7 @@ export function AnalyticsConsent({gaId, metaPixelId}: Readonly<{gaId?: string; m
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const stored = window.localStorage.getItem(STORAGE_KEY)
+      const stored = window.localStorage.getItem(ANALYTICS_CONSENT_KEY)
       setConsent(stored === 'granted' || stored === 'denied' ? stored : null)
       setReady(true)
     }, 0)
@@ -22,7 +23,7 @@ export function AnalyticsConsent({gaId, metaPixelId}: Readonly<{gaId?: string; m
   if (!ready || (!gaId && !metaPixelId)) return null
 
   const choose = (choice: Exclude<Consent, null>) => {
-    window.localStorage.setItem(STORAGE_KEY, choice)
+    window.localStorage.setItem(ANALYTICS_CONSENT_KEY, choice)
     setConsent(choice)
   }
 
@@ -46,7 +47,7 @@ export function AnalyticsConsent({gaId, metaPixelId}: Readonly<{gaId?: string; m
         fbq('init', '${metaPixelId.replace(/[^0-9]/g, '')}');fbq('track', 'PageView');
       `}</Script>}
       {consent === null && <section className="analytics-consent" aria-label="Analytics preferences">
-        <div><strong>Your privacy choices</strong><p>BBM uses optional analytics to understand which pages help travellers. Necessary site features work without them.</p></div>
+        <div><strong>Your privacy choices</strong><p>BBM uses optional analytics to understand which pages help travellers and measure enquiries from ads. Necessary site features work without them.</p></div>
         <div><button type="button" onClick={() => choose('denied')}>Only necessary</button><button type="button" onClick={() => choose('granted')}>Allow analytics</button></div>
       </section>}
     </>

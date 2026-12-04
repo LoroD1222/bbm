@@ -1,5 +1,7 @@
 "use client";
 
+import { hasAnalyticsConsent } from "@/lib/analytics-consent";
+
 import { ArrowLeft, ArrowRight, CheckCircle2, LoaderCircle, ShieldCheck } from "lucide-react";
 import { FormEvent, ReactNode, useState } from "react";
 
@@ -35,10 +37,11 @@ export function TripEnquiryForm({ title, buttonLabel, className, successClassNam
     const query = new URLSearchParams(window.location.search);
     const attribution = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].flatMap((key) => { const value = query.get(key); return value ? [[key, value]] : []; }));
     try {
-      const response = await fetch("/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ values, source: "website-inquiry", pageTitle: title, attribution: { ...attribution, landingPageUrl: window.location.href } }) });
+      const response = await fetch("/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ values, analyticsConsent: hasAnalyticsConsent(), source: "website-inquiry", pageTitle: title, attribution: { ...attribution, landingPageUrl: window.location.href } }) });
       if (!response.ok) throw new Error("Submission failed");
       setStatus("success");
-      if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: values.tripInterest || "General Tanzania enquiry", value: 0, currency: "USD" });
+      const { metaEventId } = await response.json().catch(() => ({}));
+      if (metaEventId && typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: values.tripInterest || "General Tanzania enquiry", value: 0, currency: "USD" }, { eventID: metaEventId });
     } catch { setStatus("error"); }
   };
 
