@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isRateLimited, readJsonBody, requestAddress } from "@/lib/request-security";
 
+import { deliverLead } from "@/lib/lead-delivery";
 import { recordMetaLead } from "@/lib/meta-conversions";
 
 export const runtime = "nodejs";
@@ -48,12 +49,6 @@ export async function POST(request: NextRequest) {
 
   if (isRateLimited(`adventure:${requestAddress(request)}`)) return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
 
-  const webhookUrl = process.env.BBM_LEADS_WEBHOOK_URL;
-  if (!webhookUrl) {
-    console.error("Tanzania adventure lead was not delivered: BBM_LEADS_WEBHOOK_URL is not configured.");
-    return NextResponse.json({ error: "Lead delivery is not configured." }, { status: 503 });
-  }
-
   const lead = {
     source: "tanzania-adventure",
     submittedAt: new Date().toISOString(),
@@ -76,17 +71,10 @@ export async function POST(request: NextRequest) {
     attribution: Object.fromEntries(Object.entries(payload.attribution ?? {}).map(([key, value]) => [key, text(value, 1_000)])),
   };
 
-  try {
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "User-Agent": "BBM-Safaris-Lead-Endpoint/1.0" },
-      body: JSON.stringify(lead),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
-  } catch (error) {
-    console.error("Tanzania adventure lead delivery failed", error);
-    return NextResponse.json({ error: "Lead delivery failed." }, { status: 502 });
+  const deliveryStatus = await deliverLead(lead);
+  if (deliveryStatus !== 200) {
+    const error = deliveryStatus === 503 ? "Lead delivery is not configured." : "Lead delivery failed.";
+    return NextResponse.json({ error }, { status: deliveryStatus });
   }
 
   const metaEventId = recordMetaLead(request, payload.analyticsConsent);
