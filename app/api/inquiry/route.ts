@@ -3,6 +3,7 @@ import { isRateLimited, readJsonBody, requestAddress } from "@/lib/request-secur
 
 import { deliverLead } from "@/lib/lead-delivery";
 import { recordMetaLead } from "@/lib/meta-conversions";
+import { forwardPortalEnquiry } from "@/lib/portal-inquiries";
 
 export const runtime = "nodejs";
 
@@ -44,6 +45,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error }, { status: deliveryStatus });
   }
 
+  forwardPortalEnquiry(request, lead);
   const metaEventId = recordMetaLead(request, payload.analyticsConsent);
   return NextResponse.json({ ok: true, metaEventId });
 }
