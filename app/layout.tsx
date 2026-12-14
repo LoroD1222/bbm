@@ -1,4 +1,5 @@
 import "@fontsource-variable/urbanist";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { PlanTripModal } from "@/components/plan-trip-modal";
 import { AnalyticsConsent } from "@/components/analytics-consent";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteOrganization).replace(/</g, "\\u003c") }} />
         <PlanTripModal><SiteHeader /><div id="main-content" tabIndex={-1}>{children}</div></PlanTripModal>
         <AnalyticsConsent gaId={process.env.NEXT_PUBLIC_GA_ID} metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID} />
+        <Analytics />
       </body>
     </html>
   );
