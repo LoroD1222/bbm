@@ -2,12 +2,16 @@
 
 import { useEffect } from "react";
 
-export function Experience({ children }: Readonly<{ children: React.ReactNode }>) {
+export function Experience({ children, scopeId }: Readonly<{ children: React.ReactNode; scopeId?: string }>) {
   useEffect(() => {
+    const root = scopeId ? document.getElementById(scopeId) : document.body;
+    if (!root) return;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pending = "[data-reveal]:not(.is-revealed)";
 
     const revealAll = () => {
-      document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)").forEach((element) => element.classList.add("is-revealed"));
+      root.querySelectorAll(pending).forEach((element) => element.classList.add("is-revealed"));
     };
 
     if (reducedMotion || !("IntersectionObserver" in window)) {
@@ -28,17 +32,19 @@ export function Experience({ children }: Readonly<{ children: React.ReactNode }>
     );
 
     const observePending = () => {
-      document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)").forEach((element) => observer.observe(element));
+      root.querySelectorAll(pending).forEach((element) => observer.observe(element));
     };
     observePending();
+    root.setAttribute("data-reveal-ready", "");
 
     const mutations = new MutationObserver(observePending);
-    mutations.observe(document.body, { childList: true, subtree: true });
+    mutations.observe(root, { childList: true, subtree: true });
     return () => {
+      root.removeAttribute("data-reveal-ready");
       mutations.disconnect();
       observer.disconnect();
     };
-  }, []);
+  }, [scopeId]);
 
   return <>{children}</>;
 }

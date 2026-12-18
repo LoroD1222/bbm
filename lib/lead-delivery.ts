@@ -4,6 +4,7 @@ type Lead = {
   pageTitle?: string;
   contact: { email: string };
   travelPlans: Record<string, string | boolean>;
+  attribution?: Record<string, string>;
   adventure?: {
     selectedExperienceLabel: string;
     mountainInterest: string;
@@ -45,6 +46,7 @@ export async function deliverLead(lead: Lead): Promise<200 | 502 | 503> {
               formatDetails({ source: lead.source, pageTitle: lead.pageTitle, submittedAt: lead.submittedAt }),
               formatDetails(lead.contact),
               formatDetails(lead.travelPlans),
+              lead.attribution && formatDetails(lead.attribution),
               lead.adventure && formatDetails({
                 experiences: lead.adventure.selectedExperienceLabel,
                 mountainInterest: lead.adventure.mountainInterest,

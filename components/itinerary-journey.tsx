@@ -2,23 +2,27 @@
 
 import {ArrowUpRight, Check, Maximize2, MapPinned, X} from 'lucide-react'
 import Image from 'next/image'
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
 import {getItineraryDayDetails} from '@/lib/itinerary-content'
-import {buildItineraryDayImages} from '@/lib/itinerary-images'
+import {buildItineraryDayImages, getItineraryStayPhoto} from '@/lib/itinerary-images'
 import {atAGlanceLabel, itineraryActivityLabel, overnightTypeLabel} from '@/lib/trip-options'
 import {tripImageUrl} from '@/lib/sanity-image'
 import type {TripPageData} from '@/lib/trip-types'
 import {SafariRouteMap, type ItineraryRouteStop} from './safari-route-map'
 import styles from './itinerary-journey.module.css'
 
-const routeLocations: Record<string, {coordinates: {lat: number; lng: number}; description: string}> = {
+const routeLocations: Record<string, {coordinates: {lat: number; lng: number}; description: string; name?: string}> = {
   arusha: {coordinates: {lat: -3.3869, lng: 36.683}, description: 'BBM Safaris’ home base and the gateway to northern Tanzania.'},
+  karatu: {name: 'Karatu', coordinates: {lat: -3.3454, lng: 35.6697}, description: 'Overnight stop between Tarangire and the Serengeti.'},
+  makuyuni: {name: 'Makuyuni Wildlife Park', coordinates: {lat: -3.51171, lng: 36.1339}, description: 'Game drives in the Tarangire–Manyara wildlife corridor.'},
+  mnemba: {name: 'Mnemba Island', coordinates: {lat: -5.81988, lng: 39.38249}, description: 'Snorkelling and dolphin watching in the waters around the island.'},
   serengeti: {coordinates: {lat: -2.3333, lng: 34.8333}, description: 'Open plains, rocky kopjes and exceptional year-round wildlife viewing.'},
   ngorongoro: {coordinates: {lat: -3.1618, lng: 35.5877}, description: 'A wildlife-rich caldera and one of Tanzania’s most remarkable landscapes.'},
   tarangire: {coordinates: {lat: -3.8333, lng: 36}, description: 'Baobab woodland, large elephant herds and the life-giving Tarangire River.'},
   'lake-manyara': {coordinates: {lat: -3.376, lng: 35.818}, description: 'A compact Rift Valley park of forest, lake shore, birds and wildlife.'},
   kilimanjaro: {coordinates: {lat: -3.0674, lng: 37.3556}, description: 'Africa’s highest mountain and the focus of Tanzania’s classic summit routes.'},
   zanzibar: {coordinates: {lat: -6.1659, lng: 39.2026}, description: 'Indian Ocean beaches, historic Stone Town and a relaxed island finish.'},
+  'zanzibar-airport': {name: 'Zanzibar Airport', coordinates: {lat: -6.2249, lng: 39.2252}, description: 'Abeid Amani Karume International Airport.'},
   nyerere: {coordinates: {lat: -7.75, lng: 37.85}, description: 'A vast southern reserve shaped by the Rufiji River and remote wilderness.'},
   ruaha: {coordinates: {lat: -7.5, lng: 34.9}, description: 'Wild southern landscapes, baobabs and rewarding predator sightings.'},
   mikumi: {coordinates: {lat: -7.2148, lng: 37.1379}, description: 'Open Mkata floodplains and accessible southern Tanzania wildlife viewing.'},
@@ -168,17 +172,26 @@ function buildRouteStops(trip: TripPageData): ItineraryRouteStop[] {
     const details = routeLocations[location]
     if (!details) return []
     return [{
-      name: labelFor(atAGlanceLabel, location),
+      name: details.name ?? labelFor(atAGlanceLabel, location),
       label: `Day ${dayIndex + 1}`,
       description: details.description,
       detail: day.description,
+      dayTitle: day.title,
       dayNumber: dayIndex + 1,
       coordinates: details.coordinates,
     }]
   }))
 }
 
-export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
+export function ItineraryJourney({trip, quoteHref, contactLink, revealOnScroll = false, variant = 'standard'}: Readonly<{
+  trip: TripPageData
+  quoteHref?: string
+  contactLink?: ReactNode
+  revealOnScroll?: boolean
+  variant?: 'standard' | 'campaign'
+}>) {
+  const reveal = revealOnScroll ? '' : undefined
+  const isCampaign = variant === 'campaign'
   const routeStops = useMemo(() => buildRouteStops(trip), [trip])
   const dayImages = useMemo(() => buildItineraryDayImages(trip), [trip])
   const [selectedStop, setSelectedStop] = useState(routeStops.length > 1 ? 1 : 0)
@@ -188,7 +201,10 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
   const mapOpenButton = useRef<HTMLButtonElement>(null)
   const mapCloseButton = useRef<HTMLButtonElement>(null)
   const mapDialog = useRef<HTMLDivElement>(null)
+  const routeDayNavigation = useRef<HTMLElement>(null)
   const activeStop = routeStops[selectedStop]
+  const activeDay = activeStop?.dayNumber
+  const activeDayDetails = isCampaign && activeDay ? trip.itinerary[activeDay - 1]?.details : undefined
   const allDaysOpen = trip.itinerary.length > 0 && openDays.size === trip.itinerary.length
   const isMountainTrip = trip.tripType === 'mountain-trekking'
   const isBeachTrip = trip.tripType === 'beach'
@@ -230,6 +246,13 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
     }
   }, [mapExpanded])
 
+  useEffect(() => {
+    if (!mapExpanded) return
+
+    routeDayNavigation.current?.querySelector('button[aria-pressed="true"]')
+      ?.scrollIntoView({block: 'nearest', inline: 'nearest'})
+  }, [activeDay, mapExpanded])
+
   function selectStop(index: number) {
     setSelectedStop(index)
   }
@@ -245,27 +268,40 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
     if (stopIndex >= 0) setSelectedStop(stopIndex)
   }
 
-  return <section className={styles.section} id="itinerary">
+  const dayStops = isCampaign ? routeStops.flatMap((stop, index) =>
+    routeStops[index - 1]?.dayNumber === stop.dayNumber ? [] : [{stop, index}],
+  ) : []
+
+  const routeDayList = <ol className={styles.routeDayList}>
+    {dayStops.map(({stop, index}) => <li key={stop.dayNumber}>
+      <button type="button" aria-pressed={activeDay === stop.dayNumber} onClick={() => selectStop(index)}>
+        <span>Day {stop.dayNumber}</span>
+        <strong>{stop.dayTitle ?? stop.name}</strong>
+      </button>
+    </li>)}
+  </ol>
+
+  return <section className={isCampaign ? `${styles.section} ${styles.campaign}` : styles.section} id="itinerary">
     <div className={styles.layout}>
       <aside className={styles.sidebar} aria-label="Interactive itinerary route">
         <div className={styles.sticky}>
-          {routeStops.length > 0 && <div className={styles.mapCard}>
+          {routeStops.length > 0 && <div className={styles.mapCard} data-reveal={reveal}>
             <div className={styles.mapCanvas}>
-              <SafariRouteMap stops={routeStops} selectedIndex={selectedStop} onSelect={selectStop} />
+              <SafariRouteMap stops={routeStops} selectedIndex={selectedStop} onSelect={selectStop} byDay={isCampaign} />
               <button ref={mapOpenButton} className={styles.mapExpandButton} type="button" aria-haspopup="dialog" aria-controls="expanded-route-map" onClick={() => setMapExpanded(true)}>
                 <Maximize2 aria-hidden="true" /><span>Open interactive map</span>
               </button>
             </div>
             <div className={styles.routeStops}>
               <p className={styles.routeKicker}>Your route</p>
-              <ol>{routeStops.map((stop, index) => <li key={`${stop.name}-${stop.label}-${index}`}>
+              {isCampaign ? routeDayList : <ol>{routeStops.map((stop, index) => <li key={`${stop.name}-${stop.label}-${index}`}>
                 <button type="button" className={selectedStop === index ? styles.activeStop : ''} aria-pressed={selectedStop === index} onClick={() => selectStop(index)}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <strong>{stop.name}</strong>
                   <small>{stop.label}</small>
                 </button>
-              </li>)}</ol>
-              {activeStop && <div className={styles.routeDetail} aria-live="polite">
+              </li>)}</ol>}
+              {!isCampaign && activeStop && <div className={styles.routeDetail} aria-live="polite">
                 <strong>{activeStop.name}</strong>
                 <p>{activeStop.description}</p>
                 <button type="button" onClick={() => selectStop(selectedStop)}>View on map ↗</button>
@@ -273,20 +309,20 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
             </div>
           </div>}
 
-          <div className={styles.quoteCard}>
+          <div className={styles.quoteCard} data-reveal={reveal}>
             <div className={styles.quoteHeading}><MapPinned aria-hidden="true" /><span>Plan Trip</span></div>
             <h3>{isMountainTrip ? 'Climb with BBM’s local mountain team.' : isBeachTrip ? 'Shape an island journey around your travel style.' : 'Experience this Tanzania journey for yourself.'}</h3>
             <p>Tell our Arusha-based team your dates and priorities. We’ll shape this route around your pace, stay style, and budget.</p>
             <div className={styles.quoteActions}>
-              <a className={styles.quoteButton} href="#enquiry" data-plan-trip>Request a quote <span><ArrowUpRight aria-hidden="true" /></span></a>
-              <a className={styles.questionLink} href="https://wa.me/255757662052">Ask a question</a>
+              <a className={styles.quoteButton} href={quoteHref ?? "#enquiry"} data-plan-trip={quoteHref ? undefined : true}>Request a quote <span><ArrowUpRight aria-hidden="true" /></span></a>
+              {contactLink ?? <a className={styles.questionLink} href="https://wa.me/255757662052">Ask a question</a>}
             </div>
           </div>
         </div>
       </aside>
 
       <div className={styles.content}>
-        <div className={styles.titleRow}>
+        <div className={styles.titleRow} data-reveal={reveal}>
           <div><p>Daily plan</p><h2>Itinerary</h2></div>
           <button type="button" aria-expanded={allDaysOpen} onClick={() => setOpenDays(allDaysOpen ? new Set() : new Set(trip.itinerary.map((_, index) => index)))}>
             {allDaysOpen ? 'Collapse All Days' : 'Show All Days'}
@@ -299,19 +335,24 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
           const image = dayImages[index]
           const imageSrc = image ? tripImageUrl(image, 1600, 1100) : null
           const meals = day.meals.length ? day.meals.map((meal) => labelFor(mealLabel, meal)).join(' · ') : 'Not listed'
+          const mealPlan = day.mealSummary ? `Meals: ${day.mealSummary}` : `Meal Plan: ${meals}`
           const isMealInfoOpen = mealInfoDay === index
-          const dayDetails = getItineraryDayDetails(trip, day)
+          const dayDetails = day.title ? day.details ?? [] : getItineraryDayDetails(trip, day)
+          const hasOvernight = day.overnightType !== 'no-overnight'
+          const stayPhoto = hasOvernight ? getItineraryStayPhoto(trip.slug, day.accommodationName) : undefined
 
           return <details className={styles.day} id={`day-${index + 1}`} open={openDays.has(index)} key={day._key}>
-            <summary onClick={(event) => {event.preventDefault(); toggleDay(index)}}>
-              <span className={styles.dayNumber}>Day {index + 1}</span>
-              <span className={styles.dayDot} aria-hidden="true" />
-              <span className={styles.dayName}>{route}</span>
+            <summary data-reveal={reveal} onClick={(event) => {event.preventDefault(); toggleDay(index)}}>
+              <span className={styles.dayNumber}>Day {index + 1}{day.title && !isCampaign ? ':' : ''}</span>
+              {!day.title && <span className={styles.dayDot} aria-hidden="true" />}
+              <span className={styles.dayName}>{day.title || route}</span>
               <Image className={styles.chevron} src="/itinerary-assets/itinerary-chevron.svg" alt="" width={50} height={50} />
             </summary>
             <div className={styles.dayContent}>
-              <p className={styles.dayCopy}>{[day.description, ...dayDetails].join(' ')}</p>
-              <div className={`${styles.experience}${imageSrc ? ` ${styles.experienceWithImage}` : ''}`}>
+              {day.title && dayDetails.length > 0
+                ? <ul className={`${styles.dayCopy} ${styles.daySteps}`}>{[day.description, ...dayDetails].map((step) => <li key={step}>{step}</li>)}</ul>
+                : <p className={styles.dayCopy}>{[day.description, ...dayDetails].join(' ')}</p>}
+              <div className={`${styles.experience}${imageSrc ? ` ${styles.experienceWithImage}` : ''}`} data-reveal={reveal}>
                 {imageSrc && <figure><Image src={imageSrc} alt={image?.alt || `${route} experience`} fill sizes="(max-width: 900px) 100vw, 42vw" /></figure>}
                 <div className={styles.activities}>
                   <span>Experiences today</span>
@@ -321,13 +362,22 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
               <div className={styles.dayMeta}>
                 <span className={styles.accommodationLabel}><Image src="/itinerary-assets/accommodation.svg" alt="" width={45} height={45} />Day {index + 1} | {labelFor(overnightTypeLabel, day.overnightType)}</span>
                 <button type="button" className={styles.mealButton} aria-expanded={isMealInfoOpen} aria-controls={`meal-note-${index + 1}`} onClick={() => setMealInfoDay(isMealInfoOpen ? null : index)}>
-                  <Image src="/itinerary-assets/meal.png" alt="" width={20} height={20} /><span>Meal Plan: {meals}</span><Image src="/itinerary-assets/meal-info.svg" alt="" width={20} height={20} />
+                  <Image src="/itinerary-assets/meal.png" alt="" width={20} height={20} /><span>{mealPlan}</span><Image src="/itinerary-assets/meal-info.svg" alt="" width={20} height={20} />
                 </button>
               </div>
               {isMealInfoOpen && <p className={styles.mealNote} id={`meal-note-${index + 1}`}>Please share allergies or dietary requirements when you request your trip.</p>}
-              <div className={styles.stayCard}>
-                <span>{labelFor(overnightTypeLabel, day.overnightType)}</span>
-                <div><h3>{day.accommodationName || (day.overnightType === 'no-overnight' ? 'Return or onward transfer' : 'Stay to be confirmed')}</h3><p>{day.overnightType === 'no-overnight' ? 'Your final transfer is planned around the rest of your journey.' : 'The final property and room category are confirmed in your tailored proposal.'}</p></div>
+              <div className={stayPhoto ? `${styles.stayCard} ${styles.stayCardWithPhoto}` : styles.stayCard}>
+                {stayPhoto && <figure className={styles.stayPhoto}>
+                  <Image src={tripImageUrl(stayPhoto, 800, 500)} alt={stayPhoto.alt} fill sizes="(max-width: 700px) 90vw, 25vw" />
+                  <figcaption>Example photo</figcaption>
+                </figure>}
+                <div className={styles.stayContent}>
+                  <span>{labelFor(overnightTypeLabel, day.overnightType)}</span>
+                  <div>
+                    <h3>{day.accommodationName || (hasOvernight ? 'Stay to be confirmed' : 'Return or onward transfer')}</h3>
+                    <p>{hasOvernight ? 'The final property and room category are confirmed in your tailored proposal.' : 'Your final transfer is planned around the rest of your journey.'}</p>
+                  </div>
+                </div>
               </div>
             </div>
           </details>
@@ -341,22 +391,36 @@ export function ItineraryJourney({trip}: Readonly<{trip: TripPageData}>) {
           <div><p>Interactive route</p><h2 id="expanded-route-map-title">Explore {trip.title}</h2></div>
           <button ref={mapCloseButton} type="button" onClick={() => setMapExpanded(false)} aria-label="Close interactive map"><X aria-hidden="true" /></button>
         </header>
+        {isCampaign && <nav ref={routeDayNavigation} className={styles.mapDayNavigation} aria-label="Itinerary days">
+          <ol>
+            {dayStops.map(({stop, index}) => <li key={stop.dayNumber}>
+              <button type="button" aria-pressed={activeDay === stop.dayNumber} onClick={() => selectStop(index)}>
+                Day {stop.dayNumber}
+              </button>
+            </li>)}
+          </ol>
+        </nav>}
         <div className={styles.mapDialogLayout}>
           <div className={styles.expandedMapCanvas}>
-            <SafariRouteMap stops={routeStops} selectedIndex={selectedStop} onSelect={selectStop} expanded />
+            <SafariRouteMap stops={routeStops} selectedIndex={selectedStop} onSelect={selectStop} byDay={isCampaign} expanded />
           </div>
-          <aside className={styles.expandedRoute} aria-label="Trip destinations">
-            <p className={styles.routeKicker}>Choose a destination</p>
-            <ol>{routeStops.map((stop, index) => <li key={`expanded-${stop.name}-${stop.label}-${index}`}>
-              <button type="button" className={selectedStop === index ? styles.expandedActiveStop : ''} aria-pressed={selectedStop === index} onClick={() => selectStop(index)}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <span><strong>{stop.name}</strong><small>{stop.label}</small></span>
-              </button>
-            </li>)}</ol>
+          <aside className={styles.expandedRoute} aria-label={isCampaign ? 'Selected day details' : 'Trip destinations'}>
+            {!isCampaign && <>
+              <p className={styles.routeKicker}>Choose a destination</p>
+              <ol>{routeStops.map((stop, index) => <li key={`expanded-${stop.name}-${stop.label}-${index}`}>
+                <button type="button" className={selectedStop === index ? styles.expandedActiveStop : ''} aria-pressed={selectedStop === index} onClick={() => selectStop(index)}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span><strong>{stop.name}</strong><small>{stop.label}</small></span>
+                </button>
+              </li>)}</ol>
+            </>}
             {activeStop && <div className={styles.expandedRouteDetail} aria-live="polite">
-              <p>Selected destination</p>
-              <h3>{activeStop.name}<span>{activeStop.label}</span></h3>
+              <p>{isCampaign ? `Day ${activeStop.dayNumber}` : 'Selected destination'}</p>
+              {isCampaign
+                ? <h3>{activeStop.dayTitle ?? activeStop.name}</h3>
+                : <h3>{activeStop.name}<span>{activeStop.label}</span></h3>}
               <p>{activeStop.detail || activeStop.description}</p>
+              {activeDayDetails?.map((detail) => <p key={detail}>{detail}</p>)}
             </div>}
           </aside>
         </div>

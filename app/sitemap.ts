@@ -3,7 +3,7 @@ import {destinations} from '@/lib/destinations'
 import {SITE_URL} from '@/lib/site'
 import {getTripSlugs} from '@/lib/trip-data'
 
-const staticRoutes = ['/', '/tours', '/destinations', '/tanzania-adventure', '/privacy', '/terms']
+const staticRoutes = ['/', '/tours', '/destinations', '/tanzania-adventure', '/safari-and-zanzibar', '/privacy', '/terms']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const tripSlugs = await getTripSlugs()

@@ -4,10 +4,10 @@ import { LogoMark } from "./logo-mark";
 import styles from "./journey-footer.module.css";
 import { GOOGLE_REVIEWS_URL } from "@/lib/site";
 
-export function JourneyFooter() {
+export function JourneyFooter({revealOnScroll = false}: Readonly<{revealOnScroll?: boolean}>) {
   return (
     <footer className={styles.footer}>
-      <div className={`${styles.shell} ${styles.grid}`}>
+      <div className={`${styles.shell} ${styles.grid}`} data-reveal={revealOnScroll ? '' : undefined}>
         <div className={styles.brand}>
           <LogoMark />
           <p>Based in Arusha, Tanzania. We specialize in tailor-made private tours combining the legendary northern circuit parks, mountain climbing, and idyllic Indian Ocean islands.</p>

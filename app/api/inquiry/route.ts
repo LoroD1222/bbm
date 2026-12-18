@@ -29,14 +29,19 @@ export async function POST(request: NextRequest) {
   const values = payload.values && typeof payload.values === "object" && !Array.isArray(payload.values) ? payload.values : {};
   const name = text(values.name); const email = text(values.email); const whatsapp = text(values.whatsapp);
   if (text(values.website)) return NextResponse.json({ ok: true });
-  if (!name || !validEmail(email) || !/^\+?[0-9\s()\-]{7,}$/.test(whatsapp)) return NextResponse.json({ error: "Please complete the required fields." }, { status: 422 });
+  const campaign = payload.source === "safari-and-zanzibar";
+  const validWhatsApp = /^\+?[0-9\s()\-]{7,}$/.test(whatsapp);
+  const validParty = /^[1-9]\d?$/.test(text(values.adults)) && /^(0|[1-9]\d?)$/.test(text(values.children));
+  if (!name || !validEmail(email) || (campaign
+    ? (Boolean(whatsapp) && !validWhatsApp) || values.contactConsent !== true || !validParty
+    : !validWhatsApp)) return NextResponse.json({ error: "Please complete the required fields." }, { status: 422 });
 
   if (isRateLimited(`inquiry:${requestAddress(request)}`)) return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
 
   const lead = {
     source: text(payload.source) || "website-inquiry", pageTitle: text(payload.pageTitle), submittedAt: new Date().toISOString(),
     contact: { name, email, whatsapp },
-    travelPlans: { tripInterest: text(values.tripInterest), travelMonth: text(values.travelMonth), flexibleDates: values.flexibleDates === true, duration: text(values.duration), adults: text(values.adults, 10), children: text(values.children, 10), budgetPerPersonUsdExcludingInternationalFlights: text(values.budget), additionalRequests: text(values.requests, 2_000) },
+    travelPlans: { tripInterest: text(values.tripInterest), travelMonth: text(values.travelMonth), travelDate: text(values.travelDate, 10), flexibleDates: values.flexibleDates === true, duration: text(values.duration), adults: text(values.adults, 10), children: text(values.children, 10), budgetPerPersonUsdExcludingInternationalFlights: text(values.budget), additionalRequests: text(values.requests, 2_000) },
     attribution: Object.fromEntries(Object.entries(payload.attribution ?? {}).map(([key, value]) => [key, text(value, 1_000)])),
   };
   const deliveryStatus = await deliverLead(lead);

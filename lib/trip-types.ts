@@ -54,12 +54,14 @@ export type TripPageData = {
   highlights: string[]
   itinerary: Array<{
     _key: string
+    title?: string
     locations: string[]
     image?: TripImage | null
     description: string
     details?: string[]
     activities: string[]
     meals: string[]
+    mealSummary?: string
     overnightType: string
     accommodationName?: string | null
   }>
