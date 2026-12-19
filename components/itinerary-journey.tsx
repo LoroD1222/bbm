@@ -368,8 +368,8 @@ export function ItineraryJourney({trip, quoteHref, contactLink, revealOnScroll =
               {isMealInfoOpen && <p className={styles.mealNote} id={`meal-note-${index + 1}`}>Please share allergies or dietary requirements when you request your trip.</p>}
               <div className={stayPhoto ? `${styles.stayCard} ${styles.stayCardWithPhoto}` : styles.stayCard}>
                 {stayPhoto && <figure className={styles.stayPhoto}>
-                  <Image src={tripImageUrl(stayPhoto, 800, 500)} alt={stayPhoto.alt} fill sizes="(max-width: 700px) 90vw, 25vw" />
-                  <figcaption>Example photo</figcaption>
+                  <Image src={stayPhoto.src} alt={stayPhoto.alt} fill sizes="(max-width: 700px) 90vw, 25vw" />
+                  <figcaption>Photo: <a href={stayPhoto.source} target="_blank" rel="noreferrer">{stayPhoto.credit}</a></figcaption>
                 </figure>}
                 <div className={styles.stayContent}>
                   <span>{labelFor(overnightTypeLabel, day.overnightType)}</span>

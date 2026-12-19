@@ -5,6 +5,7 @@ These photographs were exported from the connected Envato account under its Life
 | Website use | Envato item |
 | --- | --- |
 | Serengeti | [Giraffe Walking On Plain, Serengeti National Park](https://app.envato.com/photos/a078f45b-7d79-4119-8f8d-3603b526dc5f) |
+| Safari & Zanzibar landing page hero | [Idyllic Beach Scene with Boats and Sandy Shore](https://app.envato.com/photos/87825e5d-c113-4b37-81d1-7a770674b9f4) |
 | Ngorongoro | [Baby Elephant Resting Peacefully in Green Grassy Field](https://app.envato.com/photos/a1eaea1f-d5cb-4291-95e3-d4a88c55fb97) |
 | Tarangire | [African Elephants near Tree in Natural Setting](https://app.envato.com/photos/0568ccc3-8791-4706-bd09-603f1da91b91) |
 | Lake Manyara | [Graceful Flamingos Fly over Lake and Green Hills](https://app.envato.com/photos/509738a9-fe16-40fe-b336-459779010c2f) |

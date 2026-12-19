@@ -2,28 +2,42 @@ import type {TripImage, TripPageData} from './trip-types'
 
 const image = (src: string, alt: string): TripImage => ({src, alt})
 
-const exampleHotelRoom = image('/assets/bbm-drive/lodge-twin-room.jpg', 'Twin beds with green covers and folded towels')
-
-const zanzibarCampaignStayPhotos = new Map<string, TripImage>([
-  ['arusha hotel', exampleHotelRoom],
-  ['tarangire lodge', image('/assets/bbm-drive/safari-camp-dining.jpg', 'Safari dining area overlooking the plains')],
-  ['karatu lodge', image('/assets/bbm-drive/lodge-dining-room.jpg', 'Lodge dining room with timber floors and large windows')],
-  ['serengeti camp', image('/assets/bbm-drive/mobile-tented-camp.jpg', 'Canvas safari tent shaded by trees')],
-  ['stone town hotel', exampleHotelRoom],
-  ['zanzibar beach resort', image('/assets/figma/reference/hero-center.png', 'Swimming pool at a palm-lined beachfront resort')],
+const safariAndZanzibarStayPhotos = new Map<string, {src: string; alt: string; credit: string; source: string}>([
+  ['maasai eco boma lodge', {
+    src: '/assets/accommodation/maasai-eco-boma-lodge.webp',
+    alt: 'Maasai Eco Boma Lodge in Makuyuni',
+    credit: 'Maasai Eco Boma Lodge',
+    source: 'https://maasaiecoboma.com/',
+  }],
+  ['tloma lodge', {
+    src: '/assets/accommodation/tloma-lodge.webp',
+    alt: 'Tloma Lodge in the Ngorongoro Highlands near Karatu',
+    credit: 'Tanganyika Wilderness Camps',
+    source: 'https://twctanzania.com/ngorongoro-highlands/tloma-lodge/',
+  }],
+  ['serengeti kati kati tented camp', {
+    src: '/assets/accommodation/serengeti-kati-kati-tented-camp.webp',
+    alt: 'Serengeti Kati Kati Tented Camp in central Serengeti',
+    credit: 'Tanganyika Wilderness Camps',
+    source: 'https://twctanzania.com/serengeti-national-park/serengeti-kati-kati-tented-camp/',
+  }],
+  ['ritzy arcadia cottages', {
+    src: '/assets/accommodation/ritzy-arcadia-cottages.webp',
+    alt: 'Ritzy Arcadia Cottages in Arusha',
+    credit: 'Ritzy Arcadia Cottages',
+    source: 'https://www.ritzyarcadiacottages.com/',
+  }],
+  ['amani bungalow', {
+    src: '/assets/accommodation/amaan-bungalows.webp',
+    alt: 'Amaan Bungalows on the Zanzibar coast in Nungwi',
+    credit: 'Ocean Group of Hotels',
+    source: 'https://www.hoteloceangroup.com/room-details.html',
+  }],
 ])
-
-const safariAndZanzibarStayPhotos: Record<string, string> = {
-  'tloma lodge': 'karatu lodge',
-  'serengeti kati kati tented camp': 'serengeti camp',
-  'ritzy arcadia cottages': 'arusha hotel',
-  'amani bungalow': 'zanzibar beach resort',
-}
 
 export function getItineraryStayPhoto(tripSlug: string, accommodationName?: string | null) {
   if (tripSlug !== 'serengeti-zanzibar-escape' || !accommodationName) return undefined
-  const name = accommodationName.trim().toLowerCase()
-  return zanzibarCampaignStayPhotos.get(safariAndZanzibarStayPhotos[name] ?? name)
+  return safariAndZanzibarStayPhotos.get(accommodationName.trim().toLowerCase())
 }
 
 const safariImages = [
