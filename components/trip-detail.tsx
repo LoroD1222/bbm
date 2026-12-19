@@ -1,4 +1,4 @@
-import {ArrowLeft, Binoculars, Car, Check, Clock3, Hotel, MapPin, Star, SunMedium, X} from 'lucide-react'
+import {ArrowLeft, Binoculars, Car, Check, Clock3, Hotel, MapPin, Star, SunMedium} from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -20,6 +20,7 @@ import {JourneyButton} from './journey-button'
 import {JourneyFooter} from './journey-footer'
 import {ItineraryJourney} from './itinerary-journey'
 import {TripHeroGallery} from './trip-hero-gallery'
+import {TripCoverageLists} from './trip-coverage-lists'
 
 const usd = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -185,7 +186,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
 
         <ItineraryJourney trip={trip} />
 
-        <section className="detail-included" id="included"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Trip Specifics</p><h2>What&apos;s included and excluded</h2></div><div className="detail-included__grid"><article data-reveal><h3><Check aria-hidden="true" />Included in your trip</h3><ul>{includedItems.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul></article><article data-reveal><h3><X aria-hidden="true" />Not included in your trip</h3><ul>{excludedItems.map((item) => <li key={item}><X aria-hidden="true" />{item}</li>)}</ul></article></div></div></section>
+        <section className="detail-included" id="included"><div className="journey-shell"><div className="journey-heading journey-heading--left" data-reveal><p>Trip Specifics</p><h2>What&apos;s included and excluded</h2></div><TripCoverageLists included={includedItems} excluded={excludedItems} /></div></section>
 
         <section className="detail-reviews" aria-labelledby="detail-reviews-title">
           <div className="journey-shell">

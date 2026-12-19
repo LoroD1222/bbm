@@ -14,17 +14,18 @@ import {
   RefreshCw,
   Send,
   SlidersHorizontal,
-  Star,
   TreePalm,
 } from "lucide-react";
+import { ArrowLink } from "@/components/arrow-link";
+import { ContactCallout } from "@/components/contact-callout";
 import { Experience } from "@/components/experience";
+import { HeroCollage } from "@/components/hero-collage";
 import { JourneyFooter } from "@/components/journey-footer";
 import { LogoMark } from "@/components/logo-mark";
 import { TourCarousel } from "@/components/tour-carousel";
 import { destinations as destinationList, homeDestinationSlugs } from "@/lib/destinations";
 import { getTripsForList } from "@/lib/trip-data";
-import { GOOGLE_REVIEWS_URL } from "@/lib/site";
-import { travelerReviews } from "@/lib/traveler-reviews";
+import { TravelerTestimonials } from "@/components/traveler-testimonials";
 
 export const revalidate = 3600;
 
@@ -38,7 +39,6 @@ const assets = {
   planningMain: "/assets/figma/reference/planning-main.png",
   planningBottom: "/assets/figma/reference/planning-bottom.png",
   contact: "/assets/figma/reference/contact-safari.png",
-  contactLogo: "/assets/figma/reference/contact-logo.png",
 } as const;
 
 const destinations = homeDestinationSlugs.map((slug) => destinationList.find((destination) => destination.slug === slug)!);
@@ -54,15 +54,6 @@ const team = [
   { name: "Patrick", role: "Guide", description: "Local guide for tailor-made Tanzania journeys.", image: "/assets/team/patrick.jpg", position: "50% 42%" },
   { name: "Winfried", role: "Guide", description: "Local guide for tailor-made Tanzania journeys.", image: "/assets/team/winfried.jpg", position: "50% 40%" },
 ] as const;
-
-function ArrowLink({ href, children, secondary = false }: Readonly<{ href: string; children: React.ReactNode; secondary?: boolean }>) {
-  return (
-    <a className={`cta-link${secondary ? " cta-link--secondary" : ""}`} href={href} data-plan-trip={href === "#contact" || undefined}>
-      <span>{children}</span>
-      <span className="cta-link__icon" aria-hidden="true"><ArrowUpRight /></span>
-    </a>
-  );
-}
 
 export default async function Home() {
   const trips = await getTripsForList();
@@ -83,18 +74,11 @@ export default async function Home() {
               </div>
             </div>
 
-            <div className="hero-collage" data-reveal>
-              <div className="hero-collage__left image-frame">
-                <Image src={assets.heroLeft} alt="Wildlife beside a safari vehicle" fill loading="eager" sizes="25.75rem" />
-              </div>
-              <div className="hero-collage__center image-frame">
-                <Image src={assets.heroCenter} alt="Zanzibar beachfront resort and swimming pool" fill loading="eager" sizes="26.5rem" />
-              </div>
-              <div className="hero-collage__right image-frame">
-                <Image src={assets.heroRight} alt="Trekkers on Mount Kilimanjaro" fill loading="eager" sizes="27.625rem" />
-              </div>
-              <div className="hero-collage__logo"><LogoMark eager /></div>
-            </div>
+            <HeroCollage
+              left={{src: assets.heroLeft, alt: "Wildlife beside a safari vehicle"}}
+              center={{src: assets.heroCenter, alt: "Zanzibar beachfront resort and swimming pool"}}
+              right={{src: assets.heroRight, alt: "Trekkers on Mount Kilimanjaro"}}
+            />
           </div>
         </section>
 
@@ -209,30 +193,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="section testimonials" aria-labelledby="reviews-title">
-          <div className="shell">
-            <div className="center-heading center-heading--dark" data-reveal>
-              <p className="yellow-label">Reviews</p>
-              <h2 id="reviews-title">What Our Travelers Say</h2>
-              <a className="verified" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer">
-                <Image src="/assets/google-icon.svg" alt="" width={24} height={24} aria-hidden="true" />
-                Read BBM reviews on Google
-              </a>
-            </div>
-            <div className="review-grid">
-              {travelerReviews.map((review, index) => (
-                <article className="review-card" key={review.name} data-reveal style={{ transitionDelay: `${index * 75}ms` }}>
-                  <div className="review-card__image image-frame"><Image src={review.image} alt={review.alt} fill sizes="(max-width: 47.5rem) 88vw, 31vw" /></div>
-                  <div className="review-card__content">
-                    <div className="stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, star) => <Star key={star} aria-hidden="true" />)}</div>
-                    <blockquote>“{review.quote}”</blockquote>
-                    <footer><strong>{review.name}</strong><span>{review.trip}</span></footer>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TravelerTestimonials />
 
         <section className="section team" aria-labelledby="team-title">
           <div className="shell team__layout">
@@ -257,20 +218,16 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="contact" id="contact">
-          <div className="contact__layout">
-            <div className="contact__content" data-reveal>
-              <p className="section-label">Start planning</p>
-              <h2>Your <span className="sun-word sun-word--flag">Tanzania</span> adventure starts with one message.</h2>
-              <p>Tell us where you want to go, how long you have, and what kind of traveler you are. We&apos;ll take care of the rest — routes, permits, gear, guides, and every detail in between.</p>
-              <ArrowLink href="#contact">Start Planning My Trip</ArrowLink>
-            </div>
-            <div className="contact__visual" data-reveal>
-              <Image src={assets.contact} alt="Zebras on the Tanzanian savanna beneath Mount Kilimanjaro" fill sizes="(max-width: 56.25rem) 100vw, 53rem" />
-              <div className="contact__logo"><Image src={assets.contactLogo} alt="BBM Tours Company Limited" fill sizes="25rem" /></div>
-            </div>
-          </div>
-        </section>
+        <ContactCallout
+          id="contact"
+          label="Start planning"
+          title={<>Your <span className="sun-word sun-word--flag">Tanzania</span> adventure starts with one message.</>}
+          description="Tell us where you want to go, how long you have, and what kind of traveler you are. We'll take care of the rest — routes, permits, gear, guides, and every detail in between."
+          image={assets.contact}
+          imageAlt="Zebras on the Tanzanian savanna beneath Mount Kilimanjaro"
+          href="#contact"
+          buttonLabel="Start Planning My Trip"
+        />
 
         <JourneyFooter />
       </main>
