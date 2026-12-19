@@ -330,24 +330,7 @@
   letter-spacing: -.035em;
 }
 .page :global(.cta-link), .form :global(.inquiry-form__submit) { font-size: var(--label-size); }
-.page .whatsappButton {
-  justify-content: center;
-  gap: .6rem;
-  padding-inline: .8rem 1.05rem;
-}
-.page .whatsappButton:global(.cta-link--secondary):hover { color: var(--ink); }
-.whatsappButton > .whatsappMark:first-child {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: max(26px, 1.85rem);
-  aspect-ratio: 1;
-  padding: 4px;
-  border-radius: 50%;
-  color: white;
-  background: #087b46;
-}
-.whatsappMark svg { width: 100%; height: 100%; }
+.actions :global(.cta-link--secondary):hover { color: var(--ink); }
 
 .dock { display: none; }
 
