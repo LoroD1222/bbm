@@ -363,7 +363,33 @@
 .page :global(.cta-link), .form :global(.inquiry-form__submit) { font-size: var(--label-size); }
 .actions :global(.cta-link--secondary):hover { color: var(--ink); }
 
-.dock { display: none; }
+.actions .whatsappCta {
+  min-height: clamp(54px, 4.5vw, 62px);
+  font-size: clamp(16px, 1.35vw, 19px);
+}
+
+.actions .whatsappCta > span:first-child { padding-inline: clamp(.8125rem, 1.55vw, 1.5rem); }
+.actions .whatsappCta :global(.cta-link__icon) {
+  width: clamp(36px, 3.2vw, 42px);
+  height: clamp(36px, 3.2vw, 42px);
+  margin: .375rem;
+}
+.actions .whatsappCta svg { width: clamp(30px, 2.6vw, 36px); height: clamp(30px, 2.6vw, 36px); }
+.actions .whatsappCta:hover svg { transform: scale(1.08); }
+
+.dock {
+  position: fixed;
+  z-index: 20;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.dock :global(.cta-link) {
+  min-height: 44px;
+  font-size: max(14px, .875rem);
+  box-shadow: 0 .5rem 1.5rem rgb(30 35 31 / 22%);
+}
+.dock :global(.underlined-link) { display: none; }
 
 @media (max-width: 61.25rem) {
   .heroInner { gap: 2rem; }
@@ -376,19 +402,20 @@
   .hero::after { background: linear-gradient(180deg, rgb(16 36 33 / 78%), rgb(16 36 33 / 72%) 36%, rgb(16 36 33 / 22%) 66%, rgb(16 36 33 / 34%)); }
   .heroImage { height: min(100%, 40rem) !important; object-position: 47% 60%; }
   .dock {
-    position: fixed;
-    z-index: 20;
     inset: auto 0 0;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: .45rem 1rem;
+    gap: .45rem .75rem;
     padding: .55rem 1rem max(.55rem, env(safe-area-inset-bottom));
     background: var(--paper);
     box-shadow: var(--shadow);
   }
-  .dock :global(.cta-link) { min-height: 2.75rem; }
+  .dock :global(.cta-link) { box-shadow: none; }
+  .dock :global(.cta-link) > span:first-child { padding-inline: .75rem; }
+  .dock :global(.cta-link__icon) { width: 2.25rem; }
+  .dock :global(.underlined-link) { display: inline-flex; }
   .form :global(.underlined-link), .dock :global(.underlined-link) { padding-block: .25rem; }
 }
 

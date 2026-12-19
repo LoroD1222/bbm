@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent} from 'react'
+import {createPortal} from 'react-dom'
 import {ArrowLeft, ArrowRight, ArrowUpRight} from 'lucide-react'
 import {ArrowLink} from '@/components/arrow-link'
 import {hasAnalyticsConsent} from '@/lib/analytics-consent'
@@ -13,7 +14,9 @@ function trackWhatsApp(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 export function WhatsAppLink({href, title, cta}: Readonly<{href: string; title: string; cta?: 'primary' | 'secondary'}>) {
-  const className = cta === 'secondary' ? 'cta-link cta-link--secondary' : cta ? 'cta-link' : 'underlined-link'
+  const className = cta
+    ? `cta-link ${styles.whatsappCta}${cta === 'secondary' ? ' cta-link--secondary' : ''}`
+    : 'underlined-link'
 
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className} data-trip={title} onClick={trackWhatsApp}>
     <span>WhatsApp BBM</span>
@@ -124,7 +127,7 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
     }
   }
 
-  return <><section ref={quoteRef} className={`inquiry-form ${styles.quote}`} id="quote" aria-labelledby="quote-title">
+  return <><section ref={quoteRef} className={`inquiry-form ${styles.quote}`} id="quote" aria-labelledby="quote-title" tabIndex={-1}>
     <h2 id="quote-title">Get a free quote</h2>
     <p>{title}</p>
     {status === 'sent' ? <div className={styles.quoteSuccess} role="status">
@@ -165,9 +168,9 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
       {status === 'error' && <p role="alert">We couldn’t send your request. Try again or <WhatsAppLink href={whatsapp} title={title} />.</p>}
     </form>}
   </section>
-  {showDock && <nav className={styles.dock} aria-label="Trip enquiry shortcuts">
+  {showDock && createPortal(<nav className={styles.dock} aria-label="Trip enquiry shortcuts">
     <ArrowLink href="#quote">Plan My Trip</ArrowLink>
     <WhatsAppLink href={whatsapp} title={title} />
-  </nav>}
+  </nav>, document.body)}
   </>
 }
