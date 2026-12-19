@@ -283,7 +283,7 @@
 }
 .bbm-planner .inquiry-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 30px;
   align-items: start;
 }
@@ -907,6 +907,7 @@
 }
 .bbm-planner .inquiry-aside {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 .bbm-planner .inquiry-aside h2 {
@@ -919,6 +920,7 @@
   display: grid;
   justify-items: start;
   gap: 18px;
+  align-content: center;
 }
 .bbm-planner .inquiry-aside .inquiry-chat-card {
   background: var(--ink);
@@ -1068,8 +1070,8 @@
   padding-top: 35px;
 }
 @media (max-width: 660px) {
-  .bbm-planner .inquiry-layout {
-    grid-template-columns: 1fr;
+  .bbm-planner .inquiry-aside {
+    grid-template-columns: minmax(0, 1fr);
   }
   .bbm-planner .fields-two {
     gap: 13px;
@@ -1094,16 +1096,9 @@
   .bbm-planner .inquiry-section {
     padding-bottom: 96px;
   }
-  .bbm-planner .inquiry-layout {
-    grid-template-columns: minmax(0, 832fr) minmax(280px, 400fr);
-    gap: 48px;
-  }
   .bbm-planner .inquiry-card {
     padding: 40px;
     gap: 28px;
-  }
-  .bbm-planner .inquiry-aside {
-    gap: 20px;
   }
 }
 .bbm-planner .submit-spinner {
@@ -1122,11 +1117,6 @@
 @media (max-width: 375px) {
   .bbm-planner .action {
     min-height: 44px;
-  }
-}
-@media (min-width: 661px) and (max-width: 880px) {
-  .bbm-planner .inquiry-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(230px, 0.56fr);
   }
 }
 
