@@ -36,7 +36,7 @@ const assets = {
   expertise: "/assets/testimonials/bbm-guests-vehicle.jpg",
   expertiseMobile: "/assets/testimonials/bbm-guests-vehicle.jpg",
   planningTop: "/assets/envato/grumeti-safari-lunch.webp",
-  planningMain: "/assets/envato/zanzibar-muyuni-beach.webp",
+  planningMain: "/assets/envato/ngorongoro-zebras.webp",
   planningBottom: "/assets/envato/serengeti-balloons.webp",
   contact: "/assets/envato/ngorongoro-lakeshore.webp",
 } as const;

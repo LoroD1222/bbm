@@ -118,7 +118,7 @@
 
 .custom-trip { position: relative; overflow: hidden; padding: 6rem 0; color: white; background: var(--ink) url("/assets/dark-background.jpg") center / cover no-repeat; isolation: isolate; }
 .custom-trip__background { opacity: 0.36; z-index: 0; object-fit: cover; object-position: center; }
-.custom-trip__layout { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+.custom-trip__layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .custom-trip__layout > div:first-child { max-width: 32.5rem; }
 .custom-trip h2 { margin: 0.875rem 0 1.125rem; font-size: 3rem; font-weight: 700; }
 .custom-trip__layout > div:first-child > p:not(.journey-eyebrow) { color: rgba(255,255,255,.64); line-height: 1.65; }
@@ -342,7 +342,7 @@
   .trips-filter__selects { grid-template-columns: repeat(2,1fr); }
   .all-trips-grid, .trips-reviews__grid, .detail-reviews__grid { grid-template-columns: repeat(2,1fr); }
   .travel-styles__grid, .journey-benefits__grid { grid-template-columns: repeat(2,1fr); }
-  .custom-trip__layout, .detail-overview__intro, .detail-enquiry__layout { grid-template-columns: 1fr; }
+  .detail-overview__intro, .detail-enquiry__layout { grid-template-columns: 1fr; }
   .trips-hero__collage { grid-template-columns: minmax(0, .747fr) minmax(0, .65fr); width: 100%; height: auto; aspect-ratio: 1.42; }
   .journey-footer__grid { grid-template-columns: 1.4fr repeat(2,1fr); }
   .journey-footer__grid > div:last-child { grid-column: 2/4; }
