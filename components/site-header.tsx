@@ -53,7 +53,7 @@ export function SiteHeader() {
             }
             event.currentTarget.href = url.href;
             setIsOpen(false);
-          }}>Full trip planner</a>}
+          }}>Plan My Trip</a>}
           <Link className="site-header__mobile-cta" href={planTripHref} onClick={() => setIsOpen(false)}>{planTripLabel}</Link>
         </nav>
 
