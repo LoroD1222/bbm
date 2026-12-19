@@ -378,7 +378,7 @@ export function ItineraryJourney({trip, quoteHref, contactLink, revealOnScroll =
               <div className={stayPhoto ? `${styles.stayCard} ${styles.stayCardWithPhoto}` : styles.stayCard}>
                 {stayPhoto && <figure className={styles.stayPhoto}>
                   <Image src={stayPhoto.src} alt={stayPhoto.alt} fill sizes="(max-width: 700px) 90vw, 25vw" />
-                  <figcaption>Photo: <a href={stayPhoto.source} target="_blank" rel="noreferrer">{stayPhoto.credit}</a></figcaption>
+                  {!isCampaign && <figcaption>Photo: <a href={stayPhoto.source} target="_blank" rel="noreferrer">{stayPhoto.credit}</a></figcaption>}
                 </figure>}
                 <div className={styles.stayContent}>
                   <span>{labelFor(overnightTypeLabel, day.overnightType)}</span>
