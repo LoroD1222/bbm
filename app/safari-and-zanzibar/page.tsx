@@ -22,7 +22,7 @@ import {QuoteForm, WhatsAppLink} from './quote-form'
 import styles from './campaign.module.css'
 
 const path = '/safari-and-zanzibar'
-const heroImage = '/assets/envato/serengeti-river-crossing.webp'
+const heroImage = '/assets/envato/zanzibar-shore-aerial.webp'
 const beachImage = '/assets/envato/zanzibar-muyuni-beach.webp'
 const title = `${safariTitle} | BBM Safaris`
 const description = safariIntro
@@ -74,7 +74,7 @@ export default async function SafariAndZanzibarPage() {
   return <Experience scopeId="top">
     <main id="top" className={styles.page}>
       <section className={`hero ${styles.hero}`} aria-labelledby="campaign-title">
-        <Image src={heroImage} alt="" fill sizes="(max-width: 48rem) 120rem, (max-width: 61.25rem) 135rem, max(100vw, min(135rem, 125vw))" quality={95} preload className={styles.heroImage} />
+        <Image src={heroImage} alt="" fill sizes="(max-width: 48rem) max(100vw, 58rem), (max-width: 61.25rem) 72rem, 100vw" quality={95} preload className={styles.heroImage} />
         <div className="hero__pattern" aria-hidden="true" />
         <div className={`shell ${styles.heroInner}`}>
           <div className={styles.heroCopy}>

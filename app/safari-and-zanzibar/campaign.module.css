@@ -63,7 +63,7 @@
   content: "";
 }
 
-.heroImage { z-index: -2; object-position: center 58%; }
+.heroImage { z-index: -2; object-position: center 61%; }
 
 .heroInner {
   position: relative;
@@ -144,12 +144,15 @@
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .8rem 1.1rem;
   margin-top: 1.5rem;
 }
+
+.actions :global(.cta-link__icon) { flex: 0 0 auto; }
 
 .quote:global(.inquiry-form) {
   width: 100%;
@@ -363,18 +366,7 @@
 .page :global(.cta-link), .form :global(.inquiry-form__submit) { font-size: var(--label-size); }
 .actions :global(.cta-link--secondary):hover { color: var(--ink); }
 
-.actions .whatsappCta {
-  min-height: clamp(54px, 4.5vw, 62px);
-  font-size: clamp(16px, 1.35vw, 19px);
-}
-
-.actions .whatsappCta > span:first-child { padding-inline: clamp(.8125rem, 1.55vw, 1.5rem); }
-.actions .whatsappCta :global(.cta-link__icon) {
-  width: clamp(36px, 3.2vw, 42px);
-  height: clamp(36px, 3.2vw, 42px);
-  margin: .375rem;
-}
-.actions .whatsappCta svg { width: clamp(30px, 2.6vw, 36px); height: clamp(30px, 2.6vw, 36px); }
+.actions :global(.cta-link__icon) svg { width: 1.5rem; height: 1.5rem; }
 .actions .whatsappCta:hover svg { transform: scale(1.08); }
 
 .dock {
@@ -393,6 +385,8 @@
 
 @media (max-width: 61.25rem) {
   .heroInner { gap: 2rem; }
+  .actions :global(.cta-link) > span:first-child { padding-inline: .5rem; }
+  .actions :global(.cta-link__icon) { width: 2rem; }
   .destinationGrid:global(.destination-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -400,7 +394,7 @@
   .heroInner, .operatorLayout, .overviewLayout, .relatedGrid { grid-template-columns: minmax(0, 1fr); }
   .chapter { grid-template-columns: 1fr; }
   .hero::after { background: linear-gradient(180deg, rgb(16 36 33 / 78%), rgb(16 36 33 / 72%) 36%, rgb(16 36 33 / 22%) 66%, rgb(16 36 33 / 34%)); }
-  .heroImage { height: min(100%, 40rem) !important; object-position: 47% 60%; }
+  .heroImage { height: min(100%, 40rem) !important; object-position: center; }
   .dock {
     inset: auto 0 0;
     display: flex;
@@ -431,5 +425,6 @@
 }
 
 @media (max-width: 22.5rem) {
+  .actions { grid-template-columns: minmax(0, 1fr); }
   .overviewFacts { grid-template-columns: minmax(0, 1fr); }
 }
