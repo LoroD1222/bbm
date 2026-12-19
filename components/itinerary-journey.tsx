@@ -192,10 +192,11 @@ export function ItineraryJourney({trip, quoteHref, contactLink, revealOnScroll =
 }>) {
   const reveal = revealOnScroll ? '' : undefined
   const isCampaign = variant === 'campaign'
+  const dayIndexes = trip.itinerary.map((_, index) => index)
   const routeStops = useMemo(() => buildRouteStops(trip), [trip])
   const dayImages = useMemo(() => buildItineraryDayImages(trip), [trip])
   const [selectedStop, setSelectedStop] = useState(routeStops.length > 1 ? 1 : 0)
-  const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]))
+  const [openDays, setOpenDays] = useState(() => new Set(isCampaign ? dayIndexes : [0]))
   const [mealInfoDay, setMealInfoDay] = useState<number | null>(null)
   const [mapExpanded, setMapExpanded] = useState(false)
   const mapOpenButton = useRef<HTMLButtonElement>(null)
@@ -324,7 +325,7 @@ export function ItineraryJourney({trip, quoteHref, contactLink, revealOnScroll =
       <div className={styles.content}>
         <div className={styles.titleRow} data-reveal={reveal}>
           <div><p>Daily plan</p><h2>Itinerary</h2></div>
-          <button type="button" aria-expanded={allDaysOpen} onClick={() => setOpenDays(allDaysOpen ? new Set() : new Set(trip.itinerary.map((_, index) => index)))}>
+          <button type="button" aria-expanded={allDaysOpen} onClick={() => setOpenDays(allDaysOpen ? new Set() : new Set(dayIndexes))}>
             {allDaysOpen ? 'Collapse All Days' : 'Show All Days'}
           </button>
         </div>

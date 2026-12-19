@@ -46,7 +46,7 @@ export const safariItinerary = [
     _key: 'karatu-serengeti',
     title: 'Karatu to the Serengeti',
     locations: ['central-serengeti'],
-    image: {src: '/assets/envato/serengeti-giraffe.webp', alt: 'Giraffe on the Serengeti plains'},
+    image: {src: '/assets/envato/serengeti-elephants.webp', alt: 'An elephant herd resting in the shade in the Serengeti', objectPosition: 'center 70%'},
     description: 'Leave the lodge early with packed lunches and head for the open plains of Serengeti National Park.',
     details: [
       'Allow around eight to nine hours for the journey, including stops to look for wildlife along the way.',
@@ -92,7 +92,7 @@ export const safariItinerary = [
     _key: 'ngorongoro-arusha',
     title: 'Ngorongoro Crater and Arusha',
     locations: ['ngorongoro', 'arusha'],
-    image: {src: '/assets/envato/ngorongoro-elephant.webp', alt: 'Young elephant in Ngorongoro Crater'},
+    image: {src: '/assets/envato/ngorongoro-elephant.webp', alt: 'Young elephant in Ngorongoro Crater', objectPosition: '35% 75%'},
     description: 'After breakfast, leave camp around 7 a.m. with packed lunches and drive to Ngorongoro Crater for a game drive.',
     details: [
       'Continue to Arusha for an overnight stay at Ritzy Arcadia Cottages.',
@@ -107,6 +107,7 @@ export const safariItinerary = [
     _key: 'arusha-zanzibar-flight',
     title: 'Arusha to Zanzibar',
     locations: ['zanzibar-airport', 'zanzibar-north'],
+    image: {src: '/assets/envato/zanzibar-channel-dhow.webp', alt: 'A traditional dhow sailing in the Zanzibar Channel', objectPosition: '65% 34%'},
     description: 'Transfer to the airport in Arusha for your included domestic flight to Zanzibar.',
     details: [
       'On arrival, transfer to Amani Bungalow and settle in for your beach stay.',

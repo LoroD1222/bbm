@@ -82,7 +82,7 @@ export default async function SafariAndZanzibarPage() {
             <h1 id="campaign-title"><span>{safariTitleLines[0]}</span>{' '}<span>{safariTitleLines[1]}</span></h1>
             <p className={`hero__intro ${styles.intro}`}>{safariIntro}</p>
             <div className={styles.actions}>
-              <ArrowLink href="#quote">Plan My Trip</ArrowLink>
+              <ArrowLink href="/inquiry?trip=safari-and-zanzibar">Plan My Trip</ArrowLink>
               <WhatsAppLink href={whatsapp} title={trip.title} cta="secondary" />
             </div>
             <a href="#itinerary" className="underlined-link">Explore the itinerary <ChevronDown aria-hidden="true" /></a>
