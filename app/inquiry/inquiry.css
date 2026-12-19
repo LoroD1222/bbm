@@ -41,15 +41,6 @@
   border-color: var(--line);
   color: var(--ink);
 }
-.bbm-planner .photo-box {
-  position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
-  min-height: 300px;
-}
-.bbm-planner .photo-box img {
-  object-fit: cover;
-}
 .bbm-planner .cards-four {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -65,9 +56,6 @@
     min-height: 49px;
     padding: 11px 16px;
     font-size: 14px;
-  }
-  .bbm-planner .photo-box {
-    min-height: 270px;
   }
 }
 .bbm-planner .inquiry-card fieldset {
@@ -968,22 +956,6 @@
   min-height: 52px;
   padding-inline: 12px;
 }
-.bbm-planner .inquiry-aside .photo-box {
-  aspect-ratio: 4 / 3;
-  min-height: 0;
-}
-.bbm-planner .inquiry-aside figcaption {
-  position: absolute;
-  inset: auto auto 16px 16px;
-  max-width: calc(100% - 32px);
-  padding: 8px 14px;
-  border-radius: var(--pill);
-  color: var(--white);
-  background: color-mix(in srgb, var(--ink) 75%, transparent);
-  backdrop-filter: blur(10px);
-  font-size: 13px;
-  font-weight: 500;
-}
 .bbm-planner .inquiry-aside dl {
   margin: 0;
   display: grid;
@@ -1132,9 +1104,6 @@
   }
   .bbm-planner .inquiry-aside {
     gap: 20px;
-  }
-  .bbm-planner .inquiry-aside .photo-box {
-    aspect-ratio: 4 / 3;
   }
 }
 .bbm-planner .submit-spinner {

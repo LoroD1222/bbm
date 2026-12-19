@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { JourneyFooter } from "@/components/journey-footer";
@@ -80,10 +79,6 @@ export default async function InquiryPage({ searchParams }: {
                   </div>
                 ))}</dl>
               </div>
-              <figure className="photo-box">
-                <Image src="/assets/team/winfried.jpg" alt="Winfried, a BBM safari guide" fill sizes="(max-width: 660px) 90vw, 30vw" />
-                <figcaption>Your local guide in Arusha</figcaption>
-              </figure>
             </aside>
           </div>
         </section>
