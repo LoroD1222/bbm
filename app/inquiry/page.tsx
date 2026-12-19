@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { JourneyFooter } from "@/components/journey-footer";
+import { LogoMark } from "@/components/logo-mark";
 import { isBookingMonth, todayInArusha } from "@/lib/planner/booking-date";
 import { destinationsMaxLength, lodgeTypes, tripTypes, type Prefill } from "@/lib/planner/inquiry";
 import { siteOrganization } from "@/lib/site";
@@ -60,6 +61,9 @@ export default async function InquiryPage({ searchParams }: {
     <>
       <main className="bbm-planner">
         <section className="inquiry-section" aria-labelledby="form-title">
+          <div className="shell inquiry-brand">
+            <Link href="/" aria-label="BBM Safaris home"><LogoMark compact /></Link>
+          </div>
           <div className="shell inquiry-layout">
             <InquiryForm initial={initial} today={today} preferredMonth={preferredMonth} />
             <aside className="inquiry-aside">

@@ -278,8 +278,21 @@
   gap: 10px;
 }
 .bbm-planner .inquiry-section {
-  padding-top: clamp(24px, 4vw, 48px);
+  padding-top: 16px;
   padding-bottom: 52px;
+}
+.bbm-planner .inquiry-brand {
+  display: flex;
+  margin-bottom: 16px;
+}
+.bbm-planner .inquiry-brand a {
+  display: inline-flex;
+}
+.bbm-planner .inquiry-brand .brand {
+  width: clamp(4rem, 7vw, 5rem);
+}
+.bbm-planner .inquiry-intro {
+  text-align: center;
 }
 .bbm-planner .inquiry-layout {
   display: grid;

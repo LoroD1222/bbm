@@ -486,7 +486,7 @@ export function InquiryForm({
 
   return (
     <form ref={form} className="inquiry-card inquiry-wizard" onSubmit={onSubmit} aria-labelledby="form-title" aria-busy={busy} data-inquiry-step={step + 1} noValidate>
-      <div>
+      <div className="inquiry-intro">
         <h1 id="form-title">Book your Tanzania trip</h1>
         <p className="muted">Free quote within 24 hours. No payment needed now.</p>
       </div>
