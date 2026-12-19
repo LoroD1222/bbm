@@ -1061,8 +1061,10 @@
     padding-bottom: 96px;
   }
   .bbm-planner .inquiry-card {
-    padding: 40px;
-    gap: 28px;
+    width: min(100%, 52rem);
+    justify-self: center;
+    padding: 32px;
+    gap: 24px;
   }
 }
 .bbm-planner .submit-spinner {
