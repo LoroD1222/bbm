@@ -128,7 +128,7 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
   }
 
   return <><section ref={quoteRef} className={`inquiry-form ${styles.quote}`} id="quote" aria-labelledby="quote-title" tabIndex={-1}>
-    <h2 id="quote-title">Get a free quote</h2>
+    <h2 id="quote-title">Request a trip quote</h2>
     <p>{title}</p>
     {status === 'sent' ? <div className={styles.quoteSuccess} role="status">
       <h3 ref={headingRef} tabIndex={-1}>Your request is in.</h3>

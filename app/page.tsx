@@ -33,7 +33,7 @@ const assets = {
   heroLeft: "/assets/envato/serengeti-elephants.webp",
   heroCenter: "/assets/envato/zanzibar-shore-aerial.webp",
   heroRight: "/assets/envato/kilimanjaro-horombo.webp",
-  expertise: "/assets/field/guests-in-safari-vehicle.webp",
+  expertise: "/assets/testimonials/bbm-guests-vehicle.jpg",
   planningTop: "/assets/field/picnic-stop.webp",
   planningMain: "/assets/envato/ngorongoro-zebras.webp",
   planningBottom: "/assets/envato/serengeti-balloons.webp",
@@ -117,7 +117,8 @@ export default async function Home() {
               </ul>
             </div>
             <div className="expertise__visual" data-reveal>
-              <Image src={assets.expertise} alt="Guests and their guide inside a safari vehicle" fill sizes="(max-width: 61.25rem) calc(100vw - 3rem), min(46.375rem, 43vw)" />
+              <Image src={assets.expertise} alt="BBM owner Winfried with safari guests beside a branded BBM vehicle" fill sizes="(max-width: 61.25rem) calc(100vw - 3rem), min(46.375rem, 43vw)" />
+              <div className="expertise__wash" aria-hidden="true" />
               <div className="expertise__logo"><LogoMark sizes="(max-width: 38.75rem) 5.5rem, 9.5rem" /></div>
             </div>
           </div>
