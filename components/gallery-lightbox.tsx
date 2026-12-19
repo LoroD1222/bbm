@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { FallbackImage } from "./fallback-image";
 import "./gallery-lightbox.css";
@@ -23,6 +23,7 @@ const mosaicSizes = {
   wide: "(max-width: 47.99rem) 94vw, min(45rem, 44vw)",
   regular: "(max-width: 47.99rem) 46vw, min(22.5rem, 22vw)",
 };
+const subscribeToHydration = () => () => {};
 
 export function GalleryLightbox({ items, layout = "featured" }: GalleryLightboxProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -32,6 +33,7 @@ export function GalleryLightbox({ items, layout = "featured" }: GalleryLightboxP
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const isOpen = activeIndex !== null;
   const isMosaic = layout === "mosaic";
+  const galleryReady = useSyncExternalStore(subscribeToHydration, () => true, () => false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -90,6 +92,7 @@ export function GalleryLightbox({ items, layout = "featured" }: GalleryLightboxP
           <button
             className="detail-gallery__item"
             type="button"
+            disabled={!galleryReady}
             key={`${item.src}-${index}`}
             data-wide={item.wide || undefined}
             onClick={(event) => {
