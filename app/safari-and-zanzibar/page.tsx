@@ -23,7 +23,7 @@ import {QuoteForm, WhatsAppLink} from './quote-form'
 import styles from './campaign.module.css'
 
 const path = '/safari-and-zanzibar'
-const heroImage = '/assets/envato/ruaha-elephants.webp'
+const heroImage = '/assets/figma/reference/destination-serengeti.png'
 const beachImage = '/assets/envato/zanzibar-muyuni-beach.webp'
 const title = `${safariTitle} | BBM Safaris`
 const description = safariIntro

@@ -148,7 +148,8 @@
 .campaign .dayDot { display: none; }
 .campaign .chevron { grid-area: chevron; width: 100%; height: auto; margin: 0; transform: none; }
 .campaign .day[open] .chevron { transform: rotate(180deg); }
-.campaign .dayCopy { max-width: 65ch; font-size: max(15px, 1.125rem); letter-spacing: normal; line-height: 1.65; }
+.campaign .titleRow h2 { font-size: var(--section-title-size); line-height: 1.14; letter-spacing: -.04em; font-weight: 600; }
+.campaign .dayCopy { max-width: 65ch; font-size: var(--reading-size); letter-spacing: normal; line-height: 1.65; }
 .campaign .daySteps { row-gap: .55rem; }
 .campaign .daySteps li::marker { color: var(--itinerary-accent-ink); }
 .campaign .activities > span { font-size: max(.75rem, 11px); }

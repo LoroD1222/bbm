@@ -13,11 +13,13 @@ function trackWhatsApp(event: MouseEvent<HTMLAnchorElement>) {
 export function WhatsAppLink({href, title, cta}: Readonly<{href: string; title: string; cta?: 'primary' | 'secondary'}>) {
   const className = cta === 'secondary' ? 'cta-link cta-link--secondary' : cta ? 'cta-link' : 'underlined-link'
 
-  return <a href={href} target="_blank" rel="noopener noreferrer" className={className} data-trip={title} onClick={trackWhatsApp}>
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={cta ? `${className} ${styles.whatsappButton}` : className} data-trip={title} onClick={trackWhatsApp}>
+    {cta && <span className={styles.whatsappMark} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+        <path d="M20.52 3.45A11.83 11.83 0 0 0 12.07 0C5.5 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.6 5.96L.05 24l6.32-1.66a11.9 11.9 0 0 0 5.7 1.45h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.48-8.43ZM12.08 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.87 9.87 0 0 1-1.52-5.25C2.17 6.45 6.61 2 12.08 2c2.64 0 5.13 1.03 7 2.9a9.86 9.86 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.07 4.48.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.56-.35Z" />
+      </svg>
+    </span>}
     <span>WhatsApp BBM</span>
-    {cta && <span className="cta-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" focusable="false">
-      <path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.6l6.1-1.6A11.8 11.8 0 0 0 20.5 3.5Zm-8.4 18a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.3-.5a9.8 9.8 0 1 1 8.3 4.7Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.9-.8-3.3-2-4.4-3.7-.3-.5.3-.5.9-1.7.1-.2.1-.4 0-.6L8.6 6.4C8.4 5.8 8 6 7.8 6H7a1.4 1.4 0 0 0-1 .5c-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4 6.3 5.5 2.3 1 3.1.9 4.1.7.7-.1 1.9-.8 2.2-1.5.2-.8.2-1.4.1-1.6-.1-.1-.3-.2-.6-.4Z" />
-    </svg></span>}
   </a>
 }
 
