@@ -1,3 +1,4 @@
+import "./trip-card.css";
 import { ArrowUpRight, Clock3 } from "lucide-react";
 import Link from "next/link";
 import {journeyCardFallback} from "@/lib/journey-card-images";

@@ -237,7 +237,27 @@
 .destinationArrow { width: 1.35rem; height: 1.35rem; color: #806700; }
 
 .relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.relatedGrid > :global(.tour-card) { width: 100%; height: auto; }
+.relatedSection { background: var(--ink) url("/assets/figma/reference/team-pattern.png") center / cover; }
+.relatedSection h2 { color: var(--paper); }
+.relatedGrid :global(.trip-card__body) h3 { font-size: var(--card-title-size); }
+.relatedGrid :global(.trip-card__body) > div > p { font-size: var(--reading-size); }
+.relatedGrid :is(:global(.trip-card__duration), footer a) { font-size: var(--label-size); }
+.relatedGrid footer strong { font-size: max(16px, 1.25rem); }
+.relatedGrid :is(:global(.trip-card__category), :global(.trip-card__tag)) { font-size: max(10px, .6875rem); }
+.browseTrips {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line-inverse);
+  border-radius: var(--radius-sm);
+  color: var(--paper);
+  background: var(--ink);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.browseTrips svg { width: 1.1em; height: 1.1em; color: var(--yellow); }
+.browseTrips:is(:hover, :focus-visible) { border-color: var(--yellow); color: var(--yellow); }
 
 .chapters { display: grid; gap: 1rem; }
 .chapter {
@@ -251,13 +271,16 @@
 .chapter h3 { margin: 0; padding: 1.6rem; color: var(--warm-white); background: var(--ink); font-size: 1.5rem; }
 .chapter ul, .excludedList { display: grid; margin: 0; list-style: none; }
 .chapter ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding: 1.6rem; }
-.chapter img { display: block; width: 24px; height: 24px; }
+.chapter img { display: block; width: 32px; height: 32px; padding: 5px; border-radius: 50%; background: var(--yellow); }
 .chapter h4 { margin: .65rem 0 .35rem; font-size: max(1.05rem, 16px); }
 .chapter p, .excludedList li { margin: 0; color: var(--muted); font-size: var(--reading-size); line-height: 1.6; }
 .excludedTitle { margin: var(--section-gap) 0 1rem; }
 .excludedList { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding: 0; }
-.excludedList li { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: white; }
-.excludedList span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid currentColor; border-radius: 50%; color: #95503d; line-height: 1; }
+.excludedList li { display: flex; align-items: center; justify-content: center; text-align: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: white; }
+.excludedList svg { flex: none; width: 18px; height: 18px; color: var(--ink); }
+@media (min-width: 38.01rem) {
+  .excludedList > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - .65rem) / 2); }
+}
 
 @media (min-width: 48.01rem) {
   .overviewFacts { grid-column: 1; grid-row: 1; }
@@ -324,7 +347,7 @@
   font-size: var(--reading-size);
   line-height: 1.6;
 }
-.page :is(.destinationGrid h3, .relatedGrid h3, .chapter h4) {
+.page :is(.destinationGrid h3, .chapter h4) {
   font-size: var(--card-title-size);
   line-height: 1.22;
   letter-spacing: -.035em;
@@ -363,7 +386,7 @@
 
 @media (max-width: 38rem) {
   .chapter ul, .excludedList { grid-template-columns: 1fr; }
-  .chapter li { display: grid; grid-template-columns: 24px 1fr; gap: .25rem .9rem; }
+  .chapter li { display: grid; grid-template-columns: 32px 1fr; gap: .25rem .9rem; }
   .chapter h4 { margin: 0; }
   .chapter p { grid-column: 2; }
   .destinationGrid:global(.destination-grid) { grid-template-columns: minmax(0, 1fr); }

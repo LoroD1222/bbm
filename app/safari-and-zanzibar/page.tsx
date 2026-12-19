@@ -2,17 +2,16 @@ import type {Metadata} from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {ArrowUpRight, Binoculars, ChevronDown, Clock3, Layers3, MapPin, Plane, SlidersHorizontal, TreePalm} from 'lucide-react'
+import {ArrowUpRight, Binoculars, ChevronDown, CircleX, Clock3, Layers3, MapPin, Plane, SlidersHorizontal, TreePalm} from 'lucide-react'
 import {ArrowLink} from '@/components/arrow-link'
 import {ContactCallout} from '@/components/contact-callout'
 import {Experience} from '@/components/experience'
 import {ItineraryJourney} from '@/components/itinerary-journey'
 import {JourneyFooter} from '@/components/journey-footer'
 import {TravelerTestimonials} from '@/components/traveler-testimonials'
-import {FeaturedTourCard} from '@/components/featured-tour-card'
+import {TripCard} from '@/components/trip-card'
 import {getDestination} from '@/lib/destinations'
-import {getTripBySlug} from '@/lib/trip-data'
-import {tripImageUrl} from '@/lib/sanity-image'
+import {getTripBySlug, getTripsForList} from '@/lib/trip-data'
 import {siteOrganization} from '@/lib/site'
 import {
   safariDays, safariDuration, safariExcluded, safariIncluded, safariIntro, safariItinerary,
@@ -64,13 +63,12 @@ const questions = [
   ['What happens after I request a quote?', 'Our team checks availability and sends a written proposal with the itinerary, accommodation and price for your dates.'],
 ] as const
 
-const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0})
-
 export default async function SafariAndZanzibarPage() {
-  const originalTrip = await getTripBySlug('serengeti-zanzibar-escape')
+  const [originalTrip, catalogue] = await Promise.all([getTripBySlug('serengeti-zanzibar-escape'), getTripsForList()])
   if (!originalTrip) notFound()
 
   const trip = {...originalTrip, title: safariTitle, days: safariDays, nights: safariNights, itinerary: safariItinerary}
+  const relatedJourneys = trip.relatedTrips.flatMap(({slug}) => catalogue.find(journey => journey.slug === slug) ?? []).slice(0, 3)
   const whatsapp = `https://wa.me/${siteOrganization.telephone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi BBM Safaris, I’d like a quote for ${safariTitle}.`)}`
 
   return <Experience scopeId="top">
@@ -162,7 +160,7 @@ export default async function SafariAndZanzibarPage() {
             </article>)}
           </div>
           <h3 className={styles.excludedTitle}>Not included in your trip</h3>
-          <ul className={styles.excludedList}>{safariExcluded.map(item => <li key={item}><span aria-hidden="true">×</span>{item}</li>)}</ul>
+          <ul className={styles.excludedList}>{safariExcluded.map(item => <li key={item}><CircleX aria-hidden="true" /><span>{item}</span></li>)}</ul>
         </div>
       </section>
 
@@ -192,23 +190,14 @@ export default async function SafariAndZanzibarPage() {
         </div>
       </section>
 
-      {trip.relatedTrips.length > 0 && <section className={`tours ${styles.relatedSection}`} aria-labelledby="more-trips-title">
+      {relatedJourneys.length > 0 && <section className={styles.relatedSection} aria-labelledby="more-trips-title">
         <div className="shell">
           <header className={styles.sectionHeading} data-reveal>
             <h2 id="more-trips-title">More trips from BBM</h2>
-            <Link className="underlined-link" href="/tours">Browse all trips <ArrowUpRight aria-hidden="true" /></Link>
+            <Link className={styles.browseTrips} href="/tours">Browse all trips <ArrowUpRight aria-hidden="true" /></Link>
           </header>
           <div className={styles.relatedGrid}>
-            {trip.relatedTrips.slice(0, 3).map((related) => (
-              <FeaturedTourCard key={related._id} tour={{
-                slug: related.slug,
-                title: related.title,
-                category: related.tripType,
-                duration: `${related.days} days / ${related.nights} nights`,
-                price: related.startingPrice > 0 ? `${usd.format(related.startingPrice)} USD` : '',
-                image: related.coverImage ? tripImageUrl(related.coverImage, 800, 540) : undefined,
-              }} />
-            ))}
+            {relatedJourneys.map(journey => <TripCard key={journey.slug} journey={journey} />)}
           </div>
         </div>
       </section>}
