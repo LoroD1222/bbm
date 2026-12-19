@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogoMark } from "./logo-mark";
+import styles from "./site-header.module.css";
 
 const links = [
   { href: "/tours", label: "Tours" },
@@ -17,7 +18,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const isSafariCampaign = pathname === "/safari-and-zanzibar";
   const usesOverlayHeader = pathname === "/" || pathname.startsWith("/tours/");
-  const planTripHref = isSafariCampaign ? "#quote" : pathname === "/tanzania-adventure" ? "#builder" : "/#contact";
+  const planTripHref = isSafariCampaign ? "#quote" : pathname === "/tanzania-adventure" ? "#builder" : "/inquiry";
   const planTripLabel = isSafariCampaign ? "Get a free quote" : "Plan My Tanzania Trip";
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className={`site-header${usesOverlayHeader ? "" : " site-header--solid"}`}>
+    <header className={`site-header${usesOverlayHeader ? "" : " site-header--solid"} ${isSafariCampaign || pathname === "/inquiry" ? styles.plannerHeader : ""}`}>
       <div className="shell site-header__inner">
         <Link className="site-header__logo" href="/" aria-label="BBM Safaris home" onClick={() => setIsOpen(false)}>
           <LogoMark compact />
@@ -43,13 +44,23 @@ export function SiteHeader() {
 
             return <Link key={link.href} href={link.href} aria-current={isCurrent ? "page" : undefined} onClick={() => setIsOpen(false)}>{link.label}</Link>;
           })}
-          <Link className="site-header__mobile-cta" href={planTripHref} data-plan-trip={isSafariCampaign ? undefined : true} onClick={() => setIsOpen(false)}>{planTripLabel}</Link>
+          {isSafariCampaign && <a href="/inquiry?trip=safari-and-zanzibar" onClick={(event) => {
+            const url = new URL(event.currentTarget.href);
+            const campaign = new URLSearchParams(window.location.search);
+            for (const key of ["utm_source", "utm_medium", "utm_campaign", "fbclid"]) {
+              const value = campaign.get(key);
+              if (value) url.searchParams.set(key, value);
+            }
+            event.currentTarget.href = url.href;
+            setIsOpen(false);
+          }}>Plan your trip</a>}
+          <Link className="site-header__mobile-cta" href={planTripHref} onClick={() => setIsOpen(false)}>{planTripLabel}</Link>
         </nav>
 
         <div className="site-header__contact">
           <a href="mailto:info@bbmsafaris.com"><Mail aria-hidden="true" />info@bbmsafaris.com</a>
           <a href="https://wa.me/255757662052" target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" />+255 757 662 052</a>
-          <Link className="site-header__desktop-cta" href={planTripHref} data-plan-trip={isSafariCampaign ? undefined : true}>
+          <Link className="site-header__desktop-cta" href={planTripHref}>
             <span>{planTripLabel}</span>
             <span aria-hidden="true"><ArrowUpRight /></span>
           </Link>

@@ -34,7 +34,7 @@ export default async function ToursPage() {
               <p className="journey-eyebrow">Explore Tanzania</p>
               <h1 id="trips-title">Find Your Perfect Tanzania Journey</h1>
               <p>From wildlife-packed safaris to Kilimanjaro climbs and Zanzibar escapes, discover trips designed around unforgettable moments.</p>
-              <div className="trips-hero__actions"><JourneyButton href="/#contact">Plan a custom trip</JourneyButton><JourneyButton href="#all-trips" secondary>See classic routes</JourneyButton></div>
+              <div className="trips-hero__actions"><JourneyButton href="/inquiry">Plan a custom trip</JourneyButton><JourneyButton href="#all-trips" secondary>See classic routes</JourneyButton></div>
               <div className="trips-hero__metrics"><div><strong>100%</strong><span>Tailor-Made Route Design</span></div><i /><div><strong>Local</strong><span>Arusha-Based Planning</span></div></div>
             </div>
             <div className="trips-hero__collage" data-reveal>
@@ -71,7 +71,7 @@ export default async function ToursPage() {
           <Image className="custom-trip__background" src="/assets/figma/pages/custom-cta-section.jpg" alt="" fill sizes="100vw" />
           <div className="journey-shell custom-trip__layout">
             <div data-reveal><p className="journey-eyebrow">Tailor-Made Tanzania</p><h2>Not seeing your perfect trip?</h2><p>Tell us how you want to travel and our local experts will design a Tanzania journey completely around you. Routes, park permits, lodgings, and flights managed in one single plan.</p><ul><li><Mail aria-hidden="true" />info@bbmsafaris.com</li><li><Phone aria-hidden="true" />+255 757 662 052</li></ul></div>
-            <div className="custom-trip__action" data-reveal><JourneyButton href="/#contact">Start Planning My Trip</JourneyButton><p>The enquiry form opens in a secure popup. No booking commitment.</p></div>
+            <div className="custom-trip__action" data-reveal><JourneyButton href="/inquiry">Start Planning My Trip</JourneyButton><p>No booking commitment.</p></div>
           </div>
         </section>
         <JourneyFooter />

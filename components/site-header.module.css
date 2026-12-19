@@ -1,0 +1,5 @@
+@media (min-width: 61.3125rem) and (max-width: 82rem) {
+  .plannerHeader :global(.site-header__contact) a:first-child { display: none; }
+  .plannerHeader :global(.site-header__nav) { gap: 0.5rem; }
+  .plannerHeader :global(.site-header__nav) > a { padding-inline: 0.5rem; white-space: nowrap; }
+}

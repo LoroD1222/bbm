@@ -55,7 +55,7 @@ export default async function DestinationPage({params}: DestinationPageProps) {
         <p className={styles.heroKicker}>{destination.region} · {destination.eyebrow}</p>
         <h1>{destination.name}</h1>
         <p className={styles.heroSummary}>{destination.summary}</p>
-        <div className={styles.heroActions}><a className={styles.primary} href="#journeys">See matching journeys <ArrowRight aria-hidden="true" /></a><Link className={styles.secondary} href="/#contact" data-plan-trip>Plan a custom trip</Link></div>
+        <div className={styles.heroActions}><a className={styles.primary} href="#journeys">See matching journeys <ArrowRight aria-hidden="true" /></a><Link className={styles.secondary} href={`/inquiry?parks=${encodeURIComponent(destination.shortName)}`}>Plan a custom trip</Link></div>
       </div>
     </section>
 
@@ -84,7 +84,7 @@ export default async function DestinationPage({params}: DestinationPageProps) {
       </div>
     </section>}
 
-    <section className={styles.cta}><p className={styles.eyebrow}>Tailor-made by a Tanzania-based team</p><h2>Make {destination.shortName} part of your own journey.</h2><p>Tell us when you want to travel, who is coming and what matters most. We will build the route around you.</p><Link className={styles.primary} href="/#contact" data-plan-trip>Plan my Tanzania trip <ArrowRight aria-hidden="true" /></Link></section>
+    <section className={styles.cta}><p className={styles.eyebrow}>Tailor-made by a Tanzania-based team</p><h2>Make {destination.shortName} part of your own journey.</h2><p>Tell us when you want to travel, who is coming and what matters most. We will build the route around you.</p><Link className={styles.primary} href={`/inquiry?parks=${encodeURIComponent(destination.shortName)}`}>Plan my Tanzania trip <ArrowRight aria-hidden="true" /></Link></section>
     <JourneyFooter />
   </main>
 }

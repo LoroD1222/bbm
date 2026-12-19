@@ -22,7 +22,7 @@ function formatDetails(details: Record<string, string | boolean | undefined>) {
     .join("\n");
 }
 
-export async function deliverLead(lead: Lead): Promise<200 | 502 | 503> {
+export async function deliverLead(lead: Lead, idempotencyKey?: string): Promise<200 | 502 | 503> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const sender = process.env.BBM_LEADS_FROM_EMAIL?.trim();
   const webhookUrl = process.env.BBM_LEADS_WEBHOOK_URL?.trim();
@@ -36,14 +36,14 @@ export async function deliverLead(lead: Lead): Promise<200 | 502 | 503> {
     const response = apiKey
       ? await fetch("https://api.resend.com/emails", {
           method: "POST",
-          headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", ...(idempotencyKey && { "Idempotency-Key": idempotencyKey }) },
           body: JSON.stringify({
             from: sender,
             to: ["info@bbmsafaris.com"],
             reply_to: lead.contact.email,
             subject: lead.adventure ? "New Tanzania Adventure enquiry" : "New BBM Safaris enquiry",
             text: [
-              formatDetails({ source: lead.source, pageTitle: lead.pageTitle, submittedAt: lead.submittedAt }),
+              formatDetails({ source: lead.source, pageTitle: lead.pageTitle, submittedAt: idempotencyKey ? undefined : lead.submittedAt }),
               formatDetails(lead.contact),
               formatDetails(lead.travelPlans),
               lead.attribution && formatDetails(lead.attribution),
