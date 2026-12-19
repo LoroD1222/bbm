@@ -9,7 +9,9 @@ export function JourneyFooter() {
     <footer className={styles.footer}>
       <div className={`${styles.shell} ${styles.grid}`}>
         <div className={styles.brand}>
-          <LogoMark />
+          <Link href="/" aria-label="BBM Safaris home">
+            <LogoMark />
+          </Link>
           <p>Based in Arusha, Tanzania. We specialize in tailor-made private tours combining the legendary northern circuit parks, mountain climbing, and idyllic Indian Ocean islands.</p>
         </div>
         <div className={styles.column}><h2>Tours</h2><Link href="/tours">Classic Safari</Link><Link href="/tours">Kilimanjaro Routes</Link><Link href="/tours">Zanzibar Getaway</Link><Link href="/#contact">Custom Itineraries</Link></div>
