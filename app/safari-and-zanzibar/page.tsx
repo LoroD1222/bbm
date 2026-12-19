@@ -22,7 +22,7 @@ import {QuoteForm, WhatsAppLink} from './quote-form'
 import styles from './campaign.module.css'
 
 const path = '/safari-and-zanzibar'
-const heroImage = '/assets/figma/reference/destination-serengeti.png'
+const heroImage = '/assets/envato/serengeti-river-crossing.webp'
 const beachImage = '/assets/envato/zanzibar-muyuni-beach.webp'
 const title = `${safariTitle} | BBM Safaris`
 const description = safariIntro
@@ -207,8 +207,8 @@ export default async function SafariAndZanzibarPage() {
         label="Start planning"
         title={<>Your <span className="sun-word sun-word--flag">Tanzania</span> adventure starts with one message.</>}
         description="Share your dates and who’s travelling. Our Arusha team will put together a quote for your private safari and island stay."
-        image="/assets/figma/reference/contact-safari.png"
-        imageAlt="Zebras on the Tanzanian savanna beneath Mount Kilimanjaro"
+        image="/assets/envato/ngorongoro-lakeshore.webp"
+        imageAlt="Zebras and wildebeest beside the lake in Ngorongoro Crater"
         href="#quote"
         buttonLabel="Plan My Trip"
       />

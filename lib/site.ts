@@ -3,7 +3,7 @@ export const SITE_URL = 'https://www.bbmsafaris.com'
 export const GOOGLE_REVIEWS_URL =
   'https://www.google.com/search?q=bbm+safari&lrd=0x183705f4f40797d7:0x7b384d4dfe15f2ca,1'
 
-export const DEFAULT_SOCIAL_IMAGE = '/assets/og/bbm-safaris.jpg'
+export const DEFAULT_SOCIAL_IMAGE = '/assets/og/serengeti-elephants.jpg'
 
 export const siteOrganization = {
   '@context': 'https://schema.org',

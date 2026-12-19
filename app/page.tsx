@@ -30,15 +30,15 @@ import { TravelerTestimonials } from "@/components/traveler-testimonials";
 export const revalidate = 3600;
 
 const assets = {
-  heroLeft: "/assets/figma/reference/hero-left.png",
-  heroCenter: "/assets/figma/reference/hero-center.png",
-  heroRight: "/assets/figma/reference/hero-right.png",
-  expertise: "/assets/bbm-drive/bbm-owner-guests-enhanced.webp",
-  expertiseMobile: "/assets/bbm-drive/bbm-owner-guests-enhanced.webp",
-  planningTop: "/assets/figma/reference/planning-top.png",
-  planningMain: "/assets/figma/reference/planning-main.png",
-  planningBottom: "/assets/figma/reference/planning-bottom.png",
-  contact: "/assets/figma/reference/contact-safari.png",
+  heroLeft: "/assets/envato/serengeti-elephants.webp",
+  heroCenter: "/assets/envato/zanzibar-shore-aerial.webp",
+  heroRight: "/assets/envato/kilimanjaro-horombo.webp",
+  expertise: "/assets/testimonials/bbm-guests-vehicle.jpg",
+  expertiseMobile: "/assets/testimonials/bbm-guests-vehicle.jpg",
+  planningTop: "/assets/envato/grumeti-safari-lunch.webp",
+  planningMain: "/assets/envato/zanzibar-muyuni-beach.webp",
+  planningBottom: "/assets/envato/serengeti-balloons.webp",
+  contact: "/assets/envato/ngorongoro-lakeshore.webp",
 } as const;
 
 const destinations = homeDestinationSlugs.map((slug) => destinationList.find((destination) => destination.slug === slug)!);
@@ -75,9 +75,9 @@ export default async function Home() {
             </div>
 
             <HeroCollage
-              left={{src: assets.heroLeft, alt: "Wildlife beside a safari vehicle"}}
-              center={{src: assets.heroCenter, alt: "Zanzibar beachfront resort and swimming pool"}}
-              right={{src: assets.heroRight, alt: "Trekkers on Mount Kilimanjaro"}}
+              left={{src: assets.heroLeft, alt: "Elephants sheltering beneath trees in the Serengeti"}}
+              center={{src: assets.heroCenter, alt: "Aerial view of boats and beachfront buildings in Zanzibar"}}
+              right={{src: assets.heroRight, alt: "Trail from Horombo Huts on Mount Kilimanjaro"}}
             />
           </div>
         </section>
@@ -224,7 +224,7 @@ export default async function Home() {
           title={<>Your <span className="sun-word sun-word--flag">Tanzania</span> adventure starts with one message.</>}
           description="Tell us where you want to go, how long you have, and what kind of traveler you are. We'll take care of the rest — routes, permits, gear, guides, and every detail in between."
           image={assets.contact}
-          imageAlt="Zebras on the Tanzanian savanna beneath Mount Kilimanjaro"
+          imageAlt="Zebras and wildebeest beside the lake in Ngorongoro Crater"
           href="#contact"
           buttonLabel="Plan My Trip"
         />

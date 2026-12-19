@@ -148,5 +148,5 @@ export const detailAssets = {
   relatedOne: `${assetRoot}/detail-related-01.png`,
   relatedTwo: `${assetRoot}/detail-related-02.png`,
   relatedThree: `${assetRoot}/detail-related-03.png`,
-  enquiry: "/assets/figma/reference/contact-safari.png",
+  enquiry: "/assets/envato/ngorongoro-lakeshore.webp",
 } as const;

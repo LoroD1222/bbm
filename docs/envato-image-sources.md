@@ -17,3 +17,17 @@ These photographs were exported from the connected Envato account under its Life
 | Ruaha | [African Elephants Wander Through the Dry Brush](https://app.envato.com/photos/6d26c24e-0816-4fc4-b881-9801062987be) |
 | Mikumi | [Vulture Preparing to Take Off in Green Field](https://app.envato.com/photos/402a5e2c-47c5-40a1-ac88-57db3f126bdd) |
 | Mount Meru | [Hikers on the Mount Meru crater rim](https://app.envato.com/photos/28eb1ea7-8d4e-4c2f-bf76-39c8daf85ead) |
+
+## Site photography
+
+| Local WebP | Envato photograph |
+| --- | --- |
+| `serengeti-migration-dawn.webp` | [Wildebeest in the golden light of dawn](https://app.envato.com/photos/9cfb19ff-4181-4226-805b-bcdf0e367c1b) |
+| `serengeti-river-crossing.webp` | [Wildebeest and zebra crossing a river in the Serengeti](https://app.envato.com/photos/e9f44fba-d09f-4fea-91db-7e657b87934c) |
+| `serengeti-elephants.webp` | [Elephants sheltering beneath trees in the Serengeti](https://app.envato.com/photos/6a5fea9d-4e05-45b3-8460-021bf1f0d36d) |
+| `ngorongoro-zebras.webp` | [Zebras in Ngorongoro Crater](https://app.envato.com/photos/390ab410-8e56-4d73-9016-c6878c93c3d2) |
+| `ngorongoro-lakeshore.webp` | [Zebras and wildebeest beside the lake in Ngorongoro Crater](https://app.envato.com/photos/3fe11dff-9b83-42fb-b64e-1f0dabd5672d) |
+| `serengeti-balloons.webp` | [Hot-air balloons above the Serengeti at dawn](https://app.envato.com/photos/4ab158ed-8729-4ede-9510-ce564fe19e93) |
+| `kilimanjaro-horombo.webp` | [Trail from Horombo Huts on Mount Kilimanjaro](https://app.envato.com/photos/ce280f94-e30b-4bfa-ad2d-cc4f7512133a) |
+| `zanzibar-channel-dhow.webp` | [A dhow sailing in the Zanzibar Channel](https://app.envato.com/photos/d3d8a018-00e7-4eb1-8b88-d21209fc45fb) |
+| `grumeti-safari-lunch.webp` | [Safari chairs and a table set in the Grumeti Game Reserve](https://app.envato.com/photos/2cdbdccc-8cf3-4072-9ba8-21df64b9fc80) |

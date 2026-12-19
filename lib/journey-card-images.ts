@@ -2,40 +2,40 @@ import type {Journey} from './journeys'
 import type {TripType} from './trip-options'
 
 const imageBySlug: Record<string, string> = {
-  '3-days-northern-circuit-safari': '/assets/figma/reference/destination-tarangire.png',
-  '4-days-northern-circuit-safari': '/assets/figma/reference/destination-serengeti.png',
-  '5-days-classic-northern-circuit-safari': '/assets/figma/reference/destination-ngorongoro.png',
+  '3-days-northern-circuit-safari': '/assets/envato/tarangire-elephants.webp',
+  '4-days-northern-circuit-safari': '/assets/envato/serengeti-river-crossing.webp',
+  '5-days-classic-northern-circuit-safari': '/assets/envato/ngorongoro-lakeshore.webp',
   '6-days-northern-circuit-safari': '/assets/travel-styles/tanzania-safari-vehicle.jpg',
-  '6-days-classic-birding-tour-northern-circuit': '/assets/figma/reference/destination-manyara.png',
-  '7-days-kilimanjaro-national-park-trek': '/assets/figma/reference/destination-kilimanjaro.png',
+  '6-days-classic-birding-tour-northern-circuit': '/assets/envato/lake-manyara-flamingos.webp',
+  '7-days-kilimanjaro-national-park-trek': '/assets/envato/kilimanjaro-landscape.webp',
 }
 
 const imagesByTripType: Record<TripType, readonly string[]> = {
   'private-safari': [
-    '/assets/figma/reference/destination-serengeti.png',
-    '/assets/figma/reference/destination-ngorongoro.png',
+    '/assets/envato/serengeti-river-crossing.webp',
+    '/assets/envato/ngorongoro-lakeshore.webp',
     '/assets/travel-styles/tanzania-safari-vehicle.jpg',
   ],
   'wildlife-safari': [
-    '/assets/figma/reference/destination-tarangire.png',
-    '/assets/figma/reference/destination-manyara.png',
-    '/assets/figma/reference/destination-ngorongoro.png',
-    '/assets/figma/reference/destination-serengeti.png',
+    '/assets/envato/tarangire-elephants.webp',
+    '/assets/envato/lake-manyara-flamingos.webp',
+    '/assets/envato/ngorongoro-lakeshore.webp',
+    '/assets/envato/serengeti-river-crossing.webp',
   ],
   'mountain-trekking': [
-    '/assets/figma/reference/destination-kilimanjaro.png',
+    '/assets/envato/kilimanjaro-landscape.webp',
     '/assets/travel-styles/kilimanjaro-trekkers.jpg',
-    '/assets/figma/reference/review-kilimanjaro.png',
+    '/assets/envato/kilimanjaro-horombo.webp',
   ],
   beach: [
-    '/assets/figma/hero-beach.png',
-    '/assets/figma/reference/review-zanzibar.png',
+    '/assets/envato/zanzibar-muyuni-beach.webp',
+    '/assets/envato/zanzibar-channel-dhow.webp',
     '/assets/travel-styles/zanzibar-dhows.jpg',
   ],
   'safari-plus-beach': [
-    '/assets/figma/reference/destination-serengeti.png',
-    '/assets/figma/reference/review-zanzibar.png',
-    '/assets/figma/hero-beach.png',
+    '/assets/envato/serengeti-river-crossing.webp',
+    '/assets/envato/zanzibar-channel-dhow.webp',
+    '/assets/envato/zanzibar-muyuni-beach.webp',
   ],
   family: [
     '/assets/bbm-drive/bbm-guests-safari.jpg',
@@ -44,13 +44,13 @@ const imagesByTripType: Record<TripType, readonly string[]> = {
   ],
   honeymoon: [
     '/assets/bbm-drive/safari-camp-dining.jpg',
-    '/assets/figma/reference/review-zanzibar.png',
-    '/assets/figma/hero-beach.png',
+    '/assets/envato/zanzibar-channel-dhow.webp',
+    '/assets/envato/zanzibar-muyuni-beach.webp',
   ],
   luxury: [
     '/assets/bbm-drive/safari-camp-dining.jpg',
     '/assets/bbm-drive/lodge-dining-room.jpg',
-    '/assets/figma/reference/destination-serengeti.png',
+    '/assets/envato/serengeti-river-crossing.webp',
   ],
 }
 

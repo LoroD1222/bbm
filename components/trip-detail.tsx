@@ -35,14 +35,14 @@ const accommodationPlaceholderByLevel: Record<string, string> = {
 }
 
 const relatedImageFallbacksByTripType: Record<string, readonly string[]> = {
-  'private-safari': ['/assets/figma/reference/review-safari.png', '/assets/figma/reference/destination-ngorongoro.png', '/assets/travel-styles/tanzania-wildlife-giraffe.jpg'],
-  'wildlife-safari': ['/assets/figma/reference/destination-serengeti.png', '/assets/figma/reference/destination-tarangire.png', '/assets/travel-styles/tanzania-safari-vehicle.jpg'],
-  'mountain-trekking': ['/assets/figma/reference/destination-kilimanjaro.png', '/assets/travel-styles/kilimanjaro-trekkers.jpg', '/assets/figma/reference/review-kilimanjaro.png'],
-  beach: ['/assets/figma/reference/review-zanzibar.png', '/assets/travel-styles/zanzibar-dhows.jpg', '/assets/figma/hero-beach.png'],
-  'safari-plus-beach': ['/assets/figma/reference/destination-serengeti.png', '/assets/figma/reference/review-zanzibar.png', '/assets/travel-styles/tanzania-wildlife-giraffe.jpg'],
-  family: ['/assets/bbm-drive/bbm-guests-safari.jpg', '/assets/testimonials/bbm-guests-safari-vehicle.jpg', '/assets/figma/reference/destination-manyara.png'],
-  honeymoon: ['/assets/bbm-drive/safari-camp-dining.jpg', '/assets/figma/reference/review-zanzibar.png', '/assets/figma/hero-beach.png'],
-  luxury: ['/assets/bbm-drive/safari-camp-dining.jpg', '/assets/bbm-drive/lodge-dining-room.jpg', '/assets/figma/reference/destination-serengeti.png'],
+  'private-safari': ['/assets/envato/serengeti-migration-dawn.webp', '/assets/envato/ngorongoro-lakeshore.webp', '/assets/travel-styles/tanzania-wildlife-giraffe.jpg'],
+  'wildlife-safari': ['/assets/envato/serengeti-river-crossing.webp', '/assets/envato/tarangire-elephants.webp', '/assets/travel-styles/tanzania-safari-vehicle.jpg'],
+  'mountain-trekking': ['/assets/envato/kilimanjaro-landscape.webp', '/assets/travel-styles/kilimanjaro-trekkers.jpg', '/assets/envato/kilimanjaro-horombo.webp'],
+  beach: ['/assets/envato/zanzibar-channel-dhow.webp', '/assets/travel-styles/zanzibar-dhows.jpg', '/assets/envato/zanzibar-muyuni-beach.webp'],
+  'safari-plus-beach': ['/assets/envato/serengeti-river-crossing.webp', '/assets/envato/zanzibar-channel-dhow.webp', '/assets/travel-styles/tanzania-wildlife-giraffe.jpg'],
+  family: ['/assets/bbm-drive/bbm-guests-safari.jpg', '/assets/testimonials/bbm-guests-safari-vehicle.jpg', '/assets/envato/lake-manyara-flamingos.webp'],
+  honeymoon: ['/assets/bbm-drive/safari-camp-dining.jpg', '/assets/envato/zanzibar-channel-dhow.webp', '/assets/envato/zanzibar-muyuni-beach.webp'],
+  luxury: ['/assets/bbm-drive/safari-camp-dining.jpg', '/assets/bbm-drive/lodge-dining-room.jpg', '/assets/envato/serengeti-river-crossing.webp'],
 }
 
 function duration(days: number, nights: number) {
@@ -92,13 +92,13 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
   const tripDuration = duration(trip.days, trip.nights)
   const includedItems = [...trip.included.map((item) => labelFor(serviceLabel, item)), ...trip.extraIncluded]
   const excludedItems = [...trip.excluded.map((item) => labelFor(serviceLabel, item)), ...trip.extraExcluded]
+  const heroFallbacks = relatedImageFallbacksByTripType[trip.tripType] ?? relatedImageFallbacksByTripType['private-safari']
   const galleryItems = trip.gallery.slice(0, 3).map((image, index) => ({
     src: tripImageUrl(image, 1600, 1200),
-    fallbackSrc: `/assets/figma/pages/detail-gallery-0${index + 1}.png`,
+    fallbackSrc: heroFallbacks[index % heroFallbacks.length],
     alt: image.alt,
     label: image.alt,
   }))
-  const heroFallbacks = [detailAssets.heroSavannah, detailAssets.heroJeep, detailAssets.heroSunset]
   const tripHeroGalleryItems = [trip.coverImage, ...trip.gallery, ...trip.itinerary.map((day) => day.image)]
     .filter(hasTripImage)
     .map((image, index) => ({

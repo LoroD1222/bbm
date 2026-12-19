@@ -27,9 +27,9 @@ type FormValues = {
 };
 
 const experiences: Record<ExperienceKey, { label: string; title: string; description: string; image: string; icon: typeof PawPrint }> = {
-  bush: { label: "Bush", title: "Wildlife Safari", description: "Experience incredible wildlife, from lions and elephants to the breathtaking landscapes of Tanzania's national parks.", image: "/assets/figma/reference/destination-serengeti.png", icon: PawPrint },
-  beach: { label: "Beach", title: "Zanzibar", description: "Slow down, enjoy the Indian Ocean, and discover Zanzibar's incredible beaches and island experiences.", image: "/assets/figma/reference/destination-zanzibar.png", icon: Palmtree },
-  mountain: { label: "Mountain", title: "Kilimanjaro", description: "Take on Africa's highest mountain with experienced local guides and unforgettable scenery.", image: "/assets/figma/reference/destination-kilimanjaro.png", icon: Mountain },
+  bush: { label: "Bush", title: "Wildlife Safari", description: "Experience incredible wildlife, from lions and elephants to the breathtaking landscapes of Tanzania's national parks.", image: "/assets/envato/serengeti-river-crossing.webp", icon: PawPrint },
+  beach: { label: "Beach", title: "Zanzibar", description: "Slow down, enjoy the Indian Ocean, and discover Zanzibar's incredible beaches and island experiences.", image: "/assets/envato/zanzibar-shore-aerial.webp", icon: Palmtree },
+  mountain: { label: "Mountain", title: "Kilimanjaro", description: "Take on Africa's highest mountain with experienced local guides and unforgettable scenery.", image: "/assets/envato/kilimanjaro-landscape.webp", icon: Mountain },
 };
 
 // Keep proposed bonuses in one place so they can be adjusted once operational terms are approved.
@@ -151,9 +151,9 @@ export function TanzaniaAdventure() {
     <main className="adventure-page">
       <section className="adventure-hero" aria-labelledby="adventure-title">
         <div className="adventure-hero__images" aria-hidden="true">
-          <Image src="/assets/figma/reference/hero-left.png" alt="" fill priority sizes="(max-width: 700px) 100vw, 34vw" />
-          <Image src="/assets/figma/reference/hero-center.png" alt="" fill priority sizes="(max-width: 700px) 100vw, 33vw" />
-          <Image src="/assets/figma/reference/hero-right.png" alt="" fill priority sizes="(max-width: 700px) 100vw, 33vw" />
+          <Image src="/assets/envato/serengeti-elephants.webp" alt="" fill priority sizes="(max-width: 700px) 100vw, 34vw" />
+          <Image src="/assets/envato/zanzibar-shore-aerial.webp" alt="" fill priority sizes="(max-width: 700px) 100vw, 33vw" />
+          <Image src="/assets/envato/kilimanjaro-horombo.webp" alt="" fill priority sizes="(max-width: 700px) 100vw, 33vw" />
         </div>
         <div className="adventure-shell adventure-hero__content">
           <p className="adventure-eyebrow">Bush <span /> Beach <span /> Mountain</p>
@@ -193,7 +193,7 @@ export function TanzaniaAdventure() {
       </section>
 
       <section className="adventure-form-section" id="inquiry" aria-labelledby="inquiry-title">
-        <div className="adventure-shell adventure-form-section__layout"><div className="adventure-form-section__intro"><p className="adventure-eyebrow">Your tailor-made itinerary</p><h2 id="inquiry-title">Tell us a little about your trip.</h2><p>Short, simple, and entirely without booking commitment. Our local team will use these details to shape a fitting route.</p><div className="adventure-form-section__image"><Image src="/assets/figma/reference/contact-safari.png" alt="Safari guide looking out across Tanzania" fill sizes="(max-width: 800px) 100vw, 38vw" /></div></div>
+        <div className="adventure-shell adventure-form-section__layout"><div className="adventure-form-section__intro"><p className="adventure-eyebrow">Your tailor-made itinerary</p><h2 id="inquiry-title">Tell us a little about your trip.</h2><p>Short, simple, and entirely without booking commitment. Our local team will use these details to shape a fitting route.</p><div className="adventure-form-section__image"><Image src="/assets/envato/ngorongoro-lakeshore.webp" alt="Zebras and wildebeest beside the lake in Ngorongoro Crater" fill sizes="(max-width: 800px) 100vw, 38vw" /></div></div>
           {status === "success" ? <div className="adventure-success" role="status" aria-live="polite"><CheckCircle2 aria-hidden="true" /><h3>Your Tanzania adventure starts here!</h3><p>Thanks for sharing your plans. Our team will review your request and get in touch to help you create your personalized itinerary.</p><button type="button" onClick={() => { setStatus("idle"); setStep(1); setValues(initialValues); }}>Plan another adventure</button></div> : <form className="adventure-form" noValidate onSubmit={submit}>
             <div className="form-progress" aria-label={`Step ${step} of 3`}><b>Step {step} of 3</b><div>{[1, 2, 3].map((item) => <i className={item <= step ? "is-active" : ""} key={item} />)}</div></div>
             {step === 1 && <div className="form-step"><h3>Your Adventure</h3><div className="selected-summary"><span>{selectedNames || "Choose your adventures above"}</span>{offer && <b>{offer.bonus}</b>}</div>{selected.includes("mountain") && <label>What kind of mountain adventure interests you?<select value={values.mountainInterest} onChange={(event) => update("mountainInterest", event.target.value)} aria-invalid={Boolean(errors.mountainInterest)}><option value="">Select an option</option><option>Full Kilimanjaro summit climb</option><option>Shorter Kilimanjaro hiking experience</option><option>Not sure yet</option></select>{errors.mountainInterest && <em>{errors.mountainInterest}</em>}</label>}</div>}

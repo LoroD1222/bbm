@@ -41,63 +41,57 @@ export function getItineraryStayPhoto(tripSlug: string, accommodationName?: stri
 }
 
 const safariImages = [
-  image('/assets/figma/reference/review-safari.png', 'Wildebeest and zebra crossing the Serengeti plains'),
+  image('/assets/envato/serengeti-migration-dawn.webp', 'Wildebeest in the golden light of dawn'),
   image('/assets/travel-styles/tanzania-wildlife-giraffe.jpg', 'Giraffe moving through open Tanzania savanna'),
-  image('/assets/figma/reference/tour-wildlife.png', 'Wildlife gathering on the Tanzania plains'),
+  image('/assets/envato/serengeti-elephants.webp', 'Elephants sheltering beneath trees in the Serengeti'),
   image('/assets/travel-styles/tanzania-safari-vehicle.jpg', 'Safari vehicle crossing the Tanzania wilderness'),
   image('/assets/bbm-drive/bbm-game-drive-guest.jpg', 'BBM guest watching wildlife from a safari vehicle'),
   image('/assets/testimonials/bbm-guests-safari-vehicle.jpg', 'Guests on a private safari drive in Tanzania'),
 ] as const
 
 const kilimanjaroImages = [
-  image('/assets/figma/reference/destination-kilimanjaro.png', 'Snow-capped Mount Kilimanjaro above the plains'),
+  image('/assets/envato/kilimanjaro-landscape.webp', 'Snow-capped Kilimanjaro above the plains'),
   image('/assets/travel-styles/kilimanjaro-trekkers.jpg', 'Trekkers climbing rocky terrain on Mount Kilimanjaro'),
-  image('/assets/figma/reference/review-kilimanjaro.png', 'Hikers on the slopes of Mount Kilimanjaro'),
-  image('/assets/figma/reference/hero-right.png', 'Trekkers moving through the Kilimanjaro landscape'),
-  image('/assets/figma/reference/tour-kilimanjaro.png', 'Mount Kilimanjaro trekking country'),
-  image('/assets/figma/reference/destination-arusha.png', 'Mountain landscape near Arusha in northern Tanzania'),
-  image('/assets/figma/reference/hero-left.png', 'Tanzania landscape below the northern mountains'),
+  image('/assets/envato/kilimanjaro-horombo.webp', 'Trail from Horombo Huts on Mount Kilimanjaro'),
+  image('/assets/envato/arusha-mount-meru.webp', 'Mount Meru rising above the Arusha highlands'),
 ] as const
 
 const islandImages = [
-  image('/assets/figma/reference/review-zanzibar.png', 'Traditional dhow beside a palm-lined Zanzibar beach'),
+  image('/assets/envato/zanzibar-channel-dhow.webp', 'A dhow sailing in the Zanzibar Channel'),
   image('/assets/travel-styles/zanzibar-dhows.jpg', 'Traditional dhows sailing in Zanzibar'),
-  image('/assets/figma/hero-beach.png', 'White sand and turquoise Indian Ocean water'),
-  image('/assets/figma/reference/hero-center.png', 'Zanzibar beach resort beside the Indian Ocean'),
-  image('/assets/figma/reference/tour-beach.png', 'Tropical beach on the Zanzibar coast'),
-  image('/assets/figma/rectangle-square.png', 'Indian Ocean coast in Tanzania'),
+  image('/assets/envato/zanzibar-muyuni-beach.webp', 'A wooden boat on the white sand at Muyuni Beach'),
+  image('/assets/envato/zanzibar-shore-aerial.webp', 'Aerial view of boats and beachfront buildings in Zanzibar'),
 ] as const
 
 const imagesByLocation: Record<string, readonly TripImage[]> = {
   arusha: [
-    image('/assets/figma/reference/destination-arusha.png', 'Green landscape around Arusha in northern Tanzania'),
+    image('/assets/envato/arusha-mount-meru.webp', 'Mount Meru rising above the Arusha highlands'),
     image('/assets/bbm-drive/bbm-guests-safari.jpg', 'BBM guests beside a safari vehicle in Arusha'),
     image('/assets/testimonials/bbm-guests-vehicle.jpg', 'Guests beginning a private Tanzania safari'),
     ...safariImages,
   ],
-  serengeti: [image('/assets/figma/reference/destination-serengeti.png', 'Wildlife across the Serengeti plains'), ...safariImages],
-  'central-serengeti': [image('/assets/figma/reference/destination-serengeti.png', 'Open grassland and wildlife in the central Serengeti'), ...safariImages],
-  'migration-zone': [...safariImages, image('/assets/figma/reference/destination-serengeti.png', 'Seasonal migration country in the Serengeti')],
+  serengeti: [image('/assets/envato/serengeti-river-crossing.webp', 'Wildebeest and zebra crossing a river in the Serengeti'), ...safariImages],
+  'central-serengeti': [image('/assets/envato/serengeti-river-crossing.webp', 'Wildebeest and zebra crossing a river in the Serengeti'), ...safariImages],
+  'migration-zone': [...safariImages, image('/assets/envato/serengeti-river-crossing.webp', 'Wildebeest and zebra crossing a river in the Serengeti')],
   ngorongoro: [
-    image('/assets/figma/reference/destination-ngorongoro.png', 'Wildlife on the floor of Ngorongoro Crater'),
+    image('/assets/envato/ngorongoro-lakeshore.webp', 'Zebras and wildebeest beside the lake in Ngorongoro Crater'),
     image('/assets/bbm-drive/bbm-guests-ngorongoro.jpg', 'BBM guests overlooking Ngorongoro Crater'),
-    image('/assets/figma/destination-03.png', 'Wildlife in Tanzania highland country'),
+    image('/assets/envato/ngorongoro-zebras.webp', 'Zebras in Ngorongoro Crater'),
     ...safariImages,
   ],
   tarangire: [
-    image('/assets/figma/reference/destination-tarangire.png', 'Elephants and baobabs in Tarangire National Park'),
+    image('/assets/envato/tarangire-elephants.webp', 'Elephants beside a tree in Tarangire'),
     image('/assets/testimonials/bbm-guests-tarangire.jpg', 'BBM guests in Tarangire National Park'),
-    image('/assets/figma/reference/tour-wildlife.png', 'Wildlife near the Tarangire River'),
+    image('/assets/bbm-drive/bbm-safari-vehicle.jpg', 'BBM safari vehicle'),
     ...safariImages,
   ],
   'lake-manyara': [
-    image('/assets/figma/reference/destination-manyara.png', 'Wildlife beside Lake Manyara'),
-    image('/assets/figma/reference/planning-top.png', 'Wildlife and forest scenery in northern Tanzania'),
+    image('/assets/envato/lake-manyara-flamingos.webp', 'Flamingos in flight over Lake Manyara'),
     ...safariImages,
   ],
   'mto-wa-mbu': [
     image('/assets/testimonials/bbm-guests-vehicle.jpg', 'BBM guests meeting local people in northern Tanzania'),
-    image('/assets/figma/reference/destination-manyara.png', 'Rift Valley scenery near Mto wa Mbu'),
+    image('/assets/envato/lake-manyara-flamingos.webp', 'Flamingos in flight over Lake Manyara'),
     image('/assets/bbm-drive/bbm-guests-safari.jpg', 'Travellers with the BBM team in northern Tanzania'),
     ...safariImages,
   ],
@@ -108,12 +102,12 @@ const imagesByLocation: Record<string, readonly TripImage[]> = {
   'zanzibar-north': islandImages,
   jozani: islandImages,
   pemba: islandImages,
-  nyerere: [image('/assets/figma/destination-05.png', 'Remote wilderness in southern Tanzania'), ...safariImages],
-  ruaha: [image('/assets/figma/destination-04.png', 'Baobab country in Ruaha National Park'), ...safariImages],
-  mikumi: [image('/assets/figma/destination-03.png', 'Open wildlife plains in Mikumi National Park'), ...safariImages],
-  mkomazi: [image('/assets/figma/destination-06.png', 'Dry wilderness in Mkomazi National Park'), ...safariImages],
+  nyerere: [image('/assets/envato/nyerere-waterhole-wildlife.webp', 'Wildlife gathered by a waterhole in Nyerere'), ...safariImages],
+  ruaha: [image('/assets/envato/ruaha-elephants.webp', 'Elephants walking through Ruaha bushland'), ...safariImages],
+  mikumi: [image('/assets/envato/mikumi-vulture.webp', 'Vulture taking flight in Mikumi'), ...safariImages],
+  mkomazi: safariImages,
   'dar-es-salaam': [
-    image('/assets/figma/reference/contact-safari.png', 'Tanzania landscape on the journey from Dar es Salaam'),
+    image('/assets/bbm-drive/bbm-safari-vehicle.jpg', 'BBM safari vehicle in Tanzania'),
     image('/assets/travel-styles/tanzania-safari-vehicle.jpg', 'Private safari vehicle in Tanzania'),
     ...safariImages,
   ],
