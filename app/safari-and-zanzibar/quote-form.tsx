@@ -1,10 +1,12 @@
 'use client'
 
-import {useEffect, useRef, useState, type FormEvent, type MouseEvent} from 'react'
+import {useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent} from 'react'
 import {ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle} from 'lucide-react'
 import {ArrowLink} from '@/components/arrow-link'
 import {hasAnalyticsConsent} from '@/lib/analytics-consent'
 import styles from './campaign.module.css'
+
+const subscribeToHydration = () => () => {}
 
 function trackWhatsApp(event: MouseEvent<HTMLAnchorElement>) {
   if (hasAnalyticsConsent()) window.fbq?.('trackCustom', 'WhatsAppClick', {content_name: event.currentTarget.dataset.trip})
@@ -28,6 +30,7 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
   const focusHeading = useRef(false)
   const [showDock, setShowDock] = useState(false)
   const isContactStep = step === 'contact'
+  const canSubmit = useSyncExternalStore(subscribeToHydration, () => true, () => false)
 
   useEffect(() => {
     if (!focusHeading.current) return
@@ -121,7 +124,7 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
       <p>Our Arusha team will get in touch to discuss your dates and prepare a quote.</p>
       <button className="text-button" type="button" onClick={() => changeStep('trip')}>Send another enquiry</button>
       <p><WhatsAppLink href={whatsapp} title={title} /></p>
-    </div> : <form onSubmit={submit} className={styles.form} noValidate>
+    </div> : <form method="post" onSubmit={submit} className={styles.form} noValidate>
       <div className={styles.quoteProgress}>
         <span>Step {isContactStep ? 2 : 1} of 2</span>
         <progress aria-label="Quote form progress" max={2} value={isContactStep ? 2 : 1} />
@@ -150,7 +153,7 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
         {isContactStep && <button className={styles.quoteBack} type="button" onClick={() => changeStep('trip')} disabled={status === 'sending'}>
           <ArrowLeft aria-hidden="true" /> Back
         </button>}
-        <button type="submit" className="inquiry-form__submit" disabled={status === 'sending'}>
+        <button type="submit" className="inquiry-form__submit" disabled={!canSubmit || status === 'sending'}>
           {isContactStep ? <>{status === 'sending' ? 'Sending…' : 'Request my quote'} <ArrowUpRight aria-hidden="true" /></> : <>Continue <ArrowRight aria-hidden="true" /></>}
         </button>
       </div>
