@@ -18,12 +18,6 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/inquiry", siteName: "BBM Safaris" },
 };
 
-const nextSteps = [
-  ["We read your request", "A local planner in Arusha reviews your dates, group and budget."],
-  ["You get a free quote", "We put together an itinerary around your dates and interests."],
-  ["We fine-tune it together", "Adjust parks, lodges and days with your planner."],
-  ["Pack your bags", "Your planner coordinates the parks, permits, lodges and transfers in your itinerary."],
-];
 const contactRows = [
   { label: "Phone", Icon: Phone, text: "+255 757 662 052", href: "tel:" + siteOrganization.telephone },
   { label: "Email", Icon: Mail, text: siteOrganization.email, href: "mailto:" + siteOrganization.email },
@@ -84,16 +78,6 @@ export default async function InquiryPage({ searchParams }: {
                 ))}</dl>
               </div>
             </aside>
-          </div>
-        </section>
-        <section className="next-steps" aria-labelledby="next-steps-title">
-          <div className="shell">
-            <h2 id="next-steps-title">What happens next</h2>
-            <div className="cards-four">{nextSteps.map(([heading, text], index) => (
-              <article className="fact-card" key={heading}>
-                <span className="step-number">{index + 1}</span><h3>{heading}</h3><p>{text}</p>
-              </article>
-            ))}</div>
           </div>
         </section>
       </main>

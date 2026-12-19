@@ -41,16 +41,6 @@
   border-color: var(--line);
   color: var(--ink);
 }
-.bbm-planner .cards-four {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-@media (max-width: 880px) {
-  .bbm-planner .cards-four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 660px) {
   .bbm-planner .action {
     min-height: 49px;
@@ -267,15 +257,6 @@
 .bbm-planner .booking-calendar td:not([aria-selected="true"]) button:not(:disabled):hover {
     background: var(--cream);
   }
-}
-.bbm-planner .fact-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 24px;
-  display: grid;
-  align-content: start;
-  gap: 10px;
 }
 .bbm-planner .inquiry-section {
   padding-top: 16px;
@@ -1049,36 +1030,6 @@
     transition: color 180ms ease-out;
   }
 }
-.bbm-planner .next-steps {
-  padding-top: 20px;
-  padding-bottom: 75px;
-}
-.bbm-planner .next-steps h2 {
-  font-size: clamp(32px, 3.4vw, 48px);
-  margin-bottom: 20px;
-}
-.bbm-planner .next-steps .fact-card {
-  background: var(--cream);
-}
-.bbm-planner .fact-card h3 {
-  font-size: 20px;
-}
-.bbm-planner .fact-card p {
-  color: var(--muted);
-}
-.bbm-planner .step-number {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--ink);
-  font:
-    600 14px Inter,
-    sans-serif;
-  flex: none;
-}
 .bbm-planner .review-list {
   padding-top: 35px;
 }
@@ -1160,5 +1111,3 @@
 }
 .bbm-planner .booking-calendar { margin: auto; color: var(--ink); }
 @keyframes turn { to { transform: rotate(1turn); } }
-@media (max-width: 880px) { .bbm-planner .cards-four { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 560px) { .bbm-planner .cards-four { grid-template-columns: 1fr; } }
