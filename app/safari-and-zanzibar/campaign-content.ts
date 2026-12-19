@@ -155,15 +155,21 @@ export const safariItinerary = [
 ] satisfies TripPageData['itinerary']
 
 export const safariIncluded = [
-  'All nine nights of accommodation',
-  'Meals as listed in the itinerary, with breakfast at the Zanzibar hotel',
-  'Park fees',
-  '4×4 safari vehicle',
-  'Airport transfers',
-  'Government taxes',
-  'Bottled mineral water in the safari vehicle',
-  'Domestic flight from Arusha to Zanzibar',
-  'Activities listed in the itinerary',
+  {title: 'Stays and meals', items: [
+    {icon: 'tent', title: 'Accommodation', detail: 'All nine nights, from the mainland lodges and tented camp to Amani Bungalow in Zanzibar.'},
+    {icon: 'utensils', title: 'Meals', detail: 'Meals as listed in the daily itinerary, including breakfast at the Zanzibar hotel.'},
+    {icon: 'droplets', title: 'Drinking water', detail: 'Bottled mineral water in your safari vehicle.'},
+  ]},
+  {title: 'Getting around', items: [
+    {icon: 'route', title: 'Safari transport', detail: 'A private 4×4 safari vehicle for the mainland game drives.'},
+    {icon: 'route', title: 'Airport transfers', detail: 'Transfers to and from the airport as listed in your itinerary.'},
+    {icon: 'ticket', title: 'Domestic flight', detail: 'The flight from Arusha to Zanzibar on Day 7.'},
+  ]},
+  {title: 'Park visits and fees', items: [
+    {icon: 'ticket', title: 'Park fees', detail: 'Entry fees for the parks on your route.'},
+    {icon: 'backpack', title: 'Activities', detail: 'The activities listed in your day-by-day itinerary.'},
+    {icon: 'clipboard', title: 'Government taxes', detail: 'Government taxes on the included services.'},
+  ]},
 ]
 
 export const safariExcluded = [

@@ -9,7 +9,7 @@ import {Experience} from '@/components/experience'
 import {ItineraryJourney} from '@/components/itinerary-journey'
 import {JourneyFooter} from '@/components/journey-footer'
 import {TravelerTestimonials} from '@/components/traveler-testimonials'
-import {TripCoverageLists} from '@/components/trip-coverage-lists'
+import {FeaturedTourCard} from '@/components/featured-tour-card'
 import {getDestination} from '@/lib/destinations'
 import {getTripBySlug} from '@/lib/trip-data'
 import {tripImageUrl} from '@/lib/sanity-image'
@@ -84,7 +84,7 @@ export default async function SafariAndZanzibarPage() {
             <h1 id="campaign-title"><span>{safariTitleLines[0]}</span>{' '}<span>{safariTitleLines[1]}</span></h1>
             <p className={`hero__intro ${styles.intro}`}>{safariIntro}</p>
             <div className={styles.actions}>
-              <ArrowLink href="#quote">Get a free quote</ArrowLink>
+              <ArrowLink href="#quote">Plan My Trip</ArrowLink>
               <WhatsAppLink href={whatsapp} title={trip.title} cta="secondary" />
             </div>
             <a href="#itinerary" className="underlined-link">Explore the itinerary <ChevronDown aria-hidden="true" /></a>
@@ -106,7 +106,7 @@ export default async function SafariAndZanzibarPage() {
           <div data-reveal>
             <h2 id="overview-title">Your trip at a glance</h2>
             <p className={styles.sectionCopy}>Spend six nights on the mainland, including three in the Serengeti. Fly from Arusha on Day 7 for three nights at Amani Bungalow in Zanzibar.</p>
-            <ArrowLink href="#quote">Get a free quote</ArrowLink>
+            <ArrowLink href="#quote">Plan My Trip</ArrowLink>
           </div>
           <dl className={styles.overviewFacts} data-reveal>
             {tripFacts.map(({label, detail, icon: Icon}) => <div key={label}>
@@ -125,11 +125,10 @@ export default async function SafariAndZanzibarPage() {
         <div className="shell">
           <header className={styles.sectionHeading} data-reveal>
             <h2 id="places-title">Places you’ll visit</h2>
-            <ArrowLink href="#itinerary" secondary>See the route map</ArrowLink>
           </header>
           <div className={`destination-grid ${styles.destinationGrid}`}>
             {routeDestinations.map(({place, text}) => (
-              <Link className="destination-card" href={`/destinations/${place.slug}`} key={place.slug} data-reveal>
+              <Link className="destination-card" href={`/destinations/${place.slug}`} key={place.slug} target="_blank" rel="noopener noreferrer" aria-label={`${place.name} (opens in a new tab)`} data-reveal>
                 <div className="destination-card__image image-frame">
                   <Image src={place.image} alt={place.imageAlt} fill sizes="(max-width: 38rem) 36vw, (max-width: 61.25rem) 45vw, 22vw" />
                 </div>
@@ -151,9 +150,19 @@ export default async function SafariAndZanzibarPage() {
               <h2 id="package-title">What the package covers</h2>
               <p className={styles.sectionCopy}>Your written quote confirms accommodation, meal plans and schedules for your travel dates.</p>
             </div>
-            <ArrowLink href="#quote">Get a free quote</ArrowLink>
+            <ArrowLink href="#quote">Plan My Trip</ArrowLink>
           </header>
-          <TripCoverageLists included={safariIncluded} excluded={safariExcluded} />
+          <div className={styles.chapters}>
+            {safariIncluded.map(({title, items}) => <article className={styles.chapter} key={title} data-reveal>
+              <h3>{title}</h3>
+              <ul>{items.map(({icon, title, detail}) => <li key={title}>
+                <Image src={`/assets/inclusions/${icon}.svg`} width={24} height={24} alt="" />
+                <h4>{title}</h4><p>{detail}</p>
+              </li>)}</ul>
+            </article>)}
+          </div>
+          <h3 className={styles.excludedTitle}>Not included in your trip</h3>
+          <ul className={styles.excludedList}>{safariExcluded.map(item => <li key={item}><span aria-hidden="true">×</span>{item}</li>)}</ul>
         </div>
       </section>
 
@@ -191,17 +200,14 @@ export default async function SafariAndZanzibarPage() {
           </header>
           <div className={styles.relatedGrid}>
             {trip.relatedTrips.slice(0, 3).map((related) => (
-              <Link className="tour-card" href={`/tours/${related.slug}`} key={related._id} data-reveal>
-                {related.coverImage && <div className="tour-card__image"><Image src={tripImageUrl(related.coverImage, 640, 400)} alt={related.coverImage.alt} fill sizes="(max-width: 48rem) 90vw, 31vw" /></div>}
-                <div className="tour-card__body">
-                  <p><Clock3 aria-hidden="true" />{related.days} {related.days === 1 ? 'day' : 'days'}</p>
-                  <h3>{related.title}</h3>
-                  <div className={styles.relatedDetails}>
-                    {related.startingPrice > 0 && <div><strong>From {usd.format(related.startingPrice)} USD</strong><span>per person</span></div>}
-                    <ArrowUpRight className={styles.tripArrow} aria-hidden="true" />
-                  </div>
-                </div>
-              </Link>
+              <FeaturedTourCard key={related._id} tour={{
+                slug: related.slug,
+                title: related.title,
+                category: related.tripType,
+                duration: `${related.days} days / ${related.nights} nights`,
+                price: related.startingPrice > 0 ? `${usd.format(related.startingPrice)} USD` : '',
+                image: related.coverImage ? tripImageUrl(related.coverImage, 800, 540) : undefined,
+              }} />
             ))}
           </div>
         </div>
@@ -209,14 +215,13 @@ export default async function SafariAndZanzibarPage() {
 
       <ContactCallout
         className={styles.closing}
-        label={safariDuration}
-        title={<>Let’s plan your safari and Zanzibar escape.</>}
+        label="Start planning"
+        title={<>Your <span className="sun-word sun-word--flag">Tanzania</span> adventure starts with one message.</>}
         description="Share your dates and who’s travelling. Our Arusha team will put together a quote for your private safari and island stay."
-        image={beachImage}
-        imageAlt="Turquoise waters at Muyuni Beach, Zanzibar"
+        image="/assets/figma/reference/contact-safari.png"
+        imageAlt="Zebras on the Tanzanian savanna beneath Mount Kilimanjaro"
         href="#quote"
-        buttonLabel="Get my free quote"
-        showLogo={false}
+        buttonLabel="Plan My Trip"
       />
       <JourneyFooter revealOnScroll />
     </main>

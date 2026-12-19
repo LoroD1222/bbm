@@ -314,7 +314,7 @@ export function ItineraryJourney({trip, quoteHref, contactLink, revealOnScroll =
             <h3>{isMountainTrip ? 'Climb with BBM’s local mountain team.' : isBeachTrip ? 'Shape an island journey around your travel style.' : 'Experience this Tanzania journey for yourself.'}</h3>
             <p>Tell our Arusha-based team your dates and priorities. We’ll shape this route around your pace, stay style, and budget.</p>
             <div className={styles.quoteActions}>
-              <a className={styles.quoteButton} href={quoteHref ?? "#enquiry"} data-plan-trip={quoteHref ? undefined : true}>Request a quote <span><ArrowUpRight aria-hidden="true" /></span></a>
+              <a className={styles.quoteButton} href={quoteHref ?? "#enquiry"} data-plan-trip={quoteHref ? undefined : true}>Plan My Trip <span><ArrowUpRight aria-hidden="true" /></span></a>
               {contactLink ?? <a className={styles.questionLink} href="https://wa.me/255757662052">Ask a question</a>}
             </div>
           </div>

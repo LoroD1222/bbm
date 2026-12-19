@@ -69,7 +69,7 @@ export default async function Home() {
               <h1 id="hero-title">Wildlife, Kilimanjaro &amp; Zanzibar, Tailor Made Tanzania Journey</h1>
               <p className="hero__intro">BBM Safaris is a Tanzania-based operator that plans journeys across the Serengeti and Ngorongoro Crater, up Mount Kilimanjaro, and onto the beaches of Zanzibar — combined into a single itinerary built around how you want to travel.</p>
               <div className="hero__actions">
-                <ArrowLink href="#contact">Plan My Tanzania Trip</ArrowLink>
+                <ArrowLink href="#contact">Plan My Trip</ArrowLink>
                 <ArrowLink href="/tours" secondary>See more tours</ArrowLink>
               </div>
             </div>
@@ -178,7 +178,7 @@ export default async function Home() {
                 <h3>Ready to shape your route?</h3>
                 <p>Share a rough idea and our Arusha team will turn it into a clear, practical itinerary for your dates and travel style.</p>
                 <div>
-                  <ArrowLink href="#contact">Plan My Tanzania Trip</ArrowLink>
+                  <ArrowLink href="#contact">Plan My Trip</ArrowLink>
                   <a href="mailto:info@bbmsafaris.com"><Mail aria-hidden="true" /> info@bbmsafaris.com</a>
                   <a href="https://wa.me/255757662052" target="_blank" rel="noreferrer"><Phone aria-hidden="true" /> +255 757 662 052</a>
                 </div>
@@ -201,7 +201,7 @@ export default async function Home() {
               <p className="section-label section-label--inverse">Our Local Experts</p>
               <h2 id="team-title">Meet Our Team</h2>
               <p>Patrick and Winfried bring local knowledge, practical care and a warm welcome to every route. Your trip is planned and guided by people who know Tanzania first-hand.</p>
-              <ArrowLink href="#contact">Plan My Tanzania Trip</ArrowLink>
+              <ArrowLink href="#contact">Plan My Trip</ArrowLink>
             </div>
             <div className="team__cards">
               {team.map((person, index) => (
@@ -226,7 +226,7 @@ export default async function Home() {
           image={assets.contact}
           imageAlt="Zebras on the Tanzanian savanna beneath Mount Kilimanjaro"
           href="#contact"
-          buttonLabel="Start Planning My Trip"
+          buttonLabel="Plan My Trip"
         />
 
         <JourneyFooter />

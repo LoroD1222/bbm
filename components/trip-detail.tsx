@@ -161,7 +161,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
             </div>
             <p>
               From <strong>{usd.format(trip.startingPrice)} USD</strong>
-              <Link href={`/inquiry?trip=${encodeURIComponent(trip.slug)}`}>Plan Your Trip</Link>
+              <Link href={`/inquiry?trip=${encodeURIComponent(trip.slug)}`}>Plan My Trip</Link>
             </p>
           </div>
         </nav>
@@ -227,7 +227,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
           return <article key={related._id} data-reveal style={{transitionDelay: `${index * 65}ms`}}><div className="detail-media-slot"><FallbackImage src={relatedSrc} fallbackSrc={relatedFallback} alt={related.coverImage?.alt ?? `${related.title} tour`} fill sizes="(max-width: 43.75rem) 88vw, 31vw" /></div><p>{tripTypeLabel[related.tripType]}<span>{duration(related.days, related.nights)}</span></p><h3>{related.title}</h3><footer><strong>From {usd.format(related.startingPrice)} USD</strong><Link href={related._id.startsWith('fallback-') ? '/#contact' : `/tours/${related.slug}`}>View Trip</Link></footer></article>
         })}</div></div></section>}
 
-        <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" quality={90} /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul><div className="detail-enquiry__action"><JourneyButton href={`/inquiry?trip=${encodeURIComponent(trip.slug)}`}>Start Planning My Trip</JourneyButton><p>No booking commitment.</p></div></div></div></section>
+        <section className="detail-enquiry" id="enquiry"><Image className="detail-enquiry__background" src={detailAssets.enquiry} alt="" fill sizes="100vw" quality={90} /><div className="journey-shell detail-enquiry__layout"><div data-reveal><h2>Ready to plan {trip.title}?</h2><p>Share your preferred dates, group size, and travel priorities. Our Arusha-based team will refine this itinerary around you.</p><ul><li><Check aria-hidden="true" />Tailor-made arrangements</li><li><Check aria-hidden="true" />Local team based in Arusha</li><li><Check aria-hidden="true" />Flexible itinerary adjustments</li></ul><div className="detail-enquiry__action"><JourneyButton href={`/inquiry?trip=${encodeURIComponent(trip.slug)}`}>Plan My Trip</JourneyButton><p>No booking commitment.</p></div></div></div></section>
         <JourneyFooter />
       </main>
     </Experience>

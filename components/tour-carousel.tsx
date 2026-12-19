@@ -1,14 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
+import { FeaturedTourCard } from "./featured-tour-card";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { journeyCardFallback } from "@/lib/journey-card-images";
 import type { Journey } from "@/lib/journeys";
-import { tripTypeLabel } from "@/lib/trip-options";
-import { FallbackImage } from "./fallback-image";
-import { TripTypeIcon } from "./trip-type-icon";
 
 export function TourCarousel({ tours }: Readonly<{ tours: readonly Journey[] }>) {
   const track = useRef<HTMLDivElement>(null);
@@ -68,25 +64,7 @@ export function TourCarousel({ tours }: Readonly<{ tours: readonly Journey[] }>)
         <button type="button" onClick={() => move(1)} aria-label="Next tour" disabled={!hasOverflow}><ArrowRight aria-hidden="true" /></button>
       </div>
       <div className="tour-carousel__track" ref={track}>
-        {tours.map((tour, index) => {
-          const href = `/tours/${tour.slug}`;
-          const fallbackImage = journeyCardFallback(tour);
-          const image = tour.image || fallbackImage;
-
-          return (
-            <Link className="tour-card" href={href} aria-label={`View ${tour.title}`} key={tour.slug}>
-              <div className="tour-card__image">
-                <FallbackImage src={image} fallbackSrc={fallbackImage} alt="" fill priority={index === 0} sizes="(max-width: 47.5rem) 82vw, 23rem" />
-                <span><TripTypeIcon tripType={tour.category} aria-hidden="true" />{tripTypeLabel[tour.category]}</span>
-              </div>
-              <div className="tour-card__body">
-                <p><CalendarDays aria-hidden="true" />{tour.duration}</p>
-                <h3>{tour.title}</h3>
-                <strong><span>From</span>{tour.price}</strong>
-              </div>
-            </Link>
-          );
-        })}
+        {tours.map((tour, index) => <FeaturedTourCard key={tour.slug} tour={tour} priority={index === 0} />)}
       </div>
     </div>
   );

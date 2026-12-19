@@ -9,7 +9,7 @@
 .page > :global(#reviews) { min-height: 0; padding-block: var(--section-space); }
 .page > :global(#reviews) :global(.center-heading) { margin-bottom: var(--section-gap); }
 .page > :global(#itinerary) {
-  --itinerary-sidebar-width: min(40%, 37rem);
+  --itinerary-sidebar-width: min(36%, 33rem);
   padding-block: clamp(2rem, 3vw, 3.5rem) var(--section-space);
 }
 .page > footer { padding-top: clamp(2.25rem, 3.5vw, 3.5rem); }
@@ -177,7 +177,7 @@
 .overview { padding-block: var(--section-space); scroll-margin-top: 2rem; }
 .overviewLayout {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
 }
@@ -233,22 +233,32 @@
 .destinationArrow { width: 1.35rem; height: 1.35rem; color: #806700; }
 
 .relatedGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.relatedGrid > :global(.tour-card) { display: flex; flex-direction: column; width: auto; height: auto; }
-.relatedGrid :global(.tour-card__image) { height: auto; aspect-ratio: 8 / 5; margin: .45rem .45rem 0; border-radius: var(--radius-sm); }
-.relatedGrid :global(.tour-card__body) { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.1rem; }
-.relatedGrid :global(.tour-card__body) p { color: var(--muted); }
-.relatedGrid :global(.tour-card__body) h3 { margin-bottom: .9rem; }
-.relatedDetails {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  margin-top: auto;
-  padding-top: .75rem;
-  border-top: 1px solid var(--line);
+.relatedGrid > :global(.tour-card) { width: 100%; height: auto; }
+
+.chapters { display: grid; gap: 1rem; }
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(11rem, 23%) 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
 }
-.relatedDetails span { display: block; color: var(--muted); font-size: max(.8rem, 12px); }
-.tripArrow { width: 2.25rem; height: 2.25rem; margin-left: auto; padding: .46rem; border-radius: var(--radius-sm); background: var(--yellow); }
+.chapter h3 { margin: 0; padding: 1.6rem; color: var(--warm-white); background: var(--ink); font-size: 1.5rem; }
+.chapter ul, .excludedList { display: grid; margin: 0; list-style: none; }
+.chapter ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding: 1.6rem; }
+.chapter img { display: block; width: 24px; height: 24px; }
+.chapter h4 { margin: .65rem 0 .35rem; font-size: max(1.05rem, 16px); }
+.chapter p, .excludedList li { margin: 0; color: var(--muted); font-size: max(.95rem, 14px); line-height: 1.5; }
+.excludedTitle { margin: var(--section-gap) 0 1rem; }
+.excludedList { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding: 0; }
+.excludedList li { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: white; }
+.excludedList span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid currentColor; border-radius: 50%; color: #95503d; line-height: 1; }
+
+@media (min-width: 48.01rem) {
+  .overviewFacts { grid-column: 1; grid-row: 1; }
+  .overviewLayout > div { grid-column: 2; grid-row: 1; }
+}
 
 .coverage { background: #fdfaf4; scroll-margin-top: 2rem; }
 .sectionCopy {
@@ -289,32 +299,11 @@
 
 .closing:global(.contact) {
   height: auto;
-  padding: var(--section-space) 0 0;
+  padding-block: var(--section-space) 0;
+  background: url("/assets/figma/reference/team-pattern.png") center top / 100% 28% no-repeat,
+    linear-gradient(to bottom, var(--ink) 28%, var(--paper) 28%);
 }
-
-.closing :global(.contact__layout) {
-  position: relative;
-  inset: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: var(--site-container-width);
-  height: auto;
-  min-height: 0;
-  margin-inline: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: white;
-  overflow: hidden;
-  transform: none;
-}
-.closing :global(.contact__content) { width: auto; height: auto; padding: clamp(1.5rem, 3.2vw, 3.75rem); }
-.closing :global(.contact__content) :global(.section-label) { display: block; margin-bottom: .75rem; }
-.closing :global(.contact__content) h2 { width: auto; text-wrap: balance; }
-.closing :global(.contact__content) > p:not(:global(.section-label)) { width: auto; max-width: 40ch; margin: .8rem 0 0; }
-.closing :global(.contact__content) > :global(.cta-link) { margin-top: 1.25rem; }
-.closing :global(.contact__visual) { position: relative; inset: auto; width: auto; height: auto; min-height: clamp(13rem, 22vw, 25rem); margin: 0; clip-path: none; }
-.closing :global(.contact__visual)::after { display: none; }
-.closing :global(.contact__visual) > img { object-position: center 70%; }
+.closing :global(.contact__layout) { position: relative; inset: auto; margin-inline: auto; transform: none; }
 
 .dock { display: none; }
 
@@ -324,8 +313,8 @@
 }
 
 @media (max-width: 48rem) {
-  .heroInner, .operatorLayout, .overviewLayout, .relatedGrid, .closing :global(.contact__layout) { grid-template-columns: minmax(0, 1fr); }
-  .closing :global(.contact__visual) { min-height: 0; aspect-ratio: 16 / 8; }
+  .heroInner, .operatorLayout, .overviewLayout, .relatedGrid { grid-template-columns: minmax(0, 1fr); }
+  .chapter { grid-template-columns: 1fr; }
   .hero::after { background: linear-gradient(180deg, rgb(16 36 33 / 78%), rgb(16 36 33 / 72%) 36%, rgb(16 36 33 / 22%) 66%, rgb(16 36 33 / 34%)); }
   .heroImage { object-position: center; }
   .page { padding-bottom: 3.5rem; }
@@ -344,10 +333,13 @@
   }
   .dock :global(.cta-link) { min-height: 2.75rem; }
   .form :global(.underlined-link), .dock :global(.underlined-link) { padding-block: .25rem; }
-  :global(body:has(.analytics-consent)) .dock { display: none; }
 }
 
 @media (max-width: 38rem) {
+  .chapter ul, .excludedList { grid-template-columns: 1fr; }
+  .chapter li { display: grid; grid-template-columns: 24px 1fr; gap: .25rem .9rem; }
+  .chapter h4 { margin: 0; }
+  .chapter p { grid-column: 2; }
   .destinationGrid:global(.destination-grid) { grid-template-columns: minmax(0, 1fr); }
   .destinationGrid > :global(.destination-card) { grid-template: auto / minmax(0, 2fr) minmax(0, 3fr); }
   .destinationGrid :global(.destination-card__image) { align-self: stretch; aspect-ratio: auto; }

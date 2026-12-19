@@ -19,7 +19,7 @@ export function SiteHeader() {
   const isSafariCampaign = pathname === "/safari-and-zanzibar";
   const usesOverlayHeader = pathname === "/" || pathname.startsWith("/tours/");
   const planTripHref = isSafariCampaign ? "#quote" : pathname === "/tanzania-adventure" ? "#builder" : "/inquiry";
-  const planTripLabel = isSafariCampaign ? "Get a free quote" : "Plan My Tanzania Trip";
+  const planTripLabel = "Plan My Trip";
 
   useEffect(() => {
     const close = () => setIsOpen(false);
@@ -53,7 +53,7 @@ export function SiteHeader() {
             }
             event.currentTarget.href = url.href;
             setIsOpen(false);
-          }}>Plan your trip</a>}
+          }}>Full trip planner</a>}
           <Link className="site-header__mobile-cta" href={planTripHref} onClick={() => setIsOpen(false)}>{planTripLabel}</Link>
         </nav>
 

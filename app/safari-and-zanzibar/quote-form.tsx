@@ -15,7 +15,9 @@ export function WhatsAppLink({href, title, cta}: Readonly<{href: string; title: 
 
   return <a href={href} target="_blank" rel="noopener noreferrer" className={className} data-trip={title} onClick={trackWhatsApp}>
     <span>WhatsApp BBM</span>
-    {cta && <span className="cta-link__icon" aria-hidden="true"><ArrowUpRight /></span>}
+    {cta && <span className="cta-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" focusable="false">
+      <path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.6l6.1-1.6A11.8 11.8 0 0 0 20.5 3.5Zm-8.4 18a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6.9 1-3.5-.3-.5a9.8 9.8 0 1 1 8.3 4.7Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.9-.8-3.3-2-4.4-3.7-.3-.5.3-.5.9-1.7.1-.2.1-.4 0-.6L8.6 6.4C8.4 5.8 8 6 7.8 6H7a1.4 1.4 0 0 0-1 .5c-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4 6.3 5.5 2.3 1 3.1.9 4.1.7.7-.1 1.9-.8 2.2-1.5.2-.8.2-1.4.1-1.6-.1-.1-.3-.2-.6-.4Z" />
+    </svg></span>}
   </a>
 }
 
@@ -92,7 +94,7 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
     </form>}
   </section>
   {showDock && <nav className={styles.dock} aria-label="Trip enquiry shortcuts">
-    <ArrowLink href="#quote">Get a free quote</ArrowLink>
+    <ArrowLink href="#quote">Plan My Trip</ArrowLink>
     <WhatsAppLink href={whatsapp} title={title} />
   </nav>}
   </>
