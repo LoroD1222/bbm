@@ -3,6 +3,7 @@
 import {ChevronLeft, ChevronRight, Maximize2, X} from 'lucide-react'
 import {useEffect, useId, useRef, useState} from 'react'
 import {FallbackImage} from './fallback-image'
+import './gallery-lightbox.css'
 
 export type TripHeroGalleryItem = {
   src: string

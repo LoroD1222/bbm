@@ -1,0 +1,56 @@
+.detail-gallery__grid { display: grid; grid-template-columns: 1.45fr 1fr; grid-template-rows: 13.75rem 13.75rem; gap: 1.125rem; }
+.detail-gallery__item { position: relative; overflow: hidden; padding: 0; border: 0; border-radius: 1rem; color: inherit; background: #e8e4da; cursor: zoom-in; font: inherit; text-align: left; }
+.detail-gallery__grid:not(.detail-gallery__grid--mosaic) > .detail-gallery__item:first-child { grid-row: 1/3; }
+.detail-gallery__grid span { position: absolute; right: 0.875rem; bottom: 0.875rem; left: 0.875rem; padding: 0.625rem 0.75rem; border-radius: 0.4375rem; color: white; background: rgba(30,35,31,.65); backdrop-filter: blur(0.5rem); font-size: 0.75rem; font-weight: 700; }
+.detail-gallery__item:hover img { transform: scale(1.045); }
+.detail-gallery__item:focus-visible { outline: 0.25rem solid var(--yellow); outline-offset: 0.25rem; }
+
+.gallery-lightbox { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 1.5rem; background: rgba(8,11,9,.92); backdrop-filter: blur(0.75rem); }
+.gallery-lightbox__panel { position: relative; display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 1rem; width: min(94vw,80rem); height: min(90vh,55rem); padding: 4rem 1.25rem 1.25rem; border: 1px solid rgba(255,255,255,.18); border-radius: 1.25rem; color: white; background: #121713; box-shadow: 0 2rem 6rem rgba(0,0,0,.5); }
+.gallery-lightbox__image { position: relative; min-height: 0; overflow: hidden; border-radius: 0.875rem; background: #090c0a; }
+.gallery-lightbox__image img { object-fit: contain; transition: none; }
+.gallery-lightbox__close, .gallery-lightbox__nav { z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; color: white; background: rgba(18,23,19,.82); backdrop-filter: blur(0.5rem); transition: color var(--fast) linear, background var(--fast) linear, transform var(--fast) var(--ease-out); }
+.gallery-lightbox__close { position: absolute; top: 0.75rem; right: 0.75rem; }
+.gallery-lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); }
+.gallery-lightbox__nav--prev { left: 2rem; }
+.gallery-lightbox__nav--next { right: 2rem; }
+.gallery-lightbox__close:hover, .gallery-lightbox__nav:hover { color: var(--ink); background: var(--yellow); }
+.gallery-lightbox__nav:hover { transform: translateY(-50%) scale(1.06); }
+.gallery-lightbox__close:focus-visible, .gallery-lightbox__nav:focus-visible { outline: 0.1875rem solid var(--yellow); outline-offset: 0.1875rem; }
+.gallery-lightbox__panel > p { display: flex; justify-content: center; gap: 1rem; margin: 0; color: rgba(255,255,255,.86); font-size: 0.875rem; font-weight: 700; text-align: center; }
+.gallery-lightbox__panel > p span { color: var(--yellow); white-space: nowrap; }
+
+@media (max-width: 42.5rem) {
+  .detail-gallery__grid { grid-template-columns: 1fr; grid-template-rows: repeat(3,15rem); }
+  .detail-gallery__grid:not(.detail-gallery__grid--mosaic) > .detail-gallery__item:first-child { grid-row: auto; }
+  .gallery-lightbox { padding: 0.75rem; }
+  .gallery-lightbox__panel { width: 100%; height: min(88vh,42rem); padding: 3.75rem 0.75rem 0.875rem; border-radius: 1rem; }
+  .gallery-lightbox__close, .gallery-lightbox__nav { width: 2.75rem; height: 2.75rem; }
+  .gallery-lightbox__nav--prev { left: 1rem; }
+  .gallery-lightbox__nav--next { right: 1rem; }
+  .gallery-lightbox__panel > p { align-items: center; flex-direction: column; gap: 0.25rem; font-size: 0.75rem; }
+}
+
+.detail-gallery__grid--mosaic {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: clamp(10rem, 17vw, 17rem);
+  gap: clamp(.625rem, 1.4vw, 1.375rem);
+}
+
+.detail-gallery__grid--mosaic [data-wide] { grid-column: span 2; }
+
+.detail-gallery__expand {
+  position: absolute;
+  inset: auto .65rem .65rem auto;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border-radius: 50%;
+  color: white;
+  background: rgb(30 35 31 / 78%);
+}
+
+@media (max-width: 47.99rem) {
+  .detail-gallery__grid--mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(9.5rem, 42vw, 17rem); }
+}
