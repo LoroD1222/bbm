@@ -19,7 +19,6 @@ import {
 import { ArrowLink } from "@/components/arrow-link";
 import { ContactCallout } from "@/components/contact-callout";
 import { Experience } from "@/components/experience";
-import { GalleryLightbox } from "@/components/gallery-lightbox";
 import { HeroCollage } from "@/components/hero-collage";
 import { JourneyFooter } from "@/components/journey-footer";
 import { LogoMark } from "@/components/logo-mark";
@@ -34,28 +33,12 @@ const assets = {
   heroLeft: "/assets/envato/serengeti-elephants.webp",
   heroCenter: "/assets/envato/zanzibar-shore-aerial.webp",
   heroRight: "/assets/envato/kilimanjaro-horombo.webp",
-  expertise: "/assets/testimonials/bbm-guests-vehicle.jpg",
-  planningTop: "/assets/envato/grumeti-safari-lunch.webp",
+  expertise: "/assets/field/guests-in-safari-vehicle.webp",
+  planningTop: "/assets/field/picnic-stop.webp",
   planningMain: "/assets/envato/ngorongoro-zebras.webp",
   planningBottom: "/assets/envato/serengeti-balloons.webp",
   contact: "/assets/envato/ngorongoro-lakeshore.webp",
 } as const;
-
-const fieldPhotos = [
-  { file: "guests-in-safari-vehicle", label: "Guests and their guide inside a safari vehicle", wide: true },
-  { file: "group-by-safari-vehicle", label: "A group photo beside a safari vehicle", position: "50% 67%" },
-  { file: "open-roof-game-drive", label: "Guests enjoying an open-roof game drive", position: "50% 65%" },
-  { file: "family-in-safari-vehicle", label: "A family laughing together in a safari vehicle", wide: true, position: "50% 55%" },
-  { file: "guide-with-guests", label: "A safari guide talking with guests beside the vehicles", position: "32% 48%" },
-  { file: "selfie-by-safari-vehicle", label: "Three people taking a photo beside their safari vehicle", position: "50% 65%" },
-  { file: "dinner-at-camp", label: "Guests sharing dinner at a tented camp", wide: true, position: "50% 58%" },
-  { file: "picnic-stop", label: "A picnic lunch stop with guests and their guide", wide: true, position: "50% 50%" },
-].map(({ file, label, ...layout }) => ({
-  src: `/assets/field/${file}.webp`,
-  alt: label,
-  label,
-  ...layout,
-}));
 
 const destinations = homeDestinationSlugs.map((slug) => destinationList.find((destination) => destination.slug === slug)!);
 
@@ -134,8 +117,7 @@ export default async function Home() {
               </ul>
             </div>
             <div className="expertise__visual" data-reveal>
-              <Image src={assets.expertise} alt="BBM owner Winfried with safari guests beside a branded BBM vehicle" fill sizes="(max-width: 61.25rem) calc(100vw - 3rem), min(46.375rem, 43vw)" />
-              <div className="expertise__wash" aria-hidden="true" />
+              <Image src={assets.expertise} alt="Guests and their guide inside a safari vehicle" fill sizes="(max-width: 61.25rem) calc(100vw - 3rem), min(46.375rem, 43vw)" />
               <div className="expertise__logo"><LogoMark sizes="(max-width: 38.75rem) 5.5rem, 9.5rem" /></div>
             </div>
           </div>
@@ -209,13 +191,6 @@ export default async function Home() {
         </section>
 
         <TravelerTestimonials />
-
-        <section className="field-photos" id="field-photos" aria-labelledby="field-photos-title">
-          <div className="shell">
-            <h2 id="field-photos-title" data-reveal>Out on safari</h2>
-            <GalleryLightbox items={fieldPhotos} layout="mosaic" />
-          </div>
-        </section>
 
         <section className="section team" aria-labelledby="team-title">
           <div className="shell team__layout">

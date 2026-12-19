@@ -14,7 +14,7 @@ const travelStyles = [
   { title: "Wildlife Safaris", text: "Untamed natural encounters.", image: "/assets/travel-styles/tanzania-wildlife-giraffe.jpg", alt: "Giraffe grazing in Tanzania", position: "center 58%", category: "wildlife-safari" },
   { title: "Kilimanjaro Treks", text: "Climb the roof of Africa.", image: "/assets/travel-styles/kilimanjaro-trekkers.jpg", alt: "Trekkers climbing Mount Kilimanjaro", position: "center 54%", category: "mountain-trekking" },
   { title: "Safari + Beach", text: "Bush encounters & coastal relaxation.", image: "/assets/travel-styles/zanzibar-dhows.jpg", alt: "Traditional dhows on a Zanzibar beach", position: "center 58%", category: "safari-plus-beach" },
-  { title: "Tailor-Made Journeys", text: "Built 100% around your dream.", image: "/assets/travel-styles/tanzania-safari-vehicle.jpg", alt: "Safari vehicle travelling through northern Tanzania", position: "center 50%", category: "private-safari" },
+  { title: "Tailor-Made Journeys", text: "Built 100% around your dream.", image: "/assets/field/open-roof-game-drive.webp", alt: "Guests looking out from an open-roof safari vehicle", position: "center 65%", category: "private-safari" },
 ] as const;
 
 const benefits = [
