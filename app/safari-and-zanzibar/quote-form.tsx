@@ -136,10 +136,7 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
           <label>Children<input name="children" type="number" min="0" max="99" defaultValue="0" required /></label>
         </div>
         <label>Preferred travel date <small>(optional)</small><input name="travelDate" type="date" /></label>
-        <details>
-          <summary>Add trip notes (optional)</summary>
-          <label>Trip notes<textarea name="requests" rows={3} maxLength={2000} /></label>
-        </details>
+        <label>Trip notes <small>(optional)</small><textarea name="requests" rows={3} maxLength={2000} /></label>
       </fieldset>
       <fieldset className={styles.quoteStep} hidden={!isContactStep} disabled={status === 'sending'} aria-labelledby="quote-contact-step">
         <h3 id="quote-contact-step" ref={isContactStep ? headingRef : null} tabIndex={-1}>Your contact details</h3>
