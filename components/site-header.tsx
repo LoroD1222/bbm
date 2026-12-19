@@ -27,8 +27,10 @@ export function SiteHeader() {
     return () => window.removeEventListener("resize", close);
   }, []);
 
+  if (pathname === "/inquiry") return null;
+
   return (
-    <header className={`site-header${usesOverlayHeader ? "" : " site-header--solid"} ${isSafariCampaign || pathname === "/inquiry" ? styles.plannerHeader : ""}`}>
+    <header className={`site-header${usesOverlayHeader ? "" : " site-header--solid"} ${isSafariCampaign ? styles.plannerHeader : ""}`}>
       <div className="shell site-header__inner">
         <Link className="site-header__logo" href="/" aria-label="BBM Safaris home" onClick={() => setIsOpen(false)}>
           <LogoMark compact />
@@ -44,16 +46,6 @@ export function SiteHeader() {
 
             return <Link key={link.href} href={link.href} aria-current={isCurrent ? "page" : undefined} onClick={() => setIsOpen(false)}>{link.label}</Link>;
           })}
-          {isSafariCampaign && <a href="/inquiry?trip=safari-and-zanzibar" onClick={(event) => {
-            const url = new URL(event.currentTarget.href);
-            const campaign = new URLSearchParams(window.location.search);
-            for (const key of ["utm_source", "utm_medium", "utm_campaign", "fbclid"]) {
-              const value = campaign.get(key);
-              if (value) url.searchParams.set(key, value);
-            }
-            event.currentTarget.href = url.href;
-            setIsOpen(false);
-          }}>Plan My Trip</a>}
           <Link className="site-header__mobile-cta" href={planTripHref} onClick={() => setIsOpen(false)}>{planTripLabel}</Link>
         </nav>
 
