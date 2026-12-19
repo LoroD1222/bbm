@@ -2,7 +2,7 @@
 
 import { hasAnalyticsConsent } from "@/lib/analytics-consent";
 
-import Image from "next/image";
+import Image from "./site-image";
 import { Check, CheckCircle2, ChevronDown, ChevronUp, Compass, LoaderCircle, MapPin, Mountain, Palmtree, PawPrint, ShieldCheck, SlidersHorizontal, Users } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { JourneyFooter } from "./journey-footer";

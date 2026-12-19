@@ -1,6 +1,7 @@
 'use client'
 
-import Image, {type ImageProps} from 'next/image'
+import type {ImageProps} from 'next/image'
+import Image from './site-image'
 import {useState} from 'react'
 
 type FallbackImageProps = Omit<ImageProps, 'src' | 'onError'> & {

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./site-image";
 import { Star } from "lucide-react";
 import { GOOGLE_REVIEWS_URL } from "@/lib/site";
 import { travelerReviews } from "@/lib/traveler-reviews";

@@ -1,6 +1,6 @@
 import type {Metadata} from 'next'
 import {ArrowRight, Binoculars, Compass, MapPin} from 'lucide-react'
-import Image from 'next/image'
+import Image from '@/components/site-image'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {JourneyFooter} from '@/components/journey-footer'

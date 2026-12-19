@@ -101,8 +101,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-collage__left img { object-position: 53% center; }
 .hero-collage__center img,
 .hero-collage__right img { object-position: 50% 50%; }
-.hero-collage__logo { position: absolute; z-index: 4; right: -0.5625rem; top: 6.125rem; width: 14.0625rem; filter: drop-shadow(0 1.125rem 1.375rem rgba(0,0,0,.25)); }
-.hero-collage__logo .brand { width: 100%; }
+.hero-collage__logo { position: absolute; z-index: 1; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 12.625rem; filter: drop-shadow(0 1.125rem 1.375rem rgba(0,0,0,.25)); }
+.hero-collage__logo .brand { display: block; width: 100%; }
 .hero-collage:hover img { transform: scale(1.035); }
 
 .trust { color: var(--ink); background: var(--cream); border-bottom: 1px solid var(--line); }
@@ -341,7 +341,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 78.75rem) {
   .site-header__contact a:first-child { display: none; }
   .hero__layout { grid-template-columns: minmax(0,.95fr) minmax(31.25rem,1.05fr); gap: 2rem; }
-  .hero-collage__logo { right: -0.125rem; width: 11.875rem; }
   .destination-card__image { height: 11.25rem; }
   .planning__layout { grid-template-columns: 1fr .82fr; gap: 4rem; }
   .contact__content { padding-left: 3rem; }
@@ -367,7 +366,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-collage { width: min(100%,45rem); min-height: 35.625rem; margin: 0 auto; }
   .hero-collage__small { bottom: 5rem; }
   .hero-collage__large { right: -7%; bottom: 2.125rem; }
-  .hero-collage__logo { top: 2rem; right: 1%; }
   .trust__grid { grid-template-columns: 1fr; }
   .trust__grid > div, .trust__grid > div:first-child { min-height: 5.25rem; padding: 0.875rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .trust__grid > div:last-child { border-bottom: 0; }
@@ -423,7 +421,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-collage { min-height: 24.375rem; }
   .hero-collage__small { left: 0; bottom: 3.25rem; width: 48%; height: 58%; border-radius: 0.8125rem; }
   .hero-collage__large { right: -8%; bottom: 1.125rem; width: 72%; height: 76%; border-radius: 0.875rem 0 0 0.875rem; }
-  .hero-collage__logo { top: 0.5625rem; right: -3%; width: 8.125rem; }
   .trust p { font-size: .75rem; }
   .tours__actions { align-items: center; flex-direction: row; flex-wrap: nowrap; }
   .tours__actions .cta-link { width: auto; font-size: 0.95rem; }
@@ -562,7 +559,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
   .hero-collage__center img { object-position: 50% 50%; }
   .hero-collage__right img { object-position: 50% 50%; }
-.hero-collage__logo { z-index: 4; left: 20.5625rem; right: auto; top: calc(3.125rem + 10px); width: 12.625rem; transform: translateY(-50%); }
 
   .trust { height: 6.9375rem; }
   .trust__grid { width: var(--site-container-width); margin-inline: auto; grid-template-columns: repeat(3, 1fr); }
@@ -729,7 +725,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-collage__left { z-index: 1; left: 0; top: 19%; width: 51%; height: 58%; border-radius: 0.875rem; transform: none; }
   .hero-collage__center { z-index: 2; left: 25%; top: 7%; width: 53%; height: 82%; border-radius: 1rem; transform: none; }
   .hero-collage__right { z-index: 1; right: -4%; top: 19%; width: 52%; height: 58%; border-radius: 0.875rem; transform: none; }
-  .hero-collage__logo { z-index: 4; left: 50%; right: auto; top: 0; width: 9.0625rem; transform: translateX(-50%); }
+  .hero-collage__logo { width: 9.0625rem; }
   .expertise__visual > img { object-position: center; }
   .team { margin-top: 0; background: var(--ink) url("/assets/figma/reference/team-pattern.png") center / cover no-repeat; }
   .team-card__content > span { display: block; margin: 0.5rem 0 0; color: rgba(255,255,255,.72); font-size: .7rem; line-height: 1.45; }

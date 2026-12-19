@@ -1,5 +1,5 @@
 import type {Metadata} from 'next'
-import Image from 'next/image'
+import Image from '@/components/site-image'
 import Link from 'next/link'
 import {JourneyFooter} from '@/components/journey-footer'
 import {destinations} from '@/lib/destinations'

@@ -11,7 +11,8 @@ export function tripImageUrl(image: TripImage, width: number, height: number) {
     .image(image as SanityImageSource)
     .width(width)
     .height(height)
-    .fit('crop')
+    .fit('max')
+    .quality(92)
     .auto('format')
     .url()
 }

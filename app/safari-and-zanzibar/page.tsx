@@ -1,5 +1,5 @@
 import type {Metadata} from 'next'
-import Image from 'next/image'
+import Image from '@/components/site-image'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {ArrowUpRight, Binoculars, ChevronDown, CircleX, Clock3, Layers3, MapPin, Plane, SlidersHorizontal, TreePalm} from 'lucide-react'
@@ -74,7 +74,7 @@ export default async function SafariAndZanzibarPage() {
   return <Experience scopeId="top">
     <main id="top" className={styles.page}>
       <section className={`hero ${styles.hero}`} aria-labelledby="campaign-title">
-        <Image src={heroImage} alt="" fill sizes="100vw" preload className={styles.heroImage} />
+        <Image src={heroImage} alt="" fill sizes="(max-width: 48rem) 120rem, (max-width: 61.25rem) 135rem, max(100vw, min(135rem, 125vw))" quality={95} preload className={styles.heroImage} />
         <div className="hero__pattern" aria-hidden="true" />
         <div className={`shell ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
@@ -159,8 +159,12 @@ export default async function SafariAndZanzibarPage() {
               </li>)}</ul>
             </article>)}
           </div>
-          <h3 className={styles.excludedTitle}>Not included in your trip</h3>
-          <ul className={styles.excludedList}>{safariExcluded.map(item => <li key={item}><CircleX aria-hidden="true" /><span>{item}</span></li>)}</ul>
+          <section className={`${styles.chapter} ${styles.exclusions}`} aria-labelledby="safari-exclusions-title">
+            <h3 id="safari-exclusions-title">Not included in your trip</h3>
+            <ul className={styles.excludedList}>
+              {safariExcluded.map(item => <li key={item}><CircleX aria-hidden="true" />{item}</li>)}
+            </ul>
+          </section>
         </div>
       </section>
 

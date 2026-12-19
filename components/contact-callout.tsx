@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from './site-image'
 import type {ReactNode} from 'react'
 import {ArrowLink} from './arrow-link'
 

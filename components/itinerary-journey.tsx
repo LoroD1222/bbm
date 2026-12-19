@@ -1,7 +1,7 @@
 'use client'
 
 import {ArrowUpRight, Check, Maximize2, MapPinned, X} from 'lucide-react'
-import Image from 'next/image'
+import Image from './site-image'
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
 import {getItineraryDayDetails} from '@/lib/itinerary-content'
 import {buildItineraryDayImages, getItineraryStayPhoto} from '@/lib/itinerary-images'

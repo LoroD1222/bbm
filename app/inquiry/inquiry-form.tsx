@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import Image from "next/image";
+import Image from "@/components/site-image";
 import Link from "next/link";
 import { formatInquiryPhone, type CallingRegion } from "@/lib/planner/calling-codes";
 import { inquiryAttribution } from "@/lib/planner/inquiry-attribution";
@@ -172,7 +172,7 @@ function InquiryPhotoOption({
       onClick={onClick}
     >
       <span className="inquiry-option-image">
-        <Image src={"/inquiry/" + file} alt="" fill unoptimized style={{ objectPosition: position }} />
+        <Image src={"/inquiry/" + file} alt="" fill sizes="(max-width: 660px) 44vw, 240px" style={{ objectPosition: position }} />
         <span className="inquiry-option-mark" aria-hidden="true">
           {selected ? "✓" : expanded === undefined ? "" : expanded ? "−" : "+"}
         </span>

@@ -1,5 +1,5 @@
 import {ArrowLeft, Binoculars, Car, Check, Clock3, Hotel, MapPin, Star, SunMedium} from 'lucide-react'
-import Image from 'next/image'
+import Image from './site-image'
 import Link from 'next/link'
 import {
   accommodationOptionTitle,
@@ -94,7 +94,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
   const excludedItems = [...trip.excluded.map((item) => labelFor(serviceLabel, item)), ...trip.extraExcluded]
   const heroFallbacks = relatedImageFallbacksByTripType[trip.tripType] ?? relatedImageFallbacksByTripType['private-safari']
   const galleryItems = trip.gallery.slice(0, 3).map((image, index) => ({
-    src: tripImageUrl(image, 1600, 1200),
+    src: tripImageUrl(image, 2560, 1920),
     fallbackSrc: heroFallbacks[index % heroFallbacks.length],
     alt: image.alt,
     label: image.alt,
@@ -102,7 +102,7 @@ export function TripDetail({trip}: Readonly<{trip: TripPageData}>) {
   const tripHeroGalleryItems = [trip.coverImage, ...trip.gallery, ...trip.itinerary.map((day) => day.image)]
     .filter(hasTripImage)
     .map((image, index) => ({
-      src: tripImageUrl(image, 1600, 1200),
+      src: tripImageUrl(image, 3200, 2400),
       fallbackSrc: heroFallbacks[index % heroFallbacks.length],
       alt: image.alt || `${trip.title} in Tanzania`,
     }))

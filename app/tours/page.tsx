@@ -1,5 +1,5 @@
 import { ArrowUpRight, Binoculars, Compass, Mail, Phone, ShieldCheck, Star, UsersRound } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/site-image";
 import { Experience } from "@/components/experience";
 import { JourneyButton } from "@/components/journey-button";
 import { JourneyFooter } from "@/components/journey-footer";
