@@ -30,7 +30,16 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
   useEffect(() => {
     const quote = quoteRef.current
     if (!quote) return
-    const observer = new IntersectionObserver(([entry]) => setShowDock(!entry.isIntersecting))
+    const footer = quote.closest('main')?.querySelector(':scope > footer')
+    const visible = new Set<Element>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      setShowDock(visible.size === 0)
+    })
+    if (footer) observer.observe(footer)
     observer.observe(quote)
     return () => observer.disconnect()
   }, [])

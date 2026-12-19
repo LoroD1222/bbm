@@ -12,7 +12,6 @@
   --itinerary-sidebar-width: min(36%, 33rem);
   padding-block: clamp(2rem, 3vw, 3.5rem) var(--section-space);
 }
-.page > footer { padding-top: clamp(2.25rem, 3.5vw, 3.5rem); }
 
 .page :global([data-reveal]) { filter: none; }
 .page :global([data-reveal]:not(.is-revealed)) { opacity: 1; transform: none; }
@@ -299,11 +298,15 @@
 
 .closing:global(.contact) {
   height: auto;
-  padding-block: var(--section-space) 0;
+  padding-top: var(--section-space);
   background: url("/assets/figma/reference/team-pattern.png") center top / 100% 28% no-repeat,
-    linear-gradient(to bottom, var(--ink) 28%, var(--paper) 28%);
+    linear-gradient(to bottom, var(--ink) 28%, #fdfaf4 28%);
 }
 .closing :global(.contact__layout) { position: relative; inset: auto; margin-inline: auto; transform: none; }
+
+@media (min-width: 61.3125rem) {
+  .closing:global(.contact) { padding-bottom: 3rem; }
+}
 
 .dock { display: none; }
 
@@ -317,7 +320,6 @@
   .chapter { grid-template-columns: 1fr; }
   .hero::after { background: linear-gradient(180deg, rgb(16 36 33 / 78%), rgb(16 36 33 / 72%) 36%, rgb(16 36 33 / 22%) 66%, rgb(16 36 33 / 34%)); }
   .heroImage { object-position: center; }
-  .page { padding-bottom: 3.5rem; }
   .dock {
     position: fixed;
     z-index: 20;

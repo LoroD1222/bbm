@@ -223,7 +223,7 @@ export default async function SafariAndZanzibarPage() {
         href="#quote"
         buttonLabel="Plan My Trip"
       />
-      <JourneyFooter revealOnScroll />
+      <JourneyFooter />
     </main>
   </Experience>
 }
