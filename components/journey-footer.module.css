@@ -1,43 +1,46 @@
 .footer {
-  padding: 4.75rem 0 2rem;
+  /* Match the site's desktop scale on pages that use the default root font size. */
+  --footer-unit: var(--site-desktop-unit, 1rem);
+  padding: calc(4.75 * var(--footer-unit)) 0 calc(2 * var(--footer-unit));
   color: var(--ink);
   background: #fdfaf4;
+  font-size: var(--footer-unit);
 }
 
 .shell {
-  width: var(--site-container-width);
+  width: min(var(--site-container-width), calc(var(--site-shell-size) * var(--footer-unit)));
   margin-inline: auto;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(16rem, 1.4fr) repeat(3, minmax(9rem, 0.7fr));
-  gap: clamp(2rem, 4vw, 4.5rem);
+  grid-template-columns: minmax(calc(16 * var(--footer-unit)), 1.4fr) repeat(3, minmax(calc(9 * var(--footer-unit)), 0.7fr));
+  gap: clamp(calc(2 * var(--footer-unit)), 4vw, calc(4.5 * var(--footer-unit)));
   align-items: start;
 }
 
 .brand :global(.brand) {
-  width: 7.5rem;
+  width: calc(7.5 * var(--footer-unit));
 }
 
 .brand p {
-  max-width: 23rem;
-  margin: 1.25rem 0 0;
+  max-width: calc(23 * var(--footer-unit));
+  margin: calc(1.25 * var(--footer-unit)) 0 0;
   color: rgba(30, 35, 31, 0.72);
-  font-size: 0.875rem;
+  font-size: calc(0.875 * var(--footer-unit));
   line-height: 1.7;
 }
 
 .column {
   display: grid;
   align-content: start;
-  gap: 0.875rem;
+  gap: calc(0.875 * var(--footer-unit));
   min-width: 0;
 }
 
 .column h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.0625rem;
+  margin: 0 0 calc(0.25 * var(--footer-unit));
+  font-size: calc(1.0625 * var(--footer-unit));
   font-weight: 750;
 }
 
@@ -45,11 +48,11 @@
 .column p {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: calc(0.5 * var(--footer-unit));
   min-width: 0;
   margin: 0;
   color: rgba(30, 35, 31, 0.72);
-  font-size: 0.8125rem;
+  font-size: calc(0.8125 * var(--footer-unit));
   font-weight: 650;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -61,19 +64,19 @@
 
 .column svg {
   flex: 0 0 auto;
-  width: 1rem;
+  width: var(--footer-unit);
   color: #9b7e00;
 }
 
 .bottom {
   display: flex;
   justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding-top: 2rem;
+  gap: calc(1.5 * var(--footer-unit));
+  margin-top: clamp(calc(3 * var(--footer-unit)), 6vw, calc(5 * var(--footer-unit)));
+  padding-top: calc(2 * var(--footer-unit));
   border-top: 1px solid rgba(30, 35, 31, 0.13);
   color: rgba(30, 35, 31, 0.66);
-  font-size: 0.6875rem;
+  font-size: calc(0.6875 * var(--footer-unit));
   font-weight: 650;
   line-height: 1.5;
 }
@@ -81,7 +84,7 @@
 .bottom nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: calc(1.5 * var(--footer-unit));
   color: var(--ink);
   font-weight: 700;
 }
@@ -90,15 +93,15 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  gap: calc(0.75 * var(--footer-unit)) calc(1.25 * var(--footer-unit));
 }
 
 .credit {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.25rem;
-  padding: 0.25rem 0.625rem;
+  gap: calc(0.5 * var(--footer-unit));
+  min-height: calc(2.25 * var(--footer-unit));
+  padding: calc(0.25 * var(--footer-unit)) calc(0.625 * var(--footer-unit));
   border-radius: 999px;
   color: rgba(30, 35, 31, 0.7);
   white-space: nowrap;
@@ -107,8 +110,8 @@
 
 .safariMark {
   display: block;
-  width: 1.75rem;
-  height: 1.375rem;
+  width: calc(1.75 * var(--footer-unit));
+  height: calc(1.375 * var(--footer-unit));
   color: #3da97f;
   background: currentColor;
   -webkit-mask: url("/assets/brand/safari-digital-elephant.svg") center / contain no-repeat;

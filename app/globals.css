@@ -5,9 +5,9 @@
 @import "tailwindcss";
 
 :root {
-  --site-shell: 90rem;
+  --site-shell-size: 90;
   --site-gutter: 3rem;
-  --site-container-width: min(calc(100% - var(--site-gutter)), var(--site-shell));
+  --site-container-width: min(calc(100% - var(--site-gutter)), calc(var(--site-shell-size) * 1rem));
   --ink: #1e231f;
   --ink-2: #2b302c;
   --yellow: #fcd00f;
@@ -510,7 +510,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-header__desktop-cta svg { width: 1.25rem; height: 1.25rem; color: inherit; }
 
 @media (min-width: 61.3125rem) {
-  html:has(main#top) { font-size: clamp(.5625rem, .925926vw, 1rem); }
+  :root { --site-desktop-unit: clamp(.5625rem, .925926vw, 1rem); }
+  html:has(main#top) { font-size: var(--site-desktop-unit); }
 
   h1, h2 { font-weight: 700; }
   h1 { font-size: 3.25rem; line-height: 1.3; letter-spacing: -.035em; }
