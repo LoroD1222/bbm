@@ -102,7 +102,6 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
             ...values,
             adults: String(Number(values.adults)),
             children: String(Number(values.children)),
-            contactConsent: values.contactConsent === 'on',
             tripInterest: title,
             duration,
           },
@@ -154,7 +153,6 @@ export function QuoteForm({title, duration, whatsapp}: Readonly<{title: string; 
         <label>Full name<input name="name" autoComplete="name" maxLength={150} pattern={String.raw`.*\S.*`} required /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
         <label>WhatsApp number <small>(optional)</small><input name="whatsapp" type="tel" autoComplete="tel" maxLength={32} pattern={String.raw`\+?[0-9\s\(\)\-]{7,}`} title="Use digits, spaces, parentheses or hyphens, with an optional leading +" /></label>
-        <label className={styles.consent}><input name="contactConsent" type="checkbox" required /> BBM Safaris may contact me about this enquiry.</label>
       </fieldset>
       <label hidden>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <div className={styles.quoteActions}>

@@ -1,6 +1,6 @@
 import type {TripPageData} from '@/lib/trip-types'
 
-export const safariTitleLines = ['10-Day Tanzania Safari', '& Zanzibar Holiday'] as const
+export const safariTitleLines = ['6–10+ Day Tanzania Safari', '& Zanzibar Holiday'] as const
 export const safariTitle = safariTitleLines.join(' ')
 export const safariDays = 10
 export const safariNights = 9

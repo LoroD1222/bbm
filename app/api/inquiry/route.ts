@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   const validWhatsApp = /^\+?[0-9\s()\-]{7,}$/.test(whatsapp);
   const validParty = /^[1-9]\d?$/.test(text(values.adults)) && /^(0|[1-9]\d?)$/.test(text(values.children));
   if (!name || !validEmail(email) || (campaign
-    ? (Boolean(whatsapp) && !validWhatsApp) || values.contactConsent !== true || !validParty
+    ? (Boolean(whatsapp) && !validWhatsApp) || !validParty
     : !validWhatsApp)) return NextResponse.json({ error: "Please complete the required fields." }, { status: 422 });
 
   if (isRateLimited(`inquiry:${requestAddress(request)}`)) return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });

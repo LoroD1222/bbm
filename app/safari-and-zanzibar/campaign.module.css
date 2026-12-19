@@ -172,8 +172,6 @@
 .quote .form label[hidden] { display: none; }
 .quote .form label input, .quote .form textarea { font-family: inherit; font-size: max(16px, 1rem); min-width: 0; }
 .form label small { color: var(--muted); font-size: var(--label-size); font-weight: 500; }
-.quote .form .consent { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .6rem; }
-.quote .form .consent input { width: 1rem; min-height: 0; height: 1rem; margin-top: .16rem; padding: 0; accent-color: var(--ink); }
 .quoteProgress { display: grid; gap: .45rem; color: var(--muted); font-size: var(--label-size); font-weight: 600; }
 .quoteProgress progress { appearance: none; width: 100%; height: .4rem; overflow: hidden; border: 0; border-radius: 999px; background: var(--cream); }
 .quoteProgress progress::-webkit-progress-bar { background: var(--cream); }
