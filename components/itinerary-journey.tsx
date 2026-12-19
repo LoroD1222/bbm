@@ -353,7 +353,15 @@ export function ItineraryJourney({trip, quoteHref, contactLink, revealOnScroll =
                 ? <ul className={`${styles.dayCopy} ${styles.daySteps}`}>{[day.description, ...dayDetails].map((step) => <li key={step}>{step}</li>)}</ul>
                 : <p className={styles.dayCopy}>{[day.description, ...dayDetails].join(' ')}</p>}
               <div className={`${styles.experience}${imageSrc ? ` ${styles.experienceWithImage}` : ''}`} data-reveal={reveal}>
-                {imageSrc && <figure><Image src={imageSrc} alt={image?.alt || `${route} experience`} fill sizes="(max-width: 900px) 100vw, 42vw" /></figure>}
+                {imageSrc && <figure>
+                  <Image
+                    src={imageSrc}
+                    alt={image?.alt || `${route} experience`}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 42vw"
+                    style={image?.objectPosition ? {objectPosition: image.objectPosition} : undefined}
+                  />
+                </figure>}
                 <div className={styles.activities}>
                   <span>Experiences today</span>
                   <ul>{day.activities.map((activity) => <li key={activity}><Check aria-hidden="true" />{labelFor(itineraryActivityLabel, activity)}</li>)}</ul>

@@ -4,6 +4,7 @@ export type TripImage = {
   _key?: string
   src?: string
   alt: string
+  objectPosition?: string
   asset?: {
     _id: string
     url: string

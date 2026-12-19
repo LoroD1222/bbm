@@ -15,7 +15,7 @@ export const safariItinerary = [
     _key: 'arusha-makuyuni',
     title: 'Arrival in Arusha and Makuyuni Wildlife Park',
     locations: ['arusha', 'makuyuni'],
-    image: {src: '/assets/travel-styles/tanzania-safari-vehicle.jpg', alt: 'Safari vehicle in the Tanzanian wilderness'},
+    image: {src: '/assets/field/guests-in-safari-vehicle.webp', alt: 'Guests and their guide inside a safari vehicle', objectPosition: '15% center'},
     description: 'Arrive in Arusha and head to Makuyuni Wildlife Park for your first game drive, depending on your arrival time.',
     details: [
       'Look for wildlife in the open grasslands before continuing to Maasai Eco Boma Lodge for the night.',
@@ -62,6 +62,7 @@ export const safariItinerary = [
     _key: 'serengeti-game-drive',
     title: 'Full-day Serengeti game drive',
     locations: ['central-serengeti'],
+    image: {src: '/assets/field/open-roof-game-drive.webp', alt: 'Guests looking out from an open-roof safari vehicle', objectPosition: 'center 60%'},
     description: 'Spend the day on a game drive looking for lions, leopards and cheetahs, as well as zebras, giraffes and warthogs.',
     details: [
       'Take a break for lunch, then make your way slowly back to Serengeti Kati Kati Tented Camp for the night.',
@@ -76,6 +77,7 @@ export const safariItinerary = [
     _key: 'serengeti-sunset',
     title: 'Another day in the Serengeti',
     locations: ['central-serengeti'],
+    image: {src: '/assets/field/picnic-stop.webp', alt: 'Safari guests sharing a picnic lunch at a shaded stop'},
     description: 'After breakfast, take your packed lunch into the Serengeti and look for wildlife you may have missed the previous day.',
     details: [
       'Take the drive at an easy pace and return to Serengeti Kati Kati Tented Camp in time for sunset.',
