@@ -1,14 +1,9 @@
 .bbm-planner {
-  --forest: #324338;
-  --sage: #7e927a;
-  --sand: #eee9db;
   --small-heading: 24px;
   --white: #fff;
-  --border: #d9d6ca;
   --radius: 22px;
   --pill: 999px;
-  --cream: #f4f1e9;
-  background: white;
+  background: var(--paper);
 }
 .bbm-planner [hidden] { display: none !important; }
 .bbm-planner fieldset { min-width: 0; }
@@ -36,13 +31,14 @@
   cursor: wait;
 }
 .bbm-planner .primary {
-  background: var(--forest);
-  color: #fff;
-  border-color: var(--forest);
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+  font-weight: 650;
 }
 .bbm-planner .secondary {
   background: #fff;
-  border-color: var(--border);
+  border-color: var(--line);
   color: var(--ink);
 }
 .bbm-planner .photo-box {
@@ -165,7 +161,7 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--forest);
+  color: var(--ink);
 }
 .bbm-planner .month-field .booking-date-trigger {
   inset: -10px auto 0 -6px;
@@ -181,14 +177,14 @@
   width: min(390px, calc(100% - 20px));
   max-height: calc(100dvh - 24px);
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--white);
   color: var(--ink);
   overscroll-behavior: contain;
 }
 .bbm-planner .booking-calendar::backdrop {
-  background: #16201a65;
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
 }
 .bbm-planner body:has(.booking-calendar[open]) {
   overflow: hidden;
@@ -215,7 +211,7 @@
   margin-bottom: 9px;
 }
 .bbm-planner .booking-calendar-nav p {
-  color: var(--forest);
+  color: var(--ink);
   text-align: center;
   font-size: 15px;
   font-weight: 600;
@@ -227,10 +223,10 @@
   height: 36px;
   flex: none;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--white);
-  color: var(--forest);
+  color: var(--ink);
   font-size: 21px;
   line-height: 1;
 }
@@ -266,12 +262,12 @@
   color: var(--muted);
 }
 .bbm-planner .booking-calendar button[aria-current="date"] {
-  border-color: var(--sage);
+  border-color: var(--muted);
 }
 .bbm-planner .booking-calendar td[aria-selected="true"] button {
-  border-color: var(--forest);
-  background: var(--forest);
-  color: var(--white);
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
 }
 .bbm-planner .booking-calendar button:disabled {
   opacity: 0.44;
@@ -286,7 +282,7 @@
 }
 .bbm-planner .fact-card {
   background: var(--white);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 24px;
   display: grid;
@@ -304,12 +300,13 @@
   align-items: start;
 }
 .bbm-planner .inquiry-card {
-  background: var(--cream);
+  background: var(--white);
   border-radius: var(--radius);
   padding: clamp(20px, 3.2vw, 46px);
   display: grid;
   gap: 27px;
   position: relative;
+  border: 1px solid var(--line);
 }
 .bbm-planner .inquiry-card h1 {
   font-size: clamp(32px, 3.25vw, 48px);
@@ -321,7 +318,7 @@
   margin-bottom: 12px;
 }
 .bbm-planner .inquiry-card legend {
-  color: var(--forest);
+  color: var(--ink);
 }
 .bbm-planner .fields-two {
   display: grid;
@@ -342,7 +339,7 @@
   display: block;
   margin-top: 6px;
   padding: 12px 13px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 14px;
   min-width: 0;
   width: 100%;
@@ -355,7 +352,7 @@
   margin-top: 6px;
   min-height: 50px;
   padding: 6px 8px;
-  border-color: var(--border);
+  border-color: var(--line);
   border-radius: 14px;
   background: var(--white);
 }
@@ -392,7 +389,7 @@
   gap: 8px;
 }
 .bbm-planner .inquiry-progress p {
-  color: var(--forest);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -402,20 +399,20 @@
   appearance: none;
   border: 0;
   border-radius: var(--pill);
-  background: var(--sand);
-  color: var(--forest);
+  background: var(--cream);
+  color: var(--yellow);
 }
 .bbm-planner .inquiry-progress progress::-webkit-progress-bar {
   border-radius: var(--pill);
-  background: var(--sand);
+  background: var(--cream);
 }
 .bbm-planner .inquiry-progress progress::-webkit-progress-value {
   border-radius: var(--pill);
-  background: var(--forest);
+  background: var(--yellow);
 }
 .bbm-planner .inquiry-progress progress::-moz-progress-bar {
   border-radius: var(--pill);
-  background: var(--forest);
+  background: var(--yellow);
 }
 .bbm-planner .inquiry-card .inquiry-step {
   display: grid;
@@ -433,7 +430,7 @@
   text-align: center;
 }
 .bbm-planner .inquiry-step h3 {
-  color: var(--forest);
+  color: var(--ink);
   font-size: 18px;
   text-align: center;
 }
@@ -461,7 +458,7 @@
   min-width: 0;
   min-height: 44px;
   padding: 10px 15px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
   color: var(--ink);
@@ -481,7 +478,7 @@
   object-fit: contain;
 }
 .bbm-planner .inquiry-choice-cards strong {
-  color: var(--forest);
+  color: var(--ink);
   font-weight: 600;
 }
 .bbm-planner .inquiry-choice-cards span {
@@ -495,20 +492,20 @@
   height: 40px;
   border-radius: 12px;
   background: var(--cream);
-  color: var(--forest);
+  color: var(--ink);
 }
 .bbm-planner .inquiry-options button[aria-pressed="true"],
 .bbm-planner .inquiry-choice-cards button[aria-pressed="true"] {
-  border-color: var(--forest);
-  background: var(--sand);
-  box-shadow: inset 0 0 0 1px var(--forest);
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--yellow) 20%, white);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 .bbm-planner .inquiry-choice-cards button[aria-pressed="true"] span:not(.inquiry-choice-icon) {
   color: var(--ink);
 }
 .bbm-planner .inquiry-choice-cards button[aria-pressed="true"] .inquiry-choice-icon {
-  background: var(--forest);
-  color: var(--white);
+  background: var(--yellow);
+  color: var(--ink);
 }
 @media (max-width: 660px) {
   .bbm-planner .inquiry-choice-cards:has(.inquiry-choice-icon) {
@@ -534,11 +531,11 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .bbm-planner :is(.inquiry-options, .inquiry-choice-cards) button:not(:disabled):hover {
-    border-color: var(--forest);
+    border-color: var(--ink);
   }
 }
 .bbm-planner :is(.inquiry-options, .inquiry-choice-cards) button:not(:disabled):active {
-  background: var(--sand);
+  background: var(--cream);
 }
 .bbm-planner .inquiry-short-field {
   width: min(100%, 270px);
@@ -558,7 +555,7 @@
   flex-direction: column;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
   color: var(--ink);
@@ -569,7 +566,7 @@
   width: 100%;
   aspect-ratio: 198 / 194;
   overflow: hidden;
-  background: var(--sand);
+  background: var(--cream);
 }
 .bbm-planner .inquiry-option-image img {
   object-fit: cover;
@@ -581,10 +578,10 @@
   width: 25px;
   height: 25px;
   place-items: center;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--pill);
   background: var(--white);
-  color: var(--forest);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -600,24 +597,24 @@
   line-height: 1.25;
 }
 .bbm-planner .inquiry-photo-option[data-selected="true"] {
-  border-color: var(--forest);
-  background: var(--forest);
+  border-color: var(--ink);
+  background: var(--ink);
   color: var(--white);
 }
 .bbm-planner .inquiry-photo-option[data-selected="true"] .inquiry-option-mark {
-  border-color: var(--white);
-  background: var(--forest);
-  color: var(--white);
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
 }
 .bbm-planner .inquiry-photo-option:active {
-  box-shadow: inset 0 0 0 2px var(--sage);
+  box-shadow: inset 0 0 0 2px var(--muted);
 }
 @media (hover: hover) and (pointer: fine) {
   .bbm-planner .inquiry-photo-option:hover {
-    border-color: var(--forest);
+    border-color: var(--ink);
   }
   .bbm-planner .inquiry-photo-option[data-selected="false"]:hover {
-    background: var(--sand);
+    background: var(--cream);
   }
 }
 @media (max-width: 1000px) {
@@ -631,7 +628,7 @@
   min-height: 52px;
   margin-top: 6px;
   padding: 12px 13px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
 }
@@ -669,7 +666,7 @@
   min-height: 52px;
   margin-top: 6px;
   padding: 0 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
   color: var(--ink);
@@ -677,7 +674,7 @@
   white-space: nowrap;
 }
 .bbm-planner .calling-code-trigger:is(:hover, [aria-expanded="true"]) {
-  border-color: var(--forest);
+  border-color: var(--ink);
 }
 .bbm-planner .calling-code-trigger .nav-chevron {
   flex: none;
@@ -687,7 +684,7 @@
   width: 24px;
   height: 16px;
   border-radius: 2px;
-  box-shadow: 0 0 0 1px #16201a20;
+  box-shadow: 0 0 0 1px var(--line);
   background: url("/inquiry/calling-flags.webp") no-repeat;
   background-size: 624px 416px;
 }
@@ -698,10 +695,10 @@
   inset-inline-end: 0;
   width: max(100%, min(288px, calc(100vw - 74px)));
   padding: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--white);
-  box-shadow: 0 14px 35px #16201a29;
+  box-shadow: 0 14px 35px color-mix(in srgb, var(--ink) 16%, transparent);
 }
 .bbm-planner .calling-code-search {
   display: flex;
@@ -718,10 +715,10 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--cream);
-  color: var(--forest);
+  color: var(--ink);
   font-size: 20px;
 }
 .bbm-planner .calling-code-list {
@@ -743,11 +740,11 @@
   font-size: 14px;
 }
 .bbm-planner .calling-code-list li:is(:hover, [aria-selected="true"]) {
-  background: var(--sand);
+  background: var(--cream);
 }
 .bbm-planner .calling-code-list strong {
   margin-inline-start: auto;
-  color: var(--forest);
+  color: var(--ink);
   white-space: nowrap;
 }
 .bbm-planner .calling-code-empty {
@@ -757,7 +754,7 @@
 }
 .bbm-planner .inquiry-summary {
   padding: clamp(12px, 2vw, 22px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
 }
@@ -797,13 +794,13 @@
   pointer-events: none;
 }
 .bbm-planner .inquiry-review > div + div {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
 }
 .bbm-planner .inquiry-review dt {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--forest);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -817,24 +814,24 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--inquiry-edit-fill, var(--cream));
-  color: var(--forest);
+  color: var(--ink);
   font-size: 18px;
 }
 .bbm-planner .inquiry-review > div:has(.inquiry-edit:focus-visible) {
-  --inquiry-review-fill: #edf3ea;
+  --inquiry-review-fill: var(--cream);
   --inquiry-edit-fill: var(--white);
 }
 .bbm-planner .inquiry-edit:focus-visible {
   outline: none;
 }
 .bbm-planner .inquiry-edit:focus-visible::after {
-  outline: 2px solid var(--forest);
+  outline: 2px solid var(--ink);
 }
 .bbm-planner .inquiry-edit:not(:disabled):active {
-  background: var(--sand);
+  background: var(--cream);
 }
 .bbm-planner .inquiry-edit:disabled {
   color: var(--muted);
@@ -842,7 +839,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .bbm-planner .inquiry-review > div:has(.inquiry-edit:not(:disabled)):hover {
-    --inquiry-review-fill: #edf3ea;
+    --inquiry-review-fill: var(--cream);
     --inquiry-edit-fill: var(--white);
   }
 }
@@ -859,7 +856,7 @@
   flex-wrap: wrap;
   gap: 10px;
   padding-top: clamp(12px, 1.5vw, 22px);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
 }
 @media (max-width: 520px) {
   .bbm-planner .inquiry-choice-block .fields-two,
@@ -892,7 +889,7 @@
   font-size: 14px;
 }
 .bbm-planner .consent input {
-  accent-color: var(--forest);
+  accent-color: var(--ink);
   width: 17px;
   height: 17px;
   flex: none;
@@ -918,7 +915,7 @@
   font-size: 13px;
 }
 .bbm-planner .form-feedback.success {
-  color: var(--forest);
+  color: var(--ink);
 }
 .bbm-planner .inquiry-aside {
   display: grid;
@@ -936,9 +933,10 @@
   gap: 18px;
 }
 .bbm-planner .inquiry-aside .inquiry-chat-card {
-  background: var(--white);
-  border: 1px solid var(--border);
+  background: var(--ink);
+  border: 1px solid var(--ink);
   gap: 16px;
+  color: var(--white);
 }
 .bbm-planner .inquiry-chat-heading {
   display: flex;
@@ -946,7 +944,7 @@
   gap: 14px;
 }
 .bbm-planner .inquiry-chat-heading p {
-  color: var(--muted);
+  color: var(--warm-white);
   margin-top: 3px;
 }
 .bbm-planner .inquiry-chat-icon,
@@ -959,7 +957,8 @@
 .bbm-planner .inquiry-chat-icon {
   width: 48px;
   height: 48px;
-  background: #25d366;
+  background: var(--ink-2);
+  color: var(--yellow);
 }
 .bbm-planner .inquiry-chat-icon img {
   scale: 2;
@@ -980,7 +979,7 @@
   padding: 8px 14px;
   border-radius: var(--pill);
   color: var(--white);
-  background: rgb(15 26 18 / 45%);
+  background: color-mix(in srgb, var(--ink) 75%, transparent);
   backdrop-filter: blur(10px);
   font-size: 13px;
   font-weight: 500;
@@ -1037,21 +1036,21 @@
 }
 .bbm-planner .inquiry-contact-row:focus-within {
   --contact-row-fill: var(--white);
-  --contact-icon-fill: #edf3ea;
-  --contact-link-color: var(--forest);
+  --contact-icon-fill: var(--cream);
+  --contact-link-color: var(--ink);
 }
 .bbm-planner .inquiry-contact-row a:focus-visible {
   outline: none;
 }
 .bbm-planner .inquiry-contact-row a:focus-visible::after {
-  outline: 2px solid var(--forest);
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 @media (hover: hover) and (pointer: fine) {
   .bbm-planner .inquiry-contact-row:hover {
     --contact-row-fill: var(--white);
-    --contact-icon-fill: #edf3ea;
-    --contact-link-color: var(--forest);
+    --contact-icon-fill: var(--cream);
+    --contact-link-color: var(--ink);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1086,8 +1085,8 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--forest);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--ink);
   font:
     600 14px Inter,
     sans-serif;
@@ -1141,8 +1140,8 @@
 .bbm-planner .submit-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid #ffffff60;
-  border-top-color: white;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
   border-radius: 50%;
   flex: none;
 }
@@ -1175,20 +1174,18 @@
 
 @media (hover: hover) and (pointer: fine) {
   .bbm-planner .inquiry-card :is(input, textarea):not([type="checkbox"]):not([aria-invalid="true"]):hover {
-    border-color: var(--forest);
+    border-color: var(--ink);
   }
   .bbm-planner .inquiry-card input[type="checkbox"]:hover {
-    outline: 2px solid var(--forest);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 }
 
 .bbm-planner .booking-calendar button:not(:disabled):not([aria-selected="true"] button):active {
-  background: var(--sand);
-  color: var(--forest);
+  background: var(--cream);
+  color: var(--ink);
 }
-.bbm-planner .action.primary { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-weight: 650; }
-.bbm-planner .inquiry-chat-card .action { background: var(--forest); color: white; border-color: var(--forest); }
 .bbm-planner .booking-calendar { margin: auto; color: var(--ink); }
 @keyframes turn { to { transform: rotate(1turn); } }
 @media (max-width: 880px) { .bbm-planner .cards-four { grid-template-columns: repeat(2,minmax(0,1fr)); } }
