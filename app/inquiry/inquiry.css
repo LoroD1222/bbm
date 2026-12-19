@@ -1061,9 +1061,10 @@
   .bbm-planner .inquiry-section {
     padding-bottom: 96px;
   }
+  .bbm-planner .inquiry-layout {
+    max-width: 52rem;
+  }
   .bbm-planner .inquiry-card {
-    width: min(100%, 52rem);
-    justify-self: center;
     padding: 32px;
     gap: 24px;
   }
